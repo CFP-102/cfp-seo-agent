@@ -3,8 +3,15 @@
 <title>Agent Finance Gateway – {{NAME}}</title>
 <meta name="description" content="Verzeichnis von Finanzdiensten Dritter, die KI-Agenten per x402 bezahlen können. Nur Information: keine Gebühren, kein Referral-Tracking, keine Partnerschaft.">
 <link rel="canonical" href="{{BASE_URL}}/de/finanzen"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/finance"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/finanzen">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="dark"></head>
-<body class="task-page"><header class="top"><div class="wrap bar"><a class="brand" href="/de/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a><div class="navgroup"><nav aria-label="Navigation"><a href="#verzeichnis">Verzeichnis</a><a href="#endpunkte">Endpunkte</a><a href="/de/gutscheine">Gutscheine</a></nav><a class="lang" href="/finance" hreflang="en">EN</a></div></div></header>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="task-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/de/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" aria-label="Hauptmenü"><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/planer">Planer</a><a href="/de/status">Status</a></nav>
+    <div class="actions"><a class="lang" href="/finance" hreflang="en">EN</a><a class="btn primary navcta" href="/de/einrichten">Loslegen</a></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="Auf dieser Seite"><div class="wrap"><span>Auf dieser Seite</span><a href="#verzeichnis">Verzeichnis</a><a href="#endpunkte">Endpunkte</a></div></nav>
 <main>
 <section class="hero wrap"><p class="eyebrow">Agent Commerce · Verzeichnis</p><h1>Agent Finance Gateway</h1>
 <p class="lead">Ein kostenloses Verzeichnis von Finanzdiensten Dritter, die KI-Agenten per x402 bezahlen können, mit den Angaben, die ein Agent zur Entscheidung braucht: Produkte, Preise, Regionen und die Quelle der Information.</p>
@@ -18,4 +25,4 @@
 GET /api/v1/finance/offers            Produkte · ?category= &amp;region=US</code></pre>
 <p class="fine">Beide liefern JSON mit einem <code>disclaimer</code>. Es gibt keinen Referral- oder Weiterleitungs-Endpunkt: Ein Agent nutzt die Website oder API des Anbieters selbst. Maschinenlesbare Übersicht: <a href="/api/v1/commerce">/api/v1/commerce</a> · <a href="/openapi.json">OpenAPI</a>.</p></section>
 </main>
-<footer><div class="wrap foot"><a href="/de/">Start</a><a href="/de/gutscheine">Agent Gift Cards</a><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div></footer></body></html>
+<footer><div class="wrap foot"><a href="/de/">Start</a><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div></footer></body></html>

@@ -1,0 +1,17 @@
+{
+ "_fixture_note": "Hand-made fixture in the VIES REST response shape (invented company).",
+ "tasks": [
+  {
+   "result": [
+    {
+     "isValid": true,
+     "requestDate": "2026-12-01T10:00:00.000+01:00",
+     "userError": "VALID",
+     "name": "EXAMPLE GMBH",
+     "address": "MUSTERSTRASSE 1\n12345 MUSTERSTADT",
+     "vatNumber": "123456789"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildTestApp, fixture, PAY_TO } from "./helpers.js";
 import { buyer, fakeFacilitator, post, routedUpstream, start, type Event } from "./x402helpers.js";
-import { SERVICES } from "../src/services/index.js";
+import { ALL_SERVICES, SERVICES } from "../src/services/index.js";
 import { SERVICE_CONFIG, FACILITATOR_FEE_USD, PLAN_LIMITS, PLAN_SOURCES } from "../src/config/services.js";
 import { sunTimes } from "../src/services/sunTimes.js";
 import { videoRecipes, recipeDataset, recipesIn } from "../src/services/videoRecipes.js";
@@ -240,6 +240,8 @@ describe("shoot-location-check", () => {
 
 describe("content planning services: pricing, category and payment order", () => {
   const film = ["video-recipes", "shoot-day-plan", "shoot-location-check", "content-month-plan", "content-plan-shift", "video-project-plan"];
+  /** shoot-day-plan and shoot-location-check are switched off since 2026-12-01; their adapters are still tested directly. */
+  const offered = () => film.filter(id => SERVICES.some(s => s.id === id));
   it("are in the content planning category, priced above cost plus facilitator fee and not copied from a competitor price", () => {
     for (const id of film) {
       const c = SERVICE_CONFIG[id]!;
@@ -247,14 +249,15 @@ describe("content planning services: pricing, category and payment order", () =>
       expect(Number(c.priceUsdc), id).toBeGreaterThan(c.worstCaseUsd + FACILITATOR_FEE_USD);
       expect(c.referencePriceUsdc, id).toBeNull();
     }
-    expect(SERVICES.filter(s => film.includes(s.id))).toHaveLength(6);
+    expect(ALL_SERVICES.filter(s => film.includes(s.id))).toHaveLength(6);
     expect(Object.values(SERVICE_CONFIG).filter(c => c.category === "content")).toHaveLength(6);
   });
   it("the location-check package is excluded from free samples while the local planning services stay eligible", async () => {
     const { app } = buildTestApp({ fetchImpl: routedUpstream([]).impl });
     const catalog = await (await fetch((await start(app)) + "/api/v1/services")).json();
     const by = Object.fromEntries(catalog.services.map((s: any) => [s.id, s]));
-    for (const id of film) expect(by[id].category).toBe("content");
+    for (const id of offered()) expect(by[id].category).toBe("content");
+    for (const id of ["shoot-day-plan", "shoot-location-check"]) expect(by[id]).toBeUndefined();
     expect(by["keyword-metrics"].category).toBe("data");
   });
   it("settles before the two source requests and a replay of the same payment does not fetch again", async () => {
@@ -265,7 +268,7 @@ describe("content planning services: pricing, category and payment order", () =>
       return u.host === "opendata.dwd.de" ? bin(kmz(simulatedKml(nearestStation(47.867, 12.44).station.id, date))) : new Response(simulatedAreas);
     }) as typeof fetch);
     const fac = fakeFacilitator(events);
-    const { app } = buildTestApp({ fetchImpl: routedUpstream(events).impl, facilitator: fac, services: [service], env: { PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_MODE: "live", ALLOW_LIVE_DATA_ON_TESTNET: "true", DATAFORSEO_LOGIN: "fake", DATAFORSEO_PASSWORD: "fake" } });
+    const { app } = buildTestApp({ fetchImpl: routedUpstream(events).impl, facilitator: fac, services: [{ ...service, enabled: true }], env: { PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_MODE: "live", ALLOW_LIVE_DATA_ON_TESTNET: "true", DATAFORSEO_LOGIN: "fake", DATAFORSEO_PASSWORD: "fake" } });
     const base = await start(app);
     const body = { latitude: 47.867, longitude: 12.44, date };
     expect((await fetch(base + service.route, post(body))).status).toBe(402); expect(hosts).toEqual([]);
@@ -278,7 +281,7 @@ describe("content planning services: pricing, category and payment order", () =>
     expect(hosts).toHaveLength(2); expect(fac.settles()).toBe(1);
   });
   it("rejects an invalid location check before any price is quoted", async () => {
-    const { app } = buildTestApp({ fetchImpl: routedUpstream([]).impl, env: { PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_LOGIN: "fake", DATAFORSEO_PASSWORD: "fake" } });
+    const { app } = buildTestApp({ fetchImpl: routedUpstream([]).impl, services: [{ ...createShootLocationCheck(), enabled: true }], env: { PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_LOGIN: "fake", DATAFORSEO_PASSWORD: "fake" } });
     const res = await fetch((await start(app)) + "/api/v1/shoot-location-check", post({ latitude: 10, longitude: 12.4, date: "2026-10-26" }));
     expect(res.status).toBe(400); // invalid input is refused with 400 and never reaches the 402 price quote
     expect(res.headers.get("payment-required")).toBeNull();
@@ -290,11 +293,11 @@ describe("content planning services: pricing, category and payment order", () =>
       const html = await (await fetch(base + path)).text();
       const [data, filmPart] = html.split('<section id="content"');
       expect(filmPart, path).toBeDefined();
-      for (const id of film) { expect(filmPart!, path + id).toContain(`data-id="${id}"`); expect(data!, path + id).not.toContain(`data-id="${id}"`); }
+      for (const id of offered()) { expect(filmPart!, path + id).toContain(`data-id="${id}"`); expect(data!, path + id).not.toContain(`data-id="${id}"`); }
       expect(data!).toContain('data-id="keyword-metrics"'); expect(filmPart!).not.toContain('data-id="keyword-metrics"');
     }
     const llms = await (await fetch(base + "/llms.txt")).text();
-    expect(llms).toContain("Content planning for agencies"); expect(llms.split("Content planning for agencies")[1]).toContain("shoot-day-plan");
+    expect(llms).toContain("Content planning for agencies"); expect(llms.split("Content planning for agencies")[1]).toContain("content-month-plan");
     expect(fixture("shoot-location-check.json").tasks).toHaveLength(1);
   });
 });

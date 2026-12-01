@@ -1,0 +1,188 @@
+{
+ "_fixture_note": "Trimmed DataForSEO SANDBOX response (dummy data in the real response shape), fetched 2026-12-01 at no cost.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "business_data",
+    "google",
+    "my_business_info",
+    "live"
+   ],
+   "result": [
+    {
+     "keyword": "RustyBrick, Inc.",
+     "se_domain": "google.com",
+     "location_code": 1023191,
+     "language_code": "en",
+     "check_url": "https://www.google.com/maps?cid=2946633002421908862&hl=en&gl=US",
+     "datetime": "2026-12-01 05:46:46 +00:00",
+     "item_types": [
+      "google_business_info"
+     ],
+     "items_count": 1,
+     "items": [
+      {
+       "type": "google_business_info",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "position": "left",
+       "title": "RustyBrick, Inc.",
+       "original_title": null,
+       "description": "RustyBrick, Inc. is a trailblazing software company that has been crafting innovative web and mobile applications since 1994. With a team of highly skilled and creative professionals, RustyBrick has built a solid reputation in New York, and beyond as a leading provider of website design, internet marketing services, and mobile applications for businesses and organizations. Their dedication to helping customers leverage technology for improved efficiency, cost reduction, and increased profitability has propelled them to the forefront of the industry.",
+       "category": "Software company",
+       "category_ids": null,
+       "additional_categories": [
+        "Internet marketing service",
+        "Website designer"
+       ],
+       "cid": "2946633002421908862",
+       "feature_id": "0x89c2e830ac1a4c3f:0x28e48b1a90ccf57e",
+       "address": "250 W Nyack Rd #200, West Nyack, NY 10994",
+       "address_info": {
+        "borough": null,
+        "address": "250 W Nyack Rd #200",
+        "city": "West Nyack",
+        "zip": "10994",
+        "region": "New York",
+        "country_code": "US"
+       },
+       "place_id": "ChIJP0warDDowokRfvXMkBqL5Cg",
+       "phone": "+1877-467-8789",
+       "url": "https://www.rustybrick.com/",
+       "contact_url": null,
+       "contributor_url": "https://maps.google.com/maps/contrib/104876075931666699163",
+       "book_online_url": null,
+       "domain": "www.rustybrick.com",
+       "logo": "https://lh4.googleusercontent.com/-fsVsOfiYWxE/AAAAAAAAAAI/AAAAAAAAAAA/vBRv_lPQwLU/s44-p-k-no-ns-nd/photo.jpg",
+       "main_image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeeI5NtPhy2IDB33VOwkYmkbXO6PX-dYTb-LH19hS8EuxDGs4yhO75Xt-o-9HaYNo-fkZgHS4WYU1YZJ4i5KE8HefMf9Cc5RQ2wQgCVjWttxfcC0nvJWywyQ2Xd2kFl6B3NUsl4Nw=w648-h240-k-no",
+       "total_photos": 36,
+       "snippet": "250 W Nyack Rd #200, West Nyack, NY 10994",
+       "latitude": 41.097342999999995,
+       "longitude": -73.9934641,
+       "is_claimed": true,
+       "questions_and_answers_count": null,
+       "attributes": {
+        "available_attributes": {
+         "accessibility": [
+          "has_wheelchair_accessible_entrance",
+          "has_wheelchair_accessible_parking"
+         ]
+        },
+        "unavailable_attributes": null
+       },
+       "place_topics": {
+        "cost effective": 2,
+        "sound advice": 2,
+        "SEO": 4,
+        "timely answers": 2,
+        "news": 3,
+        "email": 2,
+        "food": 2,
+        "octopus": 2,
+        "vehicle": 2,
+        "successful": 2
+       },
+       "rating": {
+        "rating_type": "Max5",
+        "value": 4.7,
+        "votes_count": 83,
+        "rating_max": null
+       },
+       "hotel_rating": null,
+       "price_level": null,
+       "rating_distribution": {
+        "1": 3,
+        "2": 1,
+        "3": 2,
+        "4": 5,
+        "5": 72
+       },
+       "people_also_search": null,
+       "work_time": {
+        "work_hours": {
+         "timetable": {
+          "sunday": null,
+          "monday": [
+           {
+            "open": {
+             "hour": 8,
+             "minute": 30
+            },
+            "close": {
+             "hour": 18,
+             "minute": 0
+            }
+           }
+          ],
+          "tuesday": [
+           {
+            "open": {
+             "hour": 8,
+             "minute": 30
+            },
+            "close": {
+             "hour": 18,
+             "minute": 0
+            }
+           }
+          ],
+          "wednesday": [
+           {
+            "open": {
+             "hour": 8,
+             "minute": 30
+            },
+            "close": {
+             "hour": 18,
+             "minute": 0
+            }
+           }
+          ],
+          "thursday": [
+           {
+            "open": {
+             "hour": 8,
+             "minute": 30
+            },
+            "close": {
+             "hour": 18,
+             "minute": 0
+            }
+           }
+          ],
+          "friday": [
+           {
+            "open": {
+             "hour": 8,
+             "minute": 30
+            },
+            "close": {
+             "hour": 14,
+             "minute": 0
+            }
+           }
+          ],
+          "saturday": null
+         },
+         "current_status": "close"
+        }
+       },
+       "popular_times": null,
+       "local_business_links": null,
+       "is_directory_item": false,
+       "directory": null,
+       "services": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,8 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { buildTestApp, fakeFetch, fixture } from "./helpers.js";
 import { fakeFacilitator, routedUpstream, start, upstream, type Event } from "./x402helpers.js";
 
-const ENV = (limit: number) => ({ FREE_SAMPLE_DAILY_LIMIT: String(limit), TRUST_PROXY: "1" });
+// The legacy keyword-metrics sample is off by default (2026-12-01); these tests exercise the shared sample core through it.
+const ENV = (limit: number) => ({ FREE_SAMPLE_DAILY_LIMIT: String(limit), TRUST_PROXY: "1", FREE_SAMPLE_KEYWORD_METRICS: "true" });
 const sample = (base: string, ip: string, body: unknown = { keyword: "running shoes" }) =>
   fetch(base + "/api/v1/free-sample", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": ip }, body: JSON.stringify(body) });
 const fx = () => fixture("google-ads-search-volume.json");
@@ -20,6 +21,23 @@ describe("free sample", () => {
     await c.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp")));
     expect((await c.listTools()).tools.map((t) => t.name)).not.toContain("free_sample");
     await c.close();
+  });
+
+  it("keyword-metrics has no free sample by default: 410, no upstream call, OpenAPI lists only per-service samples", async () => {
+    const ff = fakeFetch(fx());
+    const { app } = buildTestApp({ fetchImpl: ff.impl, env: { FREE_SAMPLE_DAILY_LIMIT: "5", TRUST_PROXY: "1" } });
+    const base = await start(app);
+    const res = await sample(base, "1.1.1.1");
+    expect(res.status).toBe(410);
+    expect((await res.json()).error).toBe("no_free_sample");
+    expect((await fetch(base + "/api/v1/free-sample/keyword-metrics", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ keywords: ["a"] }) })).status).toBe(403);
+    expect(ff.calls).toHaveLength(0);
+    const cat = await (await fetch(base + "/api/v1/services")).json();
+    expect(cat.free_sample.path).toBeUndefined();
+    expect(cat.free_sample.per_service_eligible).not.toContain("keyword-metrics");
+    const paths = (await (await fetch(base + "/openapi.json")).json()).paths;
+    expect(paths["/api/v1/free-sample"]).toBeUndefined();
+    expect(paths["/api/v1/free-sample/{serviceId}"]).toBeTruthy();
   });
 
   it("gives one free keyword once per client, books it in the ledger and never returns a token", async () => {
@@ -150,17 +168,20 @@ describe("per-service free samples", () => {
     expect(store.get(body.request_id)).toMatchObject({ status: "completed", price_usdc: 0 });
     expect((await svcSample(base, "1.1.1.1", "google-serp", serp)).status).toBe(429);
     // Another service is a separate sample for the same client.
-    expect((await svcSample(base, "1.1.1.1", "bing-serp", serp)).status).toBe(200);
+    expect((await svcSample(base, "1.1.1.1", "news-search", serp)).status).toBe(200);
     // Not eligible: too expensive, or a package.
     expect((await svcSample(base, "1.1.1.1", "keyword-metrics", { keywords: ["a"] })).status).toBe(403);
+    expect((await svcSample(base, "1.1.1.1", "backlinks-summary", { domain: "example.com" })).status).toBe(403); // upstream cost above the sample cap
     expect((await svcSample(base, "1.1.1.1", "local-market-check", { keyword: "pizza london" })).status).toBe(403);
-    for (const id of ["shoot-day-plan", "content-month-plan", "content-plan-shift", "shoot-location-check", "video-recipes", "video-project-plan"]) expect((await svcSample(base, "1.1.1.1", id, {})).status).toBe(403);
+    for (const id of ["content-month-plan", "content-plan-shift", "video-recipes", "video-project-plan"]) expect((await svcSample(base, "1.1.1.1", id, {})).status).toBe(403);
+    // Switched-off services have no sample route at all.
+    for (const id of ["shoot-day-plan", "shoot-location-check", "bing-serp"]) expect((await svcSample(base, "1.1.1.1", id, {})).status).toBe(404);
     expect((await svcSample(base, "1.1.1.1", "nope", {})).status).toBe(404);
     // Invalid input is refused before anything is used up.
     expect((await svcSample(base, "2.2.2.2", "google-serp", { keyword: "site:x.com" })).status).toBe(400);
     // Shared daily cap (3): one more real call, then exhausted.
-    expect((await svcSample(base, "3.3.3.3", "news-search", serp)).status).toBe(200);
-    expect((await svcSample(base, "4.4.4.4", "image-search", serp)).status).toBe(429);
+    expect((await svcSample(base, "3.3.3.3", "local-business", serp)).status).toBe(200);
+    expect((await svcSample(base, "4.4.4.4", "news-search", { ...serp, keyword: "other topic" })).status).toBe(429);
     expect(up.calls).toHaveLength(3);
     const catalog = await (await fetch(base + "/api/v1/services")).json();
     expect(catalog.free_sample.per_service_eligible).toContain("google-serp");
@@ -210,9 +231,9 @@ describe("free-sample abuse limits", () => {
     }) as unknown as typeof fetch;
     const { app } = buildTestApp({ fetchImpl: failing, env: ENV(10) });
     const base = await start(app);
-    const body = (k: string) => ({ keyword: k, location_code: 2840, language_code: "en" });
+    const body = (id: string) => (id === "keyword-ideas" ? { keywords: ["x " + id], location_code: 2840, language_code: "en" } : { keyword: "x " + id, location_code: 2840, language_code: "en" });
     const codes: number[] = [];
-    for (const id of ["google-serp", "bing-serp", "news-search", "image-search"]) codes.push((await fetch(base + "/api/v1/free-sample/" + id, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "9.9.9.9" }, body: JSON.stringify(body("x " + id)) })).status);
+    for (const id of ["google-serp", "local-business", "news-search", "keyword-ideas"]) codes.push((await fetch(base + "/api/v1/free-sample/" + id, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "9.9.9.9" }, body: JSON.stringify(body(id)) })).status);
     expect(codes.slice(0, 3).every((c) => c >= 400 && c !== 429)).toBe(true);
     expect(codes[3]).toBe(429); // 4th failure refused before any upstream call
     expect(calls).toBe(3);

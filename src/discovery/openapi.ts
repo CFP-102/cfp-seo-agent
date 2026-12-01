@@ -48,7 +48,28 @@ export function buildOpenApi({ env, pipeline, network, freeSample, giftcards }: 
         responses: { "200": { description: "Service catalog", content: { "application/json": { schema: { type: "object" } } } } },
       },
     },
-    ...(freeSample
+    ...(freeSample && !env.FREE_SAMPLE_KEYWORD_METRICS
+      ? {
+          "/api/v1/free-sample/{serviceId}": {
+            post: {
+              operationId: "freeSampleService",
+              summary: "Free sample: one call of a cheap single-call service, no payment (limited)",
+              description: "Same JSON body as the paid route. One per service per client per day and a shared daily total; only single-call data services up to 0.05 USDC (see free_sample in /api/v1/services). Returns 403 for other services and 429 when used up.",
+              tags: ["free"],
+              security: [],
+              parameters: [{ name: "serviceId", in: "path", required: true, schema: { type: "string" }, example: "google-serp" }],
+              requestBody: { required: true, content: { "application/json": { schema: { type: "object" }, examples: { default: { value: { keyword: "running shoes" } } } } } },
+              responses: {
+                "200": { description: "Sample result (sample: true)", content: { "application/json": { schema: { type: "object" } } } },
+                "403": errorResponse("No free sample for this service"),
+                "429": errorResponse("Sample already used today, or today's samples are used up"),
+                "400": errorResponse("Invalid input"),
+              },
+            },
+          },
+        }
+      : {}),
+    ...(freeSample && env.FREE_SAMPLE_KEYWORD_METRICS
       ? {
           "/api/v1/free-sample": {
             post: {
@@ -79,7 +100,7 @@ export function buildOpenApi({ env, pipeline, network, freeSample, giftcards }: 
       get: {
         operationId: "findLocation",
         summary: "Find city/region location codes in Germany, Austria and Switzerland (free)",
-        description: "City/region codes work for google-serp, local-business, news-search, image-search and local-market-check. All other services take country codes (2276 Germany, 2040 Austria, 2756 Switzerland).",
+        description: "City/region codes work for google-serp, local-business, news-search, local-market-check, business-profile and google-ai-mode. All other services take country codes (2276 Germany, 2040 Austria, 2756 Switzerland).",
         tags: ["free"],
         security: [],
         parameters: [
@@ -101,7 +122,7 @@ export function buildOpenApi({ env, pipeline, network, freeSample, giftcards }: 
           content: {
             "application/json": {
               schema: { type: "object", properties: { text: { type: "string", minLength: 10, maxLength: 300 } }, required: ["text"], additionalProperties: false },
-              examples: { default: { value: { text: "Backlink summary for a domain, about 0.05 USDC" } } },
+              examples: { default: { value: { text: "<describe the data tool you need and a fair price>" } } },
             },
           },
         },

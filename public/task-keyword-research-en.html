@@ -3,8 +3,15 @@
 <title>Check keywords for your website – {{NAME}}</title>
 <meta name="description" content="Choose search terms for a client website using search volume, cost per click and advertising competition.">
 <link rel="canonical" href="{{BASE_URL}}/keyword-research"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/keyword-research"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/keyword-recherche">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="dark"></head>
-<body class="task-page"><header class="top"><div class="wrap bar"><a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a><div class="navgroup"><nav aria-label="Navigation"><a href="#result">Result</a><a href="#task">Agent task</a><a href="/connect">Setup</a></nav><a class="lang" href="/de/keyword-recherche" hreflang="de">DE</a></div></div></header>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="task-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/planner">Planner</a><a href="/status">Status</a></nav>
+    <div class="actions"><a class="lang" href="/de/keyword-recherche" hreflang="de">DE</a><a class="btn primary navcta" href="/connect">Get started</a></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#result">Result</a><a href="#task">Agent task</a><a href="/connect">Setup</a></div></nav>
 <main><section class="hero wrap"><p class="eyebrow">For agencies and AI agents</p><h1>Check keywords for your website</h1><p class="lead">Choose search terms for a client website using search volume, cost per click and advertising competition.</p><div class="cta"><a class="btn primary" href="#task">Get the agent task</a><a class="btn" href="/api/v1/services">Current catalog</a></div>{{MODE_NOTE}}{{TASK_STATUS}}
 <p><strong>{{KEYWORD_METRICS_PRICE}} USDC</strong> · per request</p><p>One Keyword Metrics request for your chosen terms and one country. Start with a short list; the live catalog specifies the input limit.</p></section>
 <section id="result" class="wrap"><h2>What you receive</h2><p>A table per keyword with available monthly search volume, CPC and advertising competition. This helps an agency choose terms for a page brief.</p><p class="fine">Illustrative, shortened example. Invented values; not a live query or a purchased result.</p><pre><code>Search term | Monthly searches | CPC | Advertising competition

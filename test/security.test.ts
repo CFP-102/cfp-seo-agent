@@ -966,7 +966,7 @@ describe("2026-10-23 cost protection regressions", () => {
     }) as typeof fetch;
     const { store, pipeline } = livePipeline(fetchImpl);
     try {
-      const sample = createFreeSample({ store, pipeline, dailyLimit: 1 });
+      const sample = createFreeSample({ store, pipeline, dailyLimit: 1, legacyKeyword: true });
       expect((await sample.run("192.0.2.1", { keyword: "alpha" })).status).toBe(502);
       expect(store.upstreamSpendSince(new Date().toISOString().slice(0, 10))).toBeCloseTo(0.09);
       expect(sample.info().available_today).toBe(false);
@@ -1102,7 +1102,8 @@ describe("website and local-data security regressions", () => {
   it("rejects internal targets, credentials, excess snapshots and URL mismatches before charging", async () => {
     const events: Event[] = [];
     const up = routedUpstream(events);
-    const { app } = buildTestApp({ fetchImpl: up.impl, facilitator: fakeFacilitator(events) });
+    // website-changes is switched off since 2026-12-01; its adapter keeps the same guard and is tested enabled here.
+    const { app } = buildTestApp({ fetchImpl: up.impl, facilitator: fakeFacilitator(events), services: [...SERVICES, { ...websiteChanges, enabled: true }] });
     const base = await start(app);
     for (const url of ["http://127.0.0.1/", "http://[::1]/", "http://localhost/", "https://metadata.google.internal/", "https://example.local/", "https://u:p@example.com/", "https://example.com:8080/", "https://2130706433/", "file:///etc/passwd"]) {
       for (const service of [websiteContent, websiteChanges]) {
@@ -1399,7 +1400,7 @@ describe("admin and page-counter safety", () => {
   });
 });
 
-import { SERVICES as ALL_SERVICES } from "../src/services/index.js";
+import { ALL_SERVICES } from "../src/services/index.js";
 import { inputJsonSchema } from "../src/services/common.js";
 
 describe("published input schemas work with every discovery service", () => {
@@ -1545,10 +1546,12 @@ describe("extension responses in the settlement log", () => {
 });
 
 describe("agent commerce pages", () => {
-  it("serve with a strict CSP, no inline code, no leftover placeholders, and state that gift cards are not yet on sale", async () => {
+  it("serve with a strict CSP, no inline code and no leftover placeholders; gift card pages are gone from the site", async () => {
     const { app } = buildTestApp({ fetchImpl: routedUpstream([]).impl, env: { PAY_TO_ADDRESS: PAY_TO } });
     const base = await start(app);
-    for (const path of ["/giftcards", "/de/gutscheine", "/finance", "/de/finanzen"]) {
+    // Gift card pages were removed from the public site on 2026-12-01.
+    for (const path of ["/giftcards", "/de/gutscheine", "/giftcards-en.html", "/giftcards-de.html"]) expect((await fetch(base + path)).status, path).toBe(404);
+    for (const path of ["/finance", "/de/finanzen"]) {
       const res = await fetch(base + path);
       expect(res.status, path).toBe(200);
       const csp = res.headers.get("content-security-policy") ?? "";
@@ -1557,9 +1560,9 @@ describe("agent commerce pages", () => {
       const html = await res.text();
       expect(html, path).not.toMatch(/\{\{[A-Z_0-9]+\}\}/);
       expect(html, path).not.toMatch(/<script|\son[a-z]+=|style=/);
-      if (path.includes("gift") || path.includes("gutschein")) expect(html).toMatch(/In (preparation|Vorbereitung)/);
-      else expect(html).toMatch(/no partnership|keine Partnerschaft/);
+      expect(html).toMatch(/no partnership|keine Partnerschaft/);
+      expect(html, path).not.toMatch(/gutschein|giftcard/i);
     }
-    for (const path of ["/", "/de/"]) expect(await (await fetch(base + path)).text()).toMatch(/href="\/(de\/gutscheine|giftcards)"/);
+    for (const path of ["/", "/de/", "/llms.txt", "/sitemap.xml"]) expect(await (await fetch(base + path)).text(), path).not.toMatch(/\/(de\/gutscheine|giftcards)\b/);
   });
 });

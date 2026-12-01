@@ -64,6 +64,8 @@ const EnvSchema = z
     // Temporary higher limit (e.g. for a launch), used until FREE_SAMPLE_BOOST_UNTIL (ISO time), then the normal limit applies again.
     FREE_SAMPLE_BOOST_LIMIT: z.coerce.number().int().min(0).max(1000).default(0),
     FREE_SAMPLE_BOOST_UNTIL: z.union([z.string().datetime(), z.literal("")]).default(""),
+    // Legacy one-keyword sample of keyword-metrics (POST /api/v1/free-sample). Off since 2026-12-01: high upstream cost, no conversions.
+    FREE_SAMPLE_KEYWORD_METRICS: bool.default(false),
 
     // E-mail alerts to the operator (all optional; off unless ALERT_EMAIL_TO, SMTP_HOST, SMTP_USER and SMTP_PASSWORD are set).
     ALERT_EMAIL_TO: z.union([z.string().email(), z.literal("")]).default(""),

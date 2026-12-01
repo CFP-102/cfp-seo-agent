@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purchase guide – {{NAME}}</title><meta name="description" content="Make your first SEO data request with REST or MCP. Preview for free, then approve one x402 payment in USDC on Base."><link rel="canonical" href="{{BASE_URL}}/quickstart.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><div class="wrap bar"><a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a><nav aria-label="Guide"><a href="#rest">REST</a><a href="#mcp">MCP</a><a href="#help">Help</a></nav></div></header>
+<body><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/planner">Planner</a><a href="/status">Status</a></nav>
+    <div class="actions"><a class="btn primary navcta" href="/connect">Get started</a></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#rest">REST</a><a href="#mcp">MCP</a><a href="#help">Help</a></div></nav>
 <main class="wrap legal"><p class="eyebrow">Your first call</p><h1>Buy data with REST or MCP</h1>
 <p class="lead">Preview for free, then approve a single purchase. You do not need a customer account or a DataForSEO API key.</p>
 {{MODE_NOTE}}<p>This example uses Google SERP: up to 10 organic Google results for one search query. Current price: <strong>{{SERP_PRICE}} USDC</strong>. The <a href="/api/v1/services">live catalog</a> and payment request specify the applicable network and price. This service is for <strong>businesses only (B2B)</strong> and is subject to the <a href="/legal.html#terms">terms of use</a>.</p>

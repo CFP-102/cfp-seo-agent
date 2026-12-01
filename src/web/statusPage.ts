@@ -94,11 +94,11 @@ export function renderStatusPage(st: Status, lang: "en" | "de", values: { NAME: 
 <link rel="alternate" hreflang="en" href="${values.BASE_URL}/status">
 <link rel="alternate" hreflang="de" href="${values.BASE_URL}/de/status">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="${home}"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${values.NAME}</span></a><div class="navgroup"><nav aria-label="Main"><a href="${home}#services">${lang === "en" ? "Services" : "Dienste"}</a><a href="${home}#docs">${lang === "en" ? "Docs" : "Entwickler"}</a><a href="#uptime" aria-current="page">Status</a></nav><a class="lang" href="${other.href}" hreflang="${other.label.toLowerCase()}">${other.label}</a></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="${home}"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${values.NAME}</span></a><nav class="mainnav" aria-label="${lang === "en" ? "Main" : "Hauptmenü"}"><a href="${home}#services">${lang === "en" ? "Services" : "Dienste"}</a><a href="${lang === "en" ? "/agencies" : "/de/agenturen"}">${lang === "en" ? "Agencies" : "Agenturen"}</a><a href="${lang === "en" ? "/planner" : "/de/planer"}">${lang === "en" ? "Planner" : "Planer"}</a><a href="#uptime" aria-current="page">Status</a></nav><div class="actions"><a class="lang" href="${other.href}" hreflang="${other.label.toLowerCase()}">${other.label}</a><a class="btn primary navcta" href="${lang === "en" ? "/connect" : "/de/einrichten"}">${lang === "en" ? "Get started" : "Loslegen"}</a></div></div></header>
 <main>
 <section class="hero wrap">
   <p class="eyebrow">${esc(t.kicker)}</p>

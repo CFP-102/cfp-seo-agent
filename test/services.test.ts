@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { checkLocale, defaultLanguage } from "../src/config/locales.js";
 import { DFS_PRICES, SERVICE_CONFIG } from "../src/config/services.js";
 import { domainString, serpKeyword } from "../src/services/common.js";
-import { SERVICES } from "../src/services/index.js";
+import { ALL_SERVICES, SERVICES } from "../src/services/index.js";
 import { aiKeywordDemand } from "../src/services/aiKeywordDemand.js";
 import { competitors } from "../src/services/competitors.js";
 import { googleSerp } from "../src/services/googleSerp.js";
@@ -32,7 +32,8 @@ const US = { location_code: 2840, language_code: "en" };
 
 describe("registry", () => {
   it("has all services, matching config, unique ids and routes", () => {
-    expect(SERVICES.map((s) => s.id).sort()).toEqual(Object.keys(SERVICE_CONFIG).sort());
+    expect(ALL_SERVICES.map((s) => s.id).sort()).toEqual(Object.keys(SERVICE_CONFIG).sort());
+    expect(SERVICES.map((s) => s.id).sort()).toEqual(Object.keys(SERVICE_CONFIG).filter((id) => SERVICE_CONFIG[id]!.enabled).sort());
     expect(new Set(SERVICES.map((s) => s.route)).size).toBe(SERVICES.length);
     for (const s of SERVICES) {
       expect(s.name.length, s.id).toBeLessThanOrEqual(32);
@@ -63,6 +64,16 @@ describe("registry", () => {
       "content-plan-shift": { posts: [{ key: "p1", publish: "2026-11-13" }], move: { post_key: "p1", step: "publish", new_date: "2026-11-14" } },
       "shoot-location-check": { latitude: 47.867, longitude: 12.44, date: "2026-10-26" },
       "open-data-search": { source: "openbydata", query: "Chiemgau" },
+      "weather-forecast": { latitude: 47.857, longitude: 12.123, days: 10 },
+      "dns-check": { domain: "example.com" },
+      "business-profile": { keyword: "example bakery rosenheim", location_code: 2276, language_code: "de" },
+      "backlinks-summary": { domain: "example.com" },
+      lighthouse: { url: "https://example.com/" },
+      "youtube-search": { keyword: "imagefilm", location_code: 2276, language_code: "de" },
+      "google-ai-mode": { keyword: "video production", location_code: 2276, language_code: "de" },
+      "public-holidays": { region: "DE-BY" },
+      "exchange-rates": { base: "USD", symbols: ["EUR"] },
+      "vat-check": { vat_number: "DE314196886" },
       "website-check": { url: "https://example.com/", link_urls: ["https://example.com/about", "https://example.com/contact"] },
       "website-content": { url: "https://example.com/" },
       "website-changes": { url: "https://example.com/", previous: { url: "https://example.com/", text: "Old example." } },
@@ -250,6 +261,13 @@ describe("price list sanity", () => {
       domainTechPerTask: 0.012,
       newsLivePerPage: 0.002,
       imagesLivePerPage: 0.002,
+      // checked 2026-12-01
+      businessInfoLive: 0.0054,
+      backlinksPerTask: 0.024,
+      backlinksPerRow: 0.000036,
+      lighthouseLive: 0.005,
+      youtubeLivePer20: 0.002,
+      aiModeLive: 0.004,
     });
   });
 });

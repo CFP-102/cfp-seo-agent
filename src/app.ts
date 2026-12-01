@@ -17,7 +17,7 @@ import type { GiftCardProvider } from "./commerce/provider.js";
 import type { FacilitatorClient } from "@x402/core/server";
 
 /** Services whose upstream (Google SERP family) accepts city/region codes. */
-export const SERP_FAMILY = ["google-serp", "local-business", "news-search", "image-search", "local-market-check"];
+export const SERP_FAMILY = ["google-serp", "local-business", "news-search", "local-market-check", "business-profile", "google-ai-mode"];
 import type { Pipeline, Prepared } from "./services/pipeline.js";
 import type { ServiceDefinition } from "./services/types.js";
 
@@ -89,6 +89,7 @@ export function createApp(deps: AppDeps) {
     store,
     dailyLimit: env.FREE_SAMPLE_DAILY_LIMIT,
     boost: env.FREE_SAMPLE_BOOST_UNTIL ? { limit: env.FREE_SAMPLE_BOOST_LIMIT, until: new Date(env.FREE_SAMPLE_BOOST_UNTIL) } : undefined,
+    legacyKeyword: env.FREE_SAMPLE_KEYWORD_METRICS,
   });
   app.post("/api/v1/free-sample", limiter, async (req, res) => {
     const out = await freeSample.run(req.ip, req.body);

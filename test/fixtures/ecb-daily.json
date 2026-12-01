@@ -1,0 +1,12 @@
+{
+ "_fixture_note": "Hand-made fixture in the documented ECB eurofxref-daily.xml shape (invented rates).",
+ "tasks": [
+  {
+   "result": [
+    {
+     "ecb_xml": "<gesmes:Envelope><Cube><Cube time='2026-11-30'><Cube currency='USD' rate='1.0790'/><Cube currency='JPY' rate='161.20'/><Cube currency='GBP' rate='0.8441'/><Cube currency='CHF' rate='0.9387'/><Cube currency='SEK' rate='11.402'/><Cube currency='NOK' rate='11.705'/><Cube currency='DKK' rate='7.4593'/><Cube currency='PLN' rate='4.2950'/><Cube currency='CZK' rate='25.012'/><Cube currency='HUF' rate='396.55'/><Cube currency='AUD' rate='1.6410'/><Cube currency='CAD' rate='1.4980'/></Cube></Cube></gesmes:Envelope>"
+    }
+   ]
+  }
+ ]
+}

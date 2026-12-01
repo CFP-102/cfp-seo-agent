@@ -1,0 +1,19 @@
+{
+ "_fixture_note": "Hand-made fixture with documentation addresses and invented records (not a real domain's DNS).",
+ "tasks": [
+  {
+   "result": [
+    {
+     "a": ["192.0.2.10"],
+     "aaaa": ["2001:db8::10"],
+     "ns": ["ns1.example.net", "ns2.example.net"],
+     "mx": [{ "exchange": "mx2.example.net", "priority": 20 }, { "exchange": "mx1.example.net", "priority": 10 }],
+     "txt": ["v=spf1 include:_spf.example.net -all"],
+     "dmarc": ["v=DMARC1; p=reject; rua=mailto:dmarc@example.com"],
+     "caa": [{ "tag": "issue", "value": "letsencrypt.org" }],
+     "nxdomain": false
+    }
+   ]
+  }
+ ]
+}

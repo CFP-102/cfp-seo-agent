@@ -9,24 +9,18 @@
 <link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/agenturen">
 <link rel="alternate" hreflang="en" href="{{BASE_URL}}/agencies">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-pay-to="{{PAY_TO_ADDRESS}}" data-network="{{NETWORK}}">
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
-    <div class="navgroup">
-      <nav aria-label="Main">
-        <a href="#testen">Try it</a>
-        <a href="#einbinden">Integrate</a>
-        <a href="#faq">FAQ</a>
-        <a href="/status">Status</a>
-      </nav>
-      <a class="lang" href="/de/agenturen" hreflang="de" lang="de">DE</a>
-    </div>
+    <nav class="mainnav" aria-label="Main"><a href="/#services">Services</a><a href="/agencies" aria-current="page">Agencies</a><a href="/planner">Planner</a><a href="/status">Status</a></nav>
+    <div class="actions"><a class="lang" href="/de/agenturen" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/connect">Get started</a></div>
   </div>
 </header>
+<nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#testen">Try it</a><a href="#einbinden">Integrate</a><a href="#faq">FAQ</a></div></nav>
 
 <main>
 <section class="hero wrap">

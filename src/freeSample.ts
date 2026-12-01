@@ -32,11 +32,15 @@ export interface FreeSampleDeps {
   dailyLimit: number;
   /** Optional temporary limit that applies while `now < boostUntil`. */
   boost?: { limit: number; until: Date };
+  /** Legacy one-keyword keyword-metrics sample on POST /api/v1/free-sample (off by default). */
+  legacyKeyword?: boolean;
   now?: () => Date;
 }
 
 /** Per-service samples: any single-call service priced at or below this amount (packages never). */
 export const FREE_SAMPLE_MAX_PRICE_USDC = 0.05;
+/** Samples only for services whose worst-case upstream cost is at most this (2026-12-01: keeps costly calls such as backlinks paid-only). */
+export const FREE_SAMPLE_MAX_UPSTREAM_USD = 0.02;
 /** Failed samples per client and UTC day before further samples are refused. */
 export const MAX_FAILED_SAMPLES_PER_CLIENT = 3;
 
@@ -61,7 +65,7 @@ export function createFreeSample(deps: FreeSampleDeps) {
   };
   const service = () => pipeline.services.find((s) => s.id === FREE_SAMPLE_SERVICE_ID);
   const on = () => limit() > 0;
-  const eligible = (s: ServiceDefinition) => pipeline.isEnabled(s) && !s.extraSteps?.length && !s.executeRemote && !s.executeLocal && serviceConfig(s.id).category !== "content" && Number(s.priceUsdc) <= FREE_SAMPLE_MAX_PRICE_USDC;
+  const eligible = (s: ServiceDefinition) => pipeline.isEnabled(s) && !s.extraSteps?.length && !s.executeRemote && !s.executeLocal && serviceConfig(s.id).category !== "content" && Number(s.priceUsdc) <= FREE_SAMPLE_MAX_PRICE_USDC && serviceConfig(s.id).worstCaseUsd <= FREE_SAMPLE_MAX_UPSTREAM_USD;
   const eligibleIds = () => pipeline.services.filter(eligible).map((s) => s.id);
 
   /** Shared core: limits, budget, one upstream call, ledger. `key` identifies "this client, this sample kind". */
@@ -118,14 +122,14 @@ export function createFreeSample(deps: FreeSampleDeps) {
   }
 
   return {
-    enabled: () => on() && Boolean(service()) && pipeline.isEnabled(service()!),
+    enabled: () => on() && (!deps.legacyKeyword || (Boolean(service()) && pipeline.isEnabled(service()!))),
+    legacyKeyword: () => Boolean(deps.legacyKeyword),
     /** For the public catalog. */
     info: () => (
       roll(),
       {
-        path: "/api/v1/free-sample",
+        ...(deps.legacyKeyword ? { path: "/api/v1/free-sample", service: FREE_SAMPLE_SERVICE_ID } : {}),
         per_client_per_day: 1,
-        service: FREE_SAMPLE_SERVICE_ID,
         per_service_path: "/api/v1/free-sample/{service-id}",
         per_service_max_price_usdc: String(FREE_SAMPLE_MAX_PRICE_USDC),
         per_service_eligible: eligibleIds(),
@@ -139,6 +143,9 @@ export function createFreeSample(deps: FreeSampleDeps) {
 
     /** Legacy sample: ONE keyword of keyword-metrics. */
     async run(ip: string | undefined, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> {
+      if (on() && !deps.legacyKeyword) {
+        return { status: 410, body: { error: "no_free_sample", message: `The one-keyword ${FREE_SAMPLE_SERVICE_ID} sample has ended. Use POST /api/v1/free-sample/{service-id} (single-call services up to ${FREE_SAMPLE_MAX_PRICE_USDC} USDC, see /api/v1/services) or the free preflight.` } };
+      }
       const svc = service();
       if (!svc || !on() || !pipeline.isEnabled(svc)) return { status: 404, body: { error: "not_found" } };
       const parsed = FreeSampleInput.safeParse(body ?? {});

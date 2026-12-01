@@ -18,6 +18,8 @@ export const WishInput = z.strictObject({
     .max(300, "at most 300 characters")
     // eslint-disable-next-line no-control-regex
     .refine((t) => !/[\u0000-\u001f\u007f]/.test(t), "text contains control characters")
+    // Crawlers replay the OpenAPI example verbatim; an unfilled "<...>" template is not a wish.
+    .refine((t) => !/^<[^>]*>$/.test(t), "replace the <placeholder> with your own text")
     .describe("Which data tool would you pay for, and roughly what for? No personal data, 10 to 300 characters."),
 });
 

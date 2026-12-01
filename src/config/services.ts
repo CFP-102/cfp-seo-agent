@@ -62,6 +62,11 @@ export const PLAN_SOURCES = {
   weather: "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations",
   protectedAreas: "https://www.lfu.bayern.de/gdi/wfs/natur/schutzgebiete",
 } as const;
+/** Fixed free public sources for the small reference services (one GET each after payment, no key, no redirects). */
+export const FREE_SOURCES = {
+  ecbDaily: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  vies: "https://ec.europa.eu/taxation_customs/vies/rest-api/ms",
+} as const;
 /** Manual OSM pilot import only; no public Overpass backend for buyer calls. */
 export const OSM_IMPORT = {
   endpoint: "https://overpass-api.de/api/interpreter",
@@ -70,6 +75,8 @@ export const OSM_IMPORT = {
   responseBytes: 5242880, elements: 10000, tagChars: 200,
 } as const;
 export const REGIONAL_LIMITS = { records: 10000, results: 20, queryChars: 80 } as const;
+/** DNS check: bounded records per type, value length and resolver timeout per query. */
+export const DNS_LIMITS = { records: 10, valueChars: 300, timeoutMs: 3000 } as const;
 
 export const DFS_PRICES = {
   /** Google Ads search_volume Live: flat per task, independent of keyword count. */
@@ -95,10 +102,23 @@ export const DFS_PRICES = {
   imagesLivePerPage: 0.002,
   /** Domain Analytics Technologies, domain_technologies Live: per task. */
   domainTechPerTask: 0.012,
+  /** Prices below checked on dataforseo.com/pricing 2026-12-01 (after the 2026-07-01 price update). */
+  /** Business Data Google My Business Info Live: per profile. */
+  businessInfoLive: 0.0054,
+  /** Backlinks API (no monthly minimum since 2026-07-01): per task + per returned row; summary returns one row. */
+  backlinksPerTask: 0.024,
+  backlinksPerRow: 0.000036,
+  /** On-Page Lighthouse Live: per task (same price live or queued). */
+  lighthouseLive: 0.005,
+  /** YouTube organic SERP Live: per block of 20 results. */
+  youtubeLivePer20: 0.002,
+  /** Google AI Mode SERP Live: per SERP. */
+  aiModeLive: 0.004,
 } as const;
 
 const labs = (items: number) => DFS_PRICES.labsPerTask + items * DFS_PRICES.labsPerItem;
 
+/** Switched off 2026-12-01 (never bought by an outside wallet): bing-serp, image-search, shoot-location-check, website-changes, shoot-day-plan. Code stays; set enabled: true to bring one back. */
 export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
   "video-recipes": {
     id: "video-recipes", name: "Video Recipes (Shot Lists)", route: "/api/v1/video-recipes",
@@ -110,7 +130,7 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
   "shoot-day-plan": {
     id: "shoot-day-plan", name: "Shoot Day Planner", route: "/api/v1/shoot-day-plan",
     worstCaseUsd: 0, priceUsdc: "0.03", referencePriceUsdc: null,
-    enabled: true, maxInputs: PLAN_LIMITS.shoots, maxResults: PLAN_LIMITS.shoots,
+    enabled: false, maxInputs: PLAN_LIMITS.shoots, maxResults: PLAN_LIMITS.shoots,
     dataforseoEndpoint: "local:shoot-day-plan", maxUpstreamCostUsd: 0,
     cacheTtlSeconds: 0, upstreamPerMinute: 30, category: "content",
   },
@@ -138,9 +158,79 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
   "shoot-location-check": {
     id: "shoot-location-check", name: "Shoot Location Check (package)", route: "/api/v1/shoot-location-check",
     worstCaseUsd: 0, priceUsdc: "0.04", referencePriceUsdc: null,
-    enabled: true, maxInputs: 1, maxResults: PLAN_LIMITS.areaResults,
+    enabled: false, maxInputs: 1, maxResults: PLAN_LIMITS.areaResults,
     dataforseoEndpoint: "direct:shoot-location-check", maxUpstreamCostUsd: 0,
     cacheTtlSeconds: 0, upstreamPerMinute: 10, category: "content",
+  },
+  "weather-forecast": {
+    id: "weather-forecast", name: "Weather Forecast (DWD)", route: "/api/v1/weather-forecast",
+    worstCaseUsd: 0, priceUsdc: "0.003", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: PLAN_LIMITS.forecastDays + 1,
+    dataforseoEndpoint: "direct:weather-forecast", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 0, upstreamPerMinute: 30,
+  },
+  "dns-check": {
+    id: "dns-check", name: "DNS and Email Check", route: "/api/v1/dns-check",
+    worstCaseUsd: 0, priceUsdc: "0.005", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: DNS_LIMITS.records,
+    dataforseoEndpoint: "direct:dns-check", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 0, upstreamPerMinute: 20,
+  },
+  "business-profile": {
+    id: "business-profile", name: "Google Business Profile", route: "/api/v1/business-profile",
+    worstCaseUsd: DFS_PRICES.businessInfoLive, priceUsdc: "0.02", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 1,
+    dataforseoEndpoint: "/v3/business_data/google/my_business_info/live", maxUpstreamCostUsd: 0.01,
+    cacheTtlSeconds: 24 * 3600, upstreamPerMinute: 30,
+  },
+  "backlinks-summary": {
+    id: "backlinks-summary", name: "Backlinks Summary", route: "/api/v1/backlinks-summary",
+    worstCaseUsd: DFS_PRICES.backlinksPerTask + DFS_PRICES.backlinksPerRow, priceUsdc: "0.05", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 5,
+    dataforseoEndpoint: "/v3/backlinks/summary/live", maxUpstreamCostUsd: 0.03,
+    cacheTtlSeconds: 7 * 24 * 3600, upstreamPerMinute: 30,
+  },
+  lighthouse: {
+    id: "lighthouse", name: "Lighthouse PageSpeed Check", route: "/api/v1/lighthouse",
+    worstCaseUsd: DFS_PRICES.lighthouseLive, priceUsdc: "0.015", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 8,
+    dataforseoEndpoint: "/v3/on_page/lighthouse/live/json", maxUpstreamCostUsd: 0.01,
+    cacheTtlSeconds: 3600, upstreamPerMinute: 20,
+  },
+  "youtube-search": {
+    id: "youtube-search", name: "YouTube Search", route: "/api/v1/youtube-search",
+    worstCaseUsd: DFS_PRICES.youtubeLivePer20, priceUsdc: "0.015", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 20,
+    dataforseoEndpoint: "/v3/serp/youtube/organic/live/advanced", maxUpstreamCostUsd: 0.005,
+    cacheTtlSeconds: 6 * 3600, upstreamPerMinute: 30,
+  },
+  "google-ai-mode": {
+    id: "google-ai-mode", name: "Google AI Mode Answer", route: "/api/v1/google-ai-mode",
+    worstCaseUsd: DFS_PRICES.aiModeLive, priceUsdc: "0.02", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 20,
+    dataforseoEndpoint: "/v3/serp/google/ai_mode/live/advanced", maxUpstreamCostUsd: 0.01,
+    cacheTtlSeconds: 6 * 3600, upstreamPerMinute: 30,
+  },
+  "public-holidays": {
+    id: "public-holidays", name: "Public Holidays DE/AT/CH", route: "/api/v1/public-holidays",
+    worstCaseUsd: 0, priceUsdc: "0.002", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 30,
+    dataforseoEndpoint: "local:public-holidays", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 0, upstreamPerMinute: 60,
+  },
+  "exchange-rates": {
+    id: "exchange-rates", name: "ECB Exchange Rates", route: "/api/v1/exchange-rates",
+    worstCaseUsd: 0, priceUsdc: "0.002", referencePriceUsdc: null,
+    enabled: true, maxInputs: 40, maxResults: 40,
+    dataforseoEndpoint: "direct:exchange-rates", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 1800, upstreamPerMinute: 20,
+  },
+  "vat-check": {
+    id: "vat-check", name: "EU VAT Number Check", route: "/api/v1/vat-check",
+    worstCaseUsd: 0, priceUsdc: "0.005", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 1,
+    dataforseoEndpoint: "direct:vat-check", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 0, upstreamPerMinute: 20,
   },
   "open-data-search": {
     id: "open-data-search", name: "Open Data Catalog Search", route: "/api/v1/open-data-search",
@@ -158,7 +248,7 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
   },
   "website-content": {
     id: "website-content", name: "Website Content", route: "/api/v1/website-content",
-    worstCaseUsd: DFS_PRICES.instantPagesPerPage, priceUsdc: "0.02", referencePriceUsdc: null,
+    worstCaseUsd: DFS_PRICES.instantPagesPerPage, priceUsdc: "0.005", referencePriceUsdc: null,
     enabled: true, maxInputs: 1, maxResults: 40,
     dataforseoEndpoint: "/v3/on_page/content_parsing/live", maxUpstreamCostUsd: 0.005,
     cacheTtlSeconds: 300, upstreamPerMinute: 30,
@@ -166,7 +256,7 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
   "website-changes": {
     id: "website-changes", name: "Website Changes", route: "/api/v1/website-changes",
     worstCaseUsd: DFS_PRICES.instantPagesPerPage, priceUsdc: "0.025", referencePriceUsdc: null,
-    enabled: true, maxInputs: 1, maxResults: 40,
+    enabled: false, maxInputs: 1, maxResults: 40,
     dataforseoEndpoint: "/v3/on_page/content_parsing/live", maxUpstreamCostUsd: 0.005,
     cacheTtlSeconds: 0, upstreamPerMinute: 30,
   },
@@ -338,7 +428,7 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
     worstCaseUsd: DFS_PRICES.bingLivePerPage,
     priceUsdc: "0.02",
     referencePriceUsdc: null,
-    enabled: true,
+    enabled: false,
     maxInputs: 1,
     maxResults: 10,
     dataforseoEndpoint: "/v3/serp/bing/organic/live/advanced",
@@ -428,7 +518,7 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
     worstCaseUsd: DFS_PRICES.imagesLivePerPage,
     priceUsdc: "0.02",
     referencePriceUsdc: "0.03",
-    enabled: true,
+    enabled: false,
     maxInputs: 1,
     maxResults: 20,
     dataforseoEndpoint: "/v3/serp/google/images/live/advanced",

@@ -1,0 +1,113 @@
+{
+ "_fixture_note": "Trimmed DataForSEO SANDBOX response (dummy data in the real response shape), fetched 2026-12-01 at no cost.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "backlinks",
+    "summary",
+    "live"
+   ],
+   "result": [
+    {
+     "target": "dataforseo.com",
+     "first_seen": "2019-01-15 23:54:14 +00:00",
+     "lost_date": null,
+     "rank": 60,
+     "backlinks": 280286,
+     "backlinks_spam_score": 16,
+     "crawled_pages": 209888,
+     "info": {
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "cms": "wordpress",
+      "platform_type": [
+       "organization"
+      ],
+      "ip_address": "178.63.191.50",
+      "country": "US",
+      "is_ip": false,
+      "target_spam_score": 2
+     },
+     "internal_links_count": 2808878,
+     "external_links_count": 8632784,
+     "broken_backlinks": 2250,
+     "broken_pages": 189,
+     "referring_domains": 3915,
+     "referring_domains_nofollow": 0,
+     "referring_main_domains": 3742,
+     "referring_main_domains_nofollow": 0,
+     "referring_ips": 2947,
+     "referring_subnets": 1604,
+     "referring_pages": 272458,
+     "referring_pages_nofollow": 0,
+     "referring_links_tld": {
+      "jetzt": 167198,
+      "de": 82625,
+      "com": 10399,
+      "net": 1603,
+      "ai": 1530,
+      "io": 1132,
+      "pl": 1129,
+      "dev": 1060,
+      "blogspot.com": 859,
+      "org": 758
+     },
+     "referring_links_types": {
+      "image": 172595,
+      "anchor": 72598,
+      "redirect": 27262,
+      "canonical": 3
+     },
+     "referring_links_attributes": {
+      "noopener": 8259,
+      "noreferrer": 4687,
+      "sponsored": 87,
+      "external": 60,
+      "ugc": 4,
+      "bookmark": 3,
+      "author": 1
+     },
+     "referring_links_platform_types": {
+      "unknown": 178060,
+      "organization": 64690,
+      "blogs": 5391,
+      "cms": 4514,
+      "news": 1243,
+      "ecommerce": 903,
+      "message-boards": 61
+     },
+     "referring_links_semantic_locations": {
+      "": 255804,
+      "article": 6440,
+      "section": 6038,
+      "main": 2304,
+      "header": 607,
+      "footer": 567,
+      "details": 274,
+      "aside": 236,
+      "figcaption": 102,
+      "figure": 76
+     },
+     "referring_links_countries": {
+      "": 178062,
+      "DE": 83106,
+      "US": 3638,
+      "IO": 1541,
+      "AI": 1531,
+      "PL": 1271,
+      "WW": 909,
+      "CC": 415,
+      "CA": 238,
+      "UA": 204
+     }
+    }
+   ]
+  }
+ ]
+}

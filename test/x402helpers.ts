@@ -103,6 +103,11 @@ export const FIXTURE_BY_ENDPOINT: Record<string, string> = {
   "/v3/serp/google/news/live/advanced": "serp-google-news.json",
   "/v3/on_page/content_parsing/live": "onpage-content-parsing.json",
   "/v3/serp/google/images/live/advanced": "serp-google-images.json",
+  "/v3/business_data/google/my_business_info/live": "business-data-my-business-info.json",
+  "/v3/backlinks/summary/live": "backlinks-summary.json",
+  "/v3/on_page/lighthouse/live/json": "lighthouse-live.json",
+  "/v3/serp/youtube/organic/live/advanced": "serp-youtube-organic.json",
+  "/v3/serp/google/ai_mode/live/advanced": "serp-google-ai-mode.json",
 };
 
 export function routedUpstream(events: Event[]) {

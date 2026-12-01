@@ -244,5 +244,5 @@ export const contentMonthPlan: ServiceDefinition<Input, ReturnType<typeof plan>>
   inputSchema, estimateCostUsd: () => 0,
   validateInput: i => { const earliest = addDays(i.today ?? berlinToday(), 2 + i.min_shoot_lead_days + 2); return i.to < earliest ? `The period ends before the first possible publish date (${earliest}): preparation, shoot and edit need time. Choose a later "to".` : null; },
   buildRequest: i => [i], mapResult: (_task, i) => plan(i), executeLocal: plan,
-  example: exampleInput as unknown as Input, outputExample: compactExample(plan(example), 1, 18),
+  example: exampleInput as unknown as Input, outputExample: compactExample(plan(example), 1, 12),
 };

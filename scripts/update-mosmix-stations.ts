@@ -17,7 +17,8 @@ import { createInflateRaw } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const SOURCE = "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/all_stations/kml/MOSMIX_L_LATEST.kmz";
-const BOX = { south: 47.0, north: 55.3, west: 5.5, east: 15.4 };
+// Worldwide since 2026-12-01 (weather-forecast covers every MOSMIX station).
+const BOX = { south: -90, north: 90, west: -180, east: 180 };
 const arg = process.argv[2];
 if (process.argv.length > 3) { console.error("Usage: npx tsx scripts/update-mosmix-stations.ts [MOSMIX_L_LATEST.kmz]"); process.exit(1); }
 

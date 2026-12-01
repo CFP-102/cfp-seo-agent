@@ -19,7 +19,7 @@ echo "== sync files to $HOST:$DIR"
 ssh "$HOST" "mkdir -p '$DIR' && command -v rsync >/dev/null || (apt-get update -qq && apt-get install -y -qq rsync >/dev/null)"
 rsync -az --delete \
   --exclude node_modules --exclude dist --exclude data --exclude .git --exclude '.env*' \
-  --exclude test --exclude docs --exclude HANDOFF.md --exclude AGENTS.md --exclude '*.zip' --exclude '.DS_Store' --exclude coverage --exclude 'scripts/_*' \
+  --exclude test --exclude docs --exclude HANDOFF.md --exclude AGENTS.md --exclude '*.zip' --exclude '.DS_Store' --exclude coverage --exclude 'scripts/_*' --exclude .claude --exclude archive \
   ./ "$HOST:$DIR/"
 
 echo "== install config (mode 600)"

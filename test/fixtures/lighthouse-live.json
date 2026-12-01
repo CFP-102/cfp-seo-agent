@@ -1,0 +1,199 @@
+{
+ "_fixture_note": "Trimmed DataForSEO SANDBOX response (dummy data in the real response shape), fetched 2026-12-01 at no cost.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "on_page",
+    "lighthouse",
+    "live",
+    "json"
+   ],
+   "result": [
+    {
+     "lighthouseVersion": "13.4.0",
+     "requestedUrl": "https://dataforseo.com/",
+     "mainDocumentUrl": "https://dataforseo.com/",
+     "finalDisplayedUrl": "https://dataforseo.com/",
+     "finalUrl": "https://dataforseo.com/",
+     "fetchTime": "2026-11-29T11:56:25.462Z",
+     "gatherMode": "navigation",
+     "runWarnings": [],
+     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/132.0.0.0 Safari/537.36",
+     "audits": {
+      "interactive": {
+       "id": "interactive",
+       "title": "Time to Interactive",
+       "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+       "score": 0.5,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 4498.419499999999,
+       "numericUnit": "millisecond",
+       "displayValue": "4.5 s"
+      },
+      "first-contentful-paint": {
+       "id": "first-contentful-paint",
+       "title": "First Contentful Paint",
+       "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+       "score": 0.88,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 958.5832999999999,
+       "numericUnit": "millisecond",
+       "displayValue": "1.0 s",
+       "scoringOptions": {
+        "p10": 934,
+        "median": 1600
+       }
+      },
+      "total-blocking-time": {
+       "id": "total-blocking-time",
+       "title": "Total Blocking Time",
+       "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+       "score": 1,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 2.5,
+       "numericUnit": "millisecond",
+       "displayValue": "0 ms",
+       "scoringOptions": {
+        "p10": 150,
+        "median": 350
+       }
+      },
+      "largest-contentful-paint": {
+       "id": "largest-contentful-paint",
+       "title": "Largest Contentful Paint",
+       "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+       "score": 0.73,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 1705.2923999999996,
+       "numericUnit": "millisecond",
+       "displayValue": "1.7 s",
+       "scoringOptions": {
+        "p10": 1200,
+        "median": 2400
+       }
+      },
+      "server-response-time": {
+       "id": "server-response-time",
+       "title": "Initial server response time was short",
+       "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+       "score": 1,
+       "scoreDisplayMode": "metricSavings",
+       "numericValue": 49,
+       "numericUnit": "millisecond",
+       "displayValue": "Root document took 50 ms",
+       "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+       },
+       "guidanceLevel": 1,
+       "details": {
+        "type": "opportunity"
+       }
+      },
+      "redirects": {
+       "id": "redirects",
+       "title": "Avoid multiple page redirects",
+       "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+       "score": 1,
+       "scoreDisplayMode": "metricSavings",
+       "numericValue": 0,
+       "numericUnit": "millisecond",
+       "displayValue": "",
+       "metricSavings": {
+        "LCP": 0,
+        "FCP": 0
+       },
+       "guidanceLevel": 2,
+       "details": {
+        "type": "opportunity"
+       }
+      },
+      "cumulative-layout-shift": {
+       "id": "cumulative-layout-shift",
+       "title": "Cumulative Layout Shift",
+       "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+       "score": 1,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 0.0019936951667980035,
+       "numericUnit": "unitless",
+       "displayValue": "0.002",
+       "scoringOptions": {
+        "p10": 0.1,
+        "median": 0.25
+       },
+       "details": {
+        "type": "debugdata"
+       }
+      },
+      "unminified-css": {
+       "id": "unminified-css",
+       "title": "Minify CSS",
+       "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+       "score": 0.5,
+       "scoreDisplayMode": "metricSavings",
+       "numericValue": 0,
+       "numericUnit": "millisecond",
+       "displayValue": "Est savings of 6 KiB",
+       "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+       },
+       "guidanceLevel": 3,
+       "details": {
+        "type": "opportunity"
+       }
+      },
+      "speed-index": {
+       "id": "speed-index",
+       "title": "Speed Index",
+       "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+       "score": 0.42,
+       "scoreDisplayMode": "numeric",
+       "numericValue": 2491.6513110259557,
+       "numericUnit": "millisecond",
+       "displayValue": "2.5 s",
+       "scoringOptions": {
+        "p10": 1311,
+        "median": 2300
+       }
+      }
+     },
+     "categories": {
+      "performance": {
+       "id": "performance",
+       "title": "Performance",
+       "score": 0.86
+      },
+      "accessibility": {
+       "id": "accessibility",
+       "title": "Accessibility",
+       "score": 0.72
+      },
+      "best-practices": {
+       "id": "best-practices",
+       "title": "Best Practices",
+       "score": 0.77
+      },
+      "seo": {
+       "id": "seo",
+       "title": "SEO",
+       "score": 0.85
+      },
+      "agentic-browsing": {
+       "id": "agentic-browsing",
+       "title": "Agentic Browsing",
+       "score": 0.67
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

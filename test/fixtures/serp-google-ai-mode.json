@@ -1,0 +1,473 @@
+{
+ "_fixture_note": "Trimmed DataForSEO SANDBOX response (dummy data in the real response shape), fetched 2026-12-01 at no cost.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "serp",
+    "google",
+    "ai_mode",
+    "live",
+    "advanced"
+   ],
+   "result": [
+    {
+     "keyword": "albert einstein",
+     "type": "ai_mode",
+     "se_domain": "google.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "check_url": "https://www.google.com/search?q=albert%20einstein&hl=en&gl=US&udm=50&uule=w+CAIQIFISCQs2MuSEtepUEUK33kOSuTsc",
+     "datetime": "2026-12-01 10:57:33 +00:00",
+     "spell": null,
+     "refinement_chips": null,
+     "item_types": [
+      "ai_overview"
+     ],
+     "se_results_count": 0,
+     "items_count": 1,
+     "items": [
+      {
+       "type": "ai_overview",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "page": 1,
+       "position": "left",
+       "xpath": "/html[1]/body[1]/div[2]/div[1]/div[9]/div[1]/section[1]/div[1]/div[1]/div[4]/div[5]/div[1]/div[2]/div[1]/div[3]",
+       "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:32)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:33)\n![Albert Einstein – Biographical - NobelPrize.org](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:34)\n![Einstein&#39;s legacy](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:35)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:36)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:37)\n![Albert Einstein: His life, theories and impact on science | Space](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:38)\n![Albert Einstein | HISTORY](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:39)\n\n [Highlight start] **Albert Einstein (1879–1955) was a German-born theoretical physicist** widely regarded as one of the most influential scientists in history [Highlight end] . He reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)\n\n#### Major Scientific Contributions\n\n- **Special and General Relativity.** In 1905, Einstein introduced special relativity, demonstrating that time and space are relative to the observer's motion. A decade later, he published general relativity, redefining gravity as the warping of spacetime by mass and energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/shorts/wNTB5C4DnNQ)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **Mass–Energy Equivalence (E=mc²).** Derived from special relativity, this equation proves that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **Photoelectric Effect.** Einstein proposed that light behaves as discrete packets of energy (photons) rather than just a continuous wave. This breakthrough earned him the [1921 Nobel Prize in Physics](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/) and helped launch quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[4]](https://www.alberteinstein.com/)\n- **Brownian Motion.** His mathematical explanation of the erratic movement of particles suspended in fluid provided empirical proof for the existence of atoms and molecules.[[1]](https://www.britannica.com/biography/Albert-Einstein)[[2]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n\n#### Life & Career Milestones\n\n- **Early Life and Education.** Born on March 14, 1879, in Ulm, Germany, Einstein studied physics and mathematics at the Swiss Federal Polytechnic School in Zurich. Unable to immediately secure a teaching post after graduating, he took a job at the Swiss Patent Office in Bern.\n- **The \"Miracle Year\" (1905).** While working at the patent office, Einstein published four groundbreaking papers in a single year—covering the photoelectric effect, Brownian motion, special relativity, and E=mc²—while also completing his PhD.\n- **Emigration to the United States.** Following the rise of the Nazi regime in 1933, Einstein, who was Jewish, renounced his German citizenship and emigrated to the U.S.. He joined the [Institute for Advanced Study](https://www.ias.edu/scholars/einstein) in Princeton, New Jersey, where he spent the rest of his life pursuing a unified field theory.\n- **World War II and Pacifism.** Despite being a lifelong pacifist, Einstein co-signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the start of the Manhattan Project (though Einstein himself was excluded from working on it). He later became an outspoken advocate for nuclear disarmament.[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[2]](https://en.wikipedia.org/wiki/Albert_Einstein)[[3]](https://www.britannica.com/biography/Albert-Einstein)[[4]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[5]](https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/2381801515615961/)[[6]](https://princetonhistory.org/research/historic-princeton/albert-einstein/)[[7]](https://www.ias.edu/scholars/einstein)[[8]](https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/1553714672088371/)\n\n#### Personal Life & Legacy\n\nEinstein married twice: first to fellow physicist Mileva Marić (with whom he had three children) from 1903 to 1919, and later to his cousin Elsa Löwenthal until her death in 1936. He became a U.S. citizen in 1940 and died in Princeton on April 18, 1955, at age 76. Today, his work underpins modern technologies ranging from GPS satellites and solar panels to the detection of black holes and gravitational waves.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.britannica.com/biography/Albert-Einstein)[[3]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[4]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n\nWould you like to explore a specific aspect of Einstein's life or work, such as:\n\n- A plain-English breakdown of **special and general relativity** \n- His **personal life, quotes, and humanitarian activism** \n- How his discoveries power **everyday modern technology**",
+       "items": [
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": null,
+         "text": null,
+         "markdown": "![Albert Einstein - Wikipedia](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:16)\n![Albert Einstein | Biography, Relativity, Education ...](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:17)\n![Albert Einstein – Biographical - NobelPrize.org](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:18)\n![Einstein&#39;s legacy](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:19)\n![Albert Einstein: Biography, Physicist, Nobel Prize Winner](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:20)\n![Albert Einstein - Global Governance Forum](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:21)\n![Albert Einstein: His life, theories and impact on science | Space](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:22)\n![Albert Einstein | HISTORY](https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:23)",
+         "links": null,
+         "images": [
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein - Wikipedia",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:24"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein | Biography, Relativity, Education ...",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:25"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein – Biographical - NobelPrize.org",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:26"
+          },
+          {
+           "type": "images_element",
+           "alt": "Einstein's legacy",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:27"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein: Biography, Physicist, Nobel Prize Winner",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:28"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein - Global Governance Forum",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:29"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein: His life, theories and impact on science | Space",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:30"
+          },
+          {
+           "type": "images_element",
+           "alt": "Albert Einstein | HISTORY",
+           "url": null,
+           "image_url": "https://api.dataforseo.com/cdn/i/12011057-0001-0139-0000-083b15e88d0d:31"
+          }
+         ],
+         "references": null
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": null,
+         "text": "[Highlight start] Albert Einstein (1879–1955) was a German-born theoretical physicist widely regarded as one of the most influential scientists in history [Highlight end] . He reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.",
+         "markdown": "[Highlight start] **Albert Einstein (1879–1955) was a German-born theoretical physicist** widely regarded as one of the most influential scientists in history [Highlight end] . He reshaped modern physics through his theories of relativity and foundational contributions to quantum mechanics.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.alberteinstein.com/)",
+         "links": null,
+         "images": null,
+         "references": [
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Wikipedia",
+           "domain": "en.wikipedia.org",
+           "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+           "title": "Albert Einstein - Wikipedia",
+           "text": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of re..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "www.alberteinstein.com",
+           "domain": "www.alberteinstein.com",
+           "url": "https://www.alberteinstein.com/",
+           "title": "Albert Einstein – The Official Website of Albert Einstein",
+           "text": "He developed the general theory of relativity, one of the two pillars of modern physics, alongside quantum mechanics."
+          }
+         ]
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": "Major Scientific Contributions",
+         "text": "Special and General Relativity. In 1905, Einstein introduced special relativity, demonstrating that time and space are relative to the observer's motion. A decade later, he published general relativity, redefining gravity as the warping of spacetime by mass and energy. Mass–Energy Equivalence (E=mc²). Derived from special relativity, this equation proves that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy. Photoelectric Effect. Einstein proposed that light behaves as discrete packets of energy (photons) rather than just a continuous wave. This breakthrough earned him the 1921 Nobel Prize in Physics and helped launch quantum theory. Brownian Motion. His mathematical explanation of the erratic movement of particles suspended in fluid provided empirical proof for the existence of atoms and molecules.",
+         "markdown": "- **Special and General Relativity.** In 1905, Einstein introduced special relativity, demonstrating that time and space are relative to the observer's motion. A decade later, he published general relativity, redefining gravity as the warping of spacetime by mass and energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/shorts/wNTB5C4DnNQ)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **Mass–Energy Equivalence (E=mc²).** Derived from special relativity, this equation proves that mass and energy are interchangeable, laying the theoretical groundwork for nuclear energy.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)\n- **Photoelectric Effect.** Einstein proposed that light behaves as discrete packets of energy (photons) rather than just a continuous wave. This breakthrough earned him the [1921 Nobel Prize in Physics](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/) and helped launch quantum theory.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)[[4]](https://www.alberteinstein.com/)\n- **Brownian Motion.** His mathematical explanation of the erratic movement of particles suspended in fluid provided empirical proof for the existence of atoms and molecules.[[1]](https://www.britannica.com/biography/Albert-Einstein)[[2]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[3]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)",
+         "links": [
+          {
+           "type": "link_element",
+           "title": "1921 Nobel Prize in Physics",
+           "description": null,
+           "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+           "domain": "www.nobelprize.org"
+          }
+         ],
+         "images": null,
+         "references": [
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Wikipedia",
+           "domain": "en.wikipedia.org",
+           "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+           "title": "Albert Einstein - Wikipedia",
+           "text": "He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\"."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "YouTube",
+           "domain": "www.youtube.com",
+           "url": "https://www.youtube.com/shorts/wNTB5C4DnNQ",
+           "title": "The Story of Albert Einstein 🧑‍",
+           "text": "In 1905, dubbed the \"miracle year,\" Einstein published four groundbreaking papers, including the theory of relativity, which funda..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "YouTube",
+           "domain": "www.youtube.com",
+           "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+           "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+           "text": "His general theory of relativity posited that space and time form a single fabric distorted by the mass of stars and planets, rein..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "OSTI (.gov)",
+           "domain": "www.osti.gov",
+           "url": "https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html",
+           "title": "Manhattan Project: People > Scientists > ALBERT EINSTEIN",
+           "text": "Published four papers on quantum mechanics (photons), Brownian motion (atoms), special relativity, and mass-energy equivalence"
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "www.alberteinstein.com",
+           "domain": "www.alberteinstein.com",
+           "url": "https://www.alberteinstein.com/",
+           "title": "Albert Einstein – The Official Website of Albert Einstein",
+           "text": "In 1921 he received the Nobel Prize in Physics for his “services to theoretical physics”, and in particular his discovery of the photoelectric effect"
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Britannica",
+           "domain": "www.britannica.com",
+           "url": "https://www.britannica.com/biography/Albert-Einstein",
+           "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+           "text": "Einstein's theory of Brownian motion and how he derived the size of atoms. the whole theory together and to realize that it was a ..."
+          }
+         ]
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": "Life & Career Milestones",
+         "text": "Early Life and Education. Born on March 14, 1879, in Ulm, Germany, Einstein studied physics and mathematics at the Swiss Federal Polytechnic School in Zurich. Unable to immediately secure a teaching post after graduating, he took a job at the Swiss Patent Office in Bern. The \"Miracle Year\" (1905). While working at the patent office, Einstein published four groundbreaking papers in a single year—covering the photoelectric effect, Brownian motion, special relativity, and E=mc²—while also completing his PhD. Emigration to the United States. Following the rise of the Nazi regime in 1933, Einstein, who was Jewish, renounced his German citizenship and emigrated to the U.S.. He joined the Institute for Advanced Study in Princeton, New Jersey, where he spent the rest of his life pursuing a unified field theory. World War II and Pacifism. Despite being a lifelong pacifist, Einstein co-signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the start of the Manhattan Project (though Einstein himself was excluded from working on it). He later became an outspoken advocate for nuclear disarmament.",
+         "markdown": "- **Early Life and Education.** Born on March 14, 1879, in Ulm, Germany, Einstein studied physics and mathematics at the Swiss Federal Polytechnic School in Zurich. Unable to immediately secure a teaching post after graduating, he took a job at the Swiss Patent Office in Bern.\n- **The \"Miracle Year\" (1905).** While working at the patent office, Einstein published four groundbreaking papers in a single year—covering the photoelectric effect, Brownian motion, special relativity, and E=mc²—while also completing his PhD.\n- **Emigration to the United States.** Following the rise of the Nazi regime in 1933, Einstein, who was Jewish, renounced his German citizenship and emigrated to the U.S.. He joined the [Institute for Advanced Study](https://www.ias.edu/scholars/einstein) in Princeton, New Jersey, where he spent the rest of his life pursuing a unified field theory.\n- **World War II and Pacifism.** Despite being a lifelong pacifist, Einstein co-signed a 1939 letter to President Franklin D. Roosevelt warning that Germany might develop atomic weapons, prompting the start of the Manhattan Project (though Einstein himself was excluded from working on it). He later became an outspoken advocate for nuclear disarmament.[[1]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[2]](https://en.wikipedia.org/wiki/Albert_Einstein)[[3]](https://www.britannica.com/biography/Albert-Einstein)[[4]](https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html)[[5]](https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/2381801515615961/)[[6]](https://princetonhistory.org/research/historic-princeton/albert-einstein/)[[7]](https://www.ias.edu/scholars/einstein)[[8]](https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/1553714672088371/)",
+         "links": [
+          {
+           "type": "link_element",
+           "title": "Institute for Advanced Study",
+           "description": null,
+           "url": "https://www.ias.edu/scholars/einstein",
+           "domain": "www.ias.edu"
+          }
+         ],
+         "images": null,
+         "references": [
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "NobelPrize.org",
+           "domain": "www.nobelprize.org",
+           "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+           "title": "Albert Einstein – Biographical - NobelPrize.org",
+           "text": "Career: Swiss Patent Office technical assistant (1901); Privatdozent Berne (1908); Professor Extraordinary Zurich. Key Works: Spec..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Wikipedia",
+           "domain": "en.wikipedia.org",
+           "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+           "title": "Albert Einstein - Wikipedia",
+           "text": "He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\"."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Britannica",
+           "domain": "www.britannica.com",
+           "url": "https://www.britannica.com/biography/Albert-Einstein",
+           "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+           "text": "Einstein's theory of Brownian motion and how he derived the size of atoms. the whole theory together and to realize that it was a ..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "OSTI (.gov)",
+           "domain": "www.osti.gov",
+           "url": "https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html",
+           "title": "Manhattan Project: People > Scientists > ALBERT EINSTEIN",
+           "text": "Published four papers on quantum mechanics (photons), Brownian motion (atoms), special relativity, and mass-energy equivalence"
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Facebook",
+           "domain": "www.facebook.com",
+           "url": "https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/2381801515615961/",
+           "title": "Albert Einstein, born on March 14, 1879, was one of the greatest ...",
+           "text": "Fewer people may recall that Einstein was born a German Jew, and that he left the country in 1933 following the Nazi victory and s..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Historical Society of Princeton",
+           "domain": "princetonhistory.org",
+           "url": "https://princetonhistory.org/research/historic-princeton/albert-einstein/",
+           "title": "Albert Einstein",
+           "text": "During his years in Princeton, Einstein worked on a unified field theory, which sought to discover the relationship between two fu..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Institute for Advanced Study",
+           "domain": "www.ias.edu",
+           "url": "https://www.ias.edu/scholars/einstein",
+           "title": "Albert Einstein | Scholars | Institute for Advanced Study",
+           "text": "Physicist Albert Einstein (1879–1955) was one of the Institute's first Faculty members, serving from 1933 until his death in 1955,"
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Facebook",
+           "domain": "www.facebook.com",
+           "url": "https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/1553714672088371/",
+           "title": "Albert Einstein was born on March 14, 1879, and revolutionized the way we ...",
+           "text": "He also advocated for peace through understanding rather than force and compared the balance of life to the continuous motion requ..."
+          }
+         ]
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": "Personal Life & Legacy",
+         "text": "Einstein married twice: first to fellow physicist Mileva Marić (with whom he had three children) from 1903 to 1919, and later to his cousin Elsa Löwenthal until her death in 1936. He became a U.S. citizen in 1940 and died in Princeton on April 18, 1955, at age 76. Today, his work underpins modern technologies ranging from GPS satellites and solar panels to the detection of black holes and gravitational waves.",
+         "markdown": "Einstein married twice: first to fellow physicist Mileva Marić (with whom he had three children) from 1903 to 1919, and later to his cousin Elsa Löwenthal until her death in 1936. He became a U.S. citizen in 1940 and died in Princeton on April 18, 1955, at age 76. Today, his work underpins modern technologies ranging from GPS satellites and solar panels to the detection of black holes and gravitational waves.[[1]](https://en.wikipedia.org/wiki/Albert_Einstein)[[2]](https://www.britannica.com/biography/Albert-Einstein)[[3]](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/)[[4]](https://www.youtube.com/watch?v=_DLYu53GyAA&t=33)",
+         "links": null,
+         "images": null,
+         "references": [
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Wikipedia",
+           "domain": "en.wikipedia.org",
+           "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+           "title": "Albert Einstein - Wikipedia",
+           "text": "He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\"."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "Britannica",
+           "domain": "www.britannica.com",
+           "url": "https://www.britannica.com/biography/Albert-Einstein",
+           "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+           "text": "Einstein's theory of Brownian motion and how he derived the size of atoms. the whole theory together and to realize that it was a ..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "NobelPrize.org",
+           "domain": "www.nobelprize.org",
+           "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+           "title": "Albert Einstein – Biographical - NobelPrize.org",
+           "text": "Albert Einstein (born March 14, 1879, Ulm, Germany; died April 18, 1955, Princeton, New Jersey). Education: Luitpold Gymnasium (Munich); Aarau, Switzerland; Swiss ..."
+          },
+          {
+           "type": "ai_overview_reference",
+           "position": "left",
+           "source": "YouTube",
+           "domain": "www.youtube.com",
+           "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+           "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+           "text": "His general theory of relativity posited that space and time form a single fabric distorted by the mass of stars and planets, rein..."
+          }
+         ]
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": null,
+         "text": "Would you like to explore a specific aspect of Einstein's life or work, such as:",
+         "markdown": "Would you like to explore a specific aspect of Einstein's life or work, such as:",
+         "links": null,
+         "images": null,
+         "references": null
+        },
+        {
+         "type": "ai_overview_element",
+         "position": "left",
+         "title": null,
+         "text": "A plain-English breakdown of special and general relativity His personal life, quotes, and humanitarian activism How his discoveries power everyday modern technology",
+         "markdown": "- A plain-English breakdown of **special and general relativity** \n- His **personal life, quotes, and humanitarian activism** \n- How his discoveries power **everyday modern technology**",
+         "links": null,
+         "images": null,
+         "references": null
+        }
+       ],
+       "references": [
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Wikipedia",
+         "domain": "en.wikipedia.org",
+         "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+         "title": "Albert Einstein - Wikipedia",
+         "text": "He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\"."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "NobelPrize.org",
+         "domain": "www.nobelprize.org",
+         "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+         "title": "Albert Einstein – Biographical - NobelPrize.org",
+         "text": "Albert Einstein (born March 14, 1879, Ulm, Germany; died April 18, 1955, Princeton, New Jersey). Education: Luitpold Gymnasium (Munich); Aarau, Switzerland; Swiss ..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "www.alberteinstein.com",
+         "domain": "www.alberteinstein.com",
+         "url": "https://www.alberteinstein.com/",
+         "title": "Albert Einstein – The Official Website of Albert Einstein",
+         "text": "In 1921 he received the Nobel Prize in Physics for his “services to theoretical physics”, and in particular his discovery of the photoelectric effect"
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "YouTube",
+         "domain": "www.youtube.com",
+         "url": "https://www.youtube.com/shorts/wNTB5C4DnNQ",
+         "title": "The Story of Albert Einstein 🧑‍",
+         "text": "In 1905, dubbed the \"miracle year,\" Einstein published four groundbreaking papers, including the theory of relativity, which funda..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "YouTube",
+         "domain": "www.youtube.com",
+         "url": "https://www.youtube.com/watch?v=_DLYu53GyAA&t=33",
+         "title": "Albert Einstein birth anniversary: The Genius Who Changed the Universe",
+         "text": "His general theory of relativity posited that space and time form a single fabric distorted by the mass of stars and planets, rein..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "OSTI (.gov)",
+         "domain": "www.osti.gov",
+         "url": "https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/albert-einstein.html",
+         "title": "Manhattan Project: People > Scientists > ALBERT EINSTEIN",
+         "text": "Published four papers on quantum mechanics (photons), Brownian motion (atoms), special relativity, and mass-energy equivalence"
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Britannica",
+         "domain": "www.britannica.com",
+         "url": "https://www.britannica.com/biography/Albert-Einstein",
+         "title": "Albert Einstein | Biography, Relativity, Education, Discoveries, & Facts",
+         "text": "Einstein's theory of Brownian motion and how he derived the size of atoms. the whole theory together and to realize that it was a ..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Facebook",
+         "domain": "www.facebook.com",
+         "url": "https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/2381801515615961/",
+         "title": "Albert Einstein, born on March 14, 1879, was one of the greatest ...",
+         "text": "Fewer people may recall that Einstein was born a German Jew, and that he left the country in 1933 following the Nazi victory and s..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Historical Society of Princeton",
+         "domain": "princetonhistory.org",
+         "url": "https://princetonhistory.org/research/historic-princeton/albert-einstein/",
+         "title": "Albert Einstein",
+         "text": "During his years in Princeton, Einstein worked on a unified field theory, which sought to discover the relationship between two fu..."
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Institute for Advanced Study",
+         "domain": "www.ias.edu",
+         "url": "https://www.ias.edu/scholars/einstein",
+         "title": "Albert Einstein | Scholars | Institute for Advanced Study",
+         "text": "Physicist Albert Einstein (1879–1955) was one of the Institute's first Faculty members, serving from 1933 until his death in 1955,"
+        },
+        {
+         "type": "ai_overview_reference",
+         "position": "right",
+         "source": "Facebook",
+         "domain": "www.facebook.com",
+         "url": "https://www.facebook.com/WorldJewishCong/videos/the-humor-and-wisdom-of-albert-einstein/1553714672088371/",
+         "title": "Albert Einstein was born on March 14, 1879, and revolutionized the way we ...",
+         "text": "He also advocated for peace through understanding rather than force and compared the balance of life to the continuous motion requ..."
+        }
+       ],
+       "rectangle": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

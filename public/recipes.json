@@ -85,10 +85,6 @@
         {
           "service": "news-search",
           "why": "current Google News results"
-        },
-        {
-          "service": "image-search",
-          "why": "image results and their source pages"
         }
       ]
     }

@@ -1,0 +1,185 @@
+{
+ "_fixture_note": "Trimmed DataForSEO SANDBOX response (dummy data in the real response shape), fetched 2026-12-01 at no cost.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "serp",
+    "youtube",
+    "organic",
+    "live",
+    "advanced"
+   ],
+   "result": [
+    {
+     "keyword": "seo",
+     "se_domain": "youtube.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "check_url": "https://www.youtube.com/results?search_query=seo",
+     "datetime": "2026-11-29 15:07:18 +00:00",
+     "spell": null,
+     "item_types": [
+      "youtube_video"
+     ],
+     "se_results_count": 14827855,
+     "items_count": 20,
+     "items": [
+      {
+       "type": "youtube_video",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "block_rank": 2,
+       "block_name": null,
+       "title": "I'll Teach You 98% of SEO in 10 Minutes",
+       "url": "https://www.youtube.com/watch?v=lz7U10yRx-Y&pp=ygUDc2Vv",
+       "video_id": "lz7U10yRx-Y",
+       "thumbnail_url": "https://i.ytimg.com/vi/lz7U10yRx-Y/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAaLsQ47_xOTtYRgtpeeez_IpNvow",
+       "channel_id": "UCl-Zrl0QhF66lu1aGXaTbfw",
+       "channel_name": "Neil Patel",
+       "channel_url": "https://www.youtube.com/@neilpatel",
+       "channel_logo": "https://yt3.ggpht.com/4BGzw189O7AoJiYiqwpfwrv0I6gFLXp4oEK1DMjHsR4E1gs0hQs2ieXYNS3dukwsFEWdCYlI=s68-c-k-c0x00ffffff-no-rj",
+       "description": "Your visibility on Google can go up and your traffic can go down at the same time. That's happening to a lot of companies right ...",
+       "highlighted": null,
+       "badges": [
+        "4K"
+       ],
+       "is_live": false,
+       "is_shorts": false,
+       "is_movie": false,
+       "views_count": 29263,
+       "publication_date": "2 weeks ago",
+       "timestamp": "2026-11-15 15:07:18 +00:00",
+       "duration_time": "9:01",
+       "duration_time_seconds": 541
+      },
+      {
+       "type": "youtube_video",
+       "rank_group": 2,
+       "rank_absolute": 2,
+       "block_rank": 3,
+       "block_name": null,
+       "title": "The Complete SEO & AI SEO Course for 2026 (Full Beginner’s Guide)",
+       "url": "https://www.youtube.com/watch?v=7DRO4rEIHDk&pp=ygUDc2Vv",
+       "video_id": "7DRO4rEIHDk",
+       "thumbnail_url": "https://i.ytimg.com/vi/7DRO4rEIHDk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVBES5dwLIzeX-aR9ZYeGTqftFGg",
+       "channel_id": "UCmW0I6tx3Co4B6T2euHj6iw",
+       "channel_name": "Surfer Academy and Matt Kenyon",
+       "channel_url": "https://www.youtube.com/channel/UCmW0I6tx3Co4B6T2euHj6iw",
+       "channel_logo": "https://yt3.ggpht.com/Bv-ZILjuT_wYllBIiy21S4bHSQqd3twvauDKxTr-AjP7TWSP29FZ2QUErta4PEAVg3hXqyYuxA=s68-c-k-c0x00ffffff-no-rj",
+       "description": "Learn SEO in 2026 and rank on Google + AI search (ChatGPT, AI Overviews, and more). Full step-by-step tutorial + 30-day action ...",
+       "highlighted": [
+        "SEO"
+       ],
+       "badges": [
+        "CC"
+       ],
+       "is_live": false,
+       "is_shorts": false,
+       "is_movie": false,
+       "views_count": 394838,
+       "publication_date": "7 months ago",
+       "timestamp": "2026-04-29 15:07:18 +00:00",
+       "duration_time": "50:46",
+       "duration_time_seconds": 3046
+      },
+      {
+       "type": "youtube_video",
+       "rank_group": 3,
+       "rank_absolute": 3,
+       "block_rank": 4,
+       "block_name": null,
+       "title": "SEO In 5 Minutes | What Is SEO And How Does It Work | SEO Explained | SEO Tutorial | Simplilearn",
+       "url": "https://www.youtube.com/watch?v=MYE6T_gd7H0&pp=ygUDc2Vv",
+       "video_id": "MYE6T_gd7H0",
+       "thumbnail_url": "https://i.ytimg.com/vi/MYE6T_gd7H0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAP42w0Co8w7eV9jgC1W6TYlntoTA",
+       "channel_id": "UCsvqVGtbbyHaMoevxPAq9Fg",
+       "channel_name": "Simplilearn",
+       "channel_url": "https://www.youtube.com/@SimplilearnOfficial",
+       "channel_logo": "https://yt3.ggpht.com/ddQ7tbkFH0piMgZrY4c9UY8djYVf-2EcAMjhMReZ65ITHPk8m_-cWladTN3PVtMTclmvkmlr=s68-c-k-c0x00ffffff-no-rj",
+       "description": "SP Jain - AI-Powered Digital Marketing Certificate Program ...",
+       "highlighted": null,
+       "badges": [
+        "1 product"
+       ],
+       "is_live": false,
+       "is_shorts": false,
+       "is_movie": false,
+       "views_count": 2450098,
+       "publication_date": "5 years ago",
+       "timestamp": "2021-11-29 15:07:18 +00:00",
+       "duration_time": "5:05",
+       "duration_time_seconds": 305
+      },
+      {
+       "type": "youtube_video",
+       "rank_group": 4,
+       "rank_absolute": 4,
+       "block_rank": 5,
+       "block_name": null,
+       "title": "Complete AI SEO Course for Beginners: Learn AEO in 86 Minutes",
+       "url": "https://www.youtube.com/watch?v=uza9GX0E2mw&pp=ygUDc2Vv",
+       "video_id": "uza9GX0E2mw",
+       "thumbnail_url": "https://i.ytimg.com/vi/uza9GX0E2mw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBIYMwG3EoN5aTixpv2tyN8IfuC_Q",
+       "channel_id": "UCWquNQV8Y0_defMKnGKrFOQ",
+       "channel_name": "Ahrefs",
+       "channel_url": "https://www.youtube.com/@AhrefsCom",
+       "channel_logo": "https://yt3.ggpht.com/WGSuLikxFMe3DsJ6z4n1-V0Md5q6RWJDP-QYWjoxHOAzT7Xxv_rGxNzUKimI8Ff_Lc9Q2bTjpQ=s68-c-k-c0x00ffffff-no-rj",
+       "description": "This complete AEO course teaches you everything you need to get traffic from AI search, from how AI search engines actually ...",
+       "highlighted": null,
+       "badges": [
+        "4K",
+        "CC"
+       ],
+       "is_live": false,
+       "is_shorts": false,
+       "is_movie": false,
+       "views_count": 153594,
+       "publication_date": "5 months ago",
+       "timestamp": "2026-06-29 15:07:18 +00:00",
+       "duration_time": "1:26:56",
+       "duration_time_seconds": 5216
+      },
+      {
+       "type": "youtube_video",
+       "rank_group": 5,
+       "rank_absolute": 5,
+       "block_rank": 6,
+       "block_name": null,
+       "title": "Learn 80% of SEO in 14 Minutes",
+       "url": "https://www.youtube.com/watch?v=EJj4CpzawPI&pp=ygUDc2Vv",
+       "video_id": "EJj4CpzawPI",
+       "thumbnail_url": "https://i.ytimg.com/vi/EJj4CpzawPI/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBJVbZ8LTzHYP9am6Iw_9GXtiIMQw",
+       "channel_id": "UCWquNQV8Y0_defMKnGKrFOQ",
+       "channel_name": "Ahrefs",
+       "channel_url": "https://www.youtube.com/@AhrefsCom",
+       "channel_logo": "https://yt3.ggpht.com/WGSuLikxFMe3DsJ6z4n1-V0Md5q6RWJDP-QYWjoxHOAzT7Xxv_rGxNzUKimI8Ff_Lc9Q2bTjpQ=s68-c-k-c0x00ffffff-no-rj",
+       "description": "Give me 14 minutes to learn SEO the smart way, and you will walk away with the 5 fundamentals that drive 80% of real results in ...",
+       "highlighted": [
+        "SEO"
+       ],
+       "badges": [
+        "4K",
+        "CC"
+       ],
+       "is_live": false,
+       "is_shorts": false,
+       "is_movie": false,
+       "views_count": 74588,
+       "publication_date": "2 months ago",
+       "timestamp": "2026-09-29 15:07:18 +00:00",
+       "duration_time": "14:33",
+       "duration_time_seconds": 873
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

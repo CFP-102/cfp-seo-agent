@@ -40,6 +40,8 @@ export function nearestStation(lat: number, lon: number): { station: Station; di
   return { station: best, distanceKm: bestKm };
 }
 export const stationById = (id: string) => stationList.stations.find(s => s.id === id);
+/** The bundled DWD MOSMIX station list (worldwide since 2026-12-01). */
+export const allStations = (): readonly Station[] => stationList.stations;
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 /** Box edges keep four decimals: the box offset (0.0025) is not a multiple of 0.001 and must not be distorted. */
@@ -153,7 +155,7 @@ export function mapProtectedAreas(xml: string, simulated: boolean) {
   };
 }
 
-async function getBytes(url: URL, accept: string, fetchImpl: typeof fetch): Promise<Buffer> {
+export async function getBytes(url: URL, accept: string, fetchImpl: typeof fetch): Promise<Buffer> {
   let response: Response;
   try {
     response = await fetchImpl(url, {

@@ -27,7 +27,7 @@ describe("wishlist", () => {
   it("validates strictly: length, unknown fields, control characters", async () => {
     const { app, store } = buildTestApp({ fetchImpl: fakeFetch(fx()).impl, env: ENV });
     const base = await start(app);
-    for (const body of [{}, { text: "short" }, { text: "x".repeat(301) }, { text: "ok text here", extra: 1 }, { text: "bad\u0000control chars" }, { text: 42 }]) {
+    for (const body of [{}, { text: "short" }, { text: "x".repeat(301) }, { text: "ok text here", extra: 1 }, { text: "bad\u0000control chars" }, { text: 42 }, { text: "<describe the data tool you need and a fair price>" }]) {
       expect((await wish(base, "2.2.2.2", body)).status, JSON.stringify(body).slice(0, 40)).toBe(400);
     }
     expect(store.recentWishes()).toHaveLength(0);

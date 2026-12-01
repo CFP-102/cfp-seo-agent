@@ -2,7 +2,7 @@
 
 [![TDQS](https://tdqs.dev/reports/akhiqdtjjd/badge.svg)](https://tdqs.dev/reports/akhiqdtjjd) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Pay-per-call data and planning APIs for AI agents.** No account, no API key: an agent pays per call in USDC on Base using the [x402](https://www.x402.org) protocol (v2). 31 services as REST, MCP and OpenAPI: SEO and web data (DataForSEO), open data, and content planning for agencies and video teams.
+**Pay-per-call data and planning APIs for AI agents.** No account, no API key: an agent pays per call in USDC on Base using the [x402](https://www.x402.org) protocol (v2). 36 services as REST, MCP and OpenAPI: SEO and web data (DataForSEO), open data, and content planning for agencies and video teams.
 
 - Live: https://agent.chiemgaufilms.com (catalog: `/api/v1/services`, OpenAPI: `/openapi.json`, MCP: `/mcp`, agent hints: `/llms.txt`)
 - Built with Node.js, TypeScript, Express, SQLite, Docker and Caddy. No LLM, no GPU. B2B only.
@@ -26,9 +26,7 @@ Free (no payment): `list_services`, `preflight`, `find_location`, `wishlist`, `g
 | `video-project-plan` | 0.08 | One video job: reel ideas, one shoot day in your time window, call sheet, sun times, post-production to delivery |
 | `content-month-plan` | 0.05 | Content month: topics, publish dates, linked production dates, shoot days, .ics |
 | `content-plan-shift` | 0.02 | Move one date, linked dates follow |
-| `shoot-day-plan` | 0.03 | Up to 12 videos into realistic shoot days with timed schedule and checklist |
 | `video-recipes` | 0.01 | 75 video recipes with hook, shot list, questions, equipment (DE/EN) |
-| `shoot-location-check` | 0.04 | Package: sun times, DWD weather, Bavarian protected areas for a location and date |
 
 Example job: *"Recruiting reels for a metal workshop in Chieming, shoot on 20 Nov from 08:00 to 17:00, deliver by 23 Dec, 5-10 reel ideas"* is one `video-project-plan` call: ideas fitted to trade and town, a timed shoot day with reserve ideas, a call sheet, sun times, and post-production with feedback rounds, working days and Bavarian holidays.
 
@@ -43,9 +41,7 @@ Example job: *"Recruiting reels for a metal workshop in Chieming, shoot on 20 No
 | `ai-keyword-demand` | 0.04 | Modeled AI-search demand, up to 10 keywords |
 | `google-trends` | 0.025 | Google Trends over 12 months, up to 5 keywords |
 | `google-serp` | 0.025 | Top 10 organic Google results |
-| `bing-serp` | 0.02 | Top 10 organic Bing results |
 | `news-search` | 0.02 | Top 10 Google News results |
-| `image-search` | 0.02 | Up to 20 Google Images results |
 | `local-business` | 0.03 | Up to 20 Google Maps businesses for a query |
 | `competitors` | 0.04 | Up to 10 organic competitors of a domain |
 | `ranked-keywords` | 0.04 | Top 25 keywords a domain ranks for |
@@ -55,12 +51,21 @@ Example job: *"Recruiting reels for a metal workshop in Chieming, shoot on 20 No
 | `traffic-estimate` | 0.04 | Estimated traffic for up to 10 domains |
 | `domain-technologies` | 0.03 | CMS, analytics and server technologies of a website |
 | `page-audit` | 0.02 | Technical SEO quick check of one page |
-| `website-content` | 0.02 | Main text, headings and links of one page as JSON |
-| `website-changes` | 0.025 | Compare one page with a previous snapshot |
+| `website-content` | 0.005 | Main text, headings and links of one page as JSON |
 | `website-check` | 0.04 | Package: TLS, status, sitemap and two links of a website |
 | `local-market-check` | 0.09 | Package: local Google results + Maps + competitors for one local search |
 | `regional-data` | 0.01 | Curated Chiemgau places (Wikidata, CC0) |
 | `open-data-search` | 0.01 | Search GovData and open.bydata catalogs |
+| `business-profile` | 0.02 | Google Business Profile of one business: rating, reviews count and distribution, hours, category, findings |
+| `backlinks-summary` | 0.05 | Backlinks, referring domains, spam score, domain rank of a domain |
+| `lighthouse` | 0.015 | Lighthouse scores and Core Web Vitals lab metrics of one page (mobile/desktop) |
+| `youtube-search` | 0.015 | Top 20 YouTube videos for a keyword |
+| `google-ai-mode` | 0.02 | Google AI Mode answer and the sites it cites |
+| `dns-check` | 0.005 | DNS and email check: MX, SPF, DMARC, CAA, IPv6 with findings |
+| `weather-forecast` | 0.003 | Official DWD forecast for about 5,600 places worldwide: now + up to 10 days, by city name or coordinates |
+| `public-holidays` | 0.002 | Public holidays of a German state, Austria or Switzerland |
+| `exchange-rates` | 0.002 | ECB euro reference rates with any base and conversion |
+| `vat-check` | 0.005 | EU VAT number check (VIES) |
 
 Prices are set in `src/config/services.ts` only. Location codes: country level for most services, city/region codes in Germany, Austria and Switzerland for the Google SERP family (`GET /api/v1/locations?q=`).
 
@@ -94,7 +99,7 @@ MIT, see [LICENSE](LICENSE). Data licenses of DataForSEO and the open data sourc
 
 # Deutsch
 
-**Pay-per-call-Daten- und Planungs-APIs für KI-Agenten.** Kein Konto, kein API-Schlüssel: Ein Agent bezahlt jeden Aufruf in USDC auf Base per [x402](https://www.x402.org) (v2). 31 Dienste als REST, MCP und OpenAPI: SEO- und Webdaten (DataForSEO), offene Daten und Content-Planung für Agenturen und Videoteams. Die Content-Dienste antworten auf Deutsch (Standard) oder Englisch (`"language": "en"`).
+**Pay-per-call-Daten- und Planungs-APIs für KI-Agenten.** Kein Konto, kein API-Schlüssel: Ein Agent bezahlt jeden Aufruf in USDC auf Base per [x402](https://www.x402.org) (v2). 36 Dienste als REST, MCP und OpenAPI: SEO- und Webdaten (DataForSEO), offene Daten und Content-Planung für Agenturen und Videoteams. Die Content-Dienste antworten auf Deutsch (Standard) oder Englisch (`"language": "en"`).
 
 **Ablauf:** Aufruf ohne Zahlung liefert HTTP 402 mit dem Preis. Ein x402-Client zahlt und wiederholt den Aufruf. Eingaben werden vor jeder Preisanfrage geprüft, bezahlt wird vor dem Datenabruf, ein bezahlter Aufruf löst höchstens einen Abruf aus (feste Pakete sind gekennzeichnet). Ergebnisse bleiben 30 Tage abrufbar.
 

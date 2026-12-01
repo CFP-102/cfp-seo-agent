@@ -1,3 +1,4 @@
+import { BAZAAR_ICON_PATH, BAZAAR_SERVICE_NAME, bazaarTags } from "../config/discoveryTags.js";
 import { createHash } from "node:crypto";
 import { verifyTypedData } from "viem";
 import type { RequestHandler } from "express";
@@ -385,7 +386,9 @@ export function createPayments(cfg: PaymentsConfig, deps: { store: Store; pipeli
       resource: `${cfg.publicBaseUrl}${s.route}`,
       description: s.summary,
       mimeType: "application/json",
-      serviceName: s.name,
+      serviceName: BAZAAR_SERVICE_NAME,
+      tags: bazaarTags(s.id),
+      iconUrl: `${cfg.publicBaseUrl}${BAZAAR_ICON_PATH}`,
       // Coinbase Bazaar discovery metadata: how to call this endpoint and what it returns.
       extensions: {
         ...declareDiscoveryExtension({
@@ -495,7 +498,7 @@ export function createPayments(cfg: PaymentsConfig, deps: { store: Store; pipeli
       const accepts = await acceptsFor(s);
       const wrapped = createPaymentWrapper(resourceServer, {
         accepts,
-        resource: { url: `mcp://tool/${toolName}`, description: s.summary, mimeType: "application/json", serviceName: s.name },
+        resource: { url: `mcp://tool/${toolName}`, description: s.summary, mimeType: "application/json", serviceName: BAZAAR_SERVICE_NAME, tags: bazaarTags(s.id), iconUrl: `${cfg.publicBaseUrl}${BAZAAR_ICON_PATH}` },
         extensions: {
           ...declareDiscoveryExtension({
             toolName,
