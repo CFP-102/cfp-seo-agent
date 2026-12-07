@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Check: Empfiehlt dich Googles KI? – {{NAME}}</title>
+<meta name="description" content="Kostenloser Check in 20 Sekunden: Wird deine Firma in Googles KI-Antworten genannt und ist dein Google-Profil vollständig?">
+<link rel="canonical" href="{{BASE_URL}}/de/ki-check"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/ki-check">
+<meta property="og:title" content="KI-Check: Empfiehlt dich Googles KI?"><meta property="og:description" content="Kostenloser Check in 20 Sekunden: Wird deine Firma in Googles KI-Antworten genannt und ist dein Google-Profil vollständig?"><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/de/ki-check">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="check-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/de/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Hauptmenü"><a href="/de/ki-check" aria-current="page">KI-Check</a><a href="/de/preise">Preise</a><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/partner">Partner</a></nav>
+    <div class="actions"><a class="lang" href="/ai-check" hreflang="en" lang="en">EN</a><a class="btn primary navcta" href="/de/konto">Mein Konto</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menü</button>
+  </div>
+</header>
+<main>
+<section class="hero wrap check-hero">
+  <p class="eyebrow">Kostenlos · ohne Anmeldung · 20 Sekunden</p>
+  <h1>Empfiehlt dich Googles KI?</h1>
+  <p class="lead">Immer mehr Kunden fragen nicht mehr nur Google, sondern die KI. Wir prüfen für dich: Wirst du in Googles KI-Antwort genannt – und ist dein Google-Profil fit?</p>
+  <form id="check" class="checkform" novalidate>
+    <label class="field"><span>Firmenname und Ort</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="z. B. Bäckerei Huber Rosenheim"><small class="hint">So wie dein Eintrag bei Google Maps heißt – mit Ort.</small></label>
+    <label class="field"><span>Deine Website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="z. B. baeckerei-huber.de"><small class="hint">Optional, aber nur damit sehen wir, ob die KI dich nennt.</small></label>
+    <label class="field"><span>Wonach suchen deine Kunden?</span><input id="query" name="query" required maxlength="80" placeholder="z. B. bäckerei rosenheim"><small class="hint">So, wie Kunden fragen: z. B. „friseur rosenheim“ oder „beste pizza traunstein“. Keine Adresse, keine Website.</small></label>
+    <label class="field small"><span>Land</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option></select></label>
+    <button class="btn primary big" type="submit" id="go">Jetzt kostenlos prüfen</button>
+    <p class="status-line" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="results" class="results" hidden aria-live="polite">
+    <article class="card result summary" id="r-sum"></article>
+    <article class="card result" id="r-ai"></article>
+    <article class="card result" id="r-gbp"></article>
+    <article class="card result next" id="r-next"><h3>Das war ein Schnappschuss – dein Markt bewegt sich jeden Tag</h3><p>Mit einem Paket prüfst du so oft du willst – und bekommst den ausführlichen Website-Komplettcheck mit To-do-Liste, Keywords, Konkurrenz und mehr. Im Browser oder direkt in Claude und ChatGPT.</p><ul class="tips plain"><li>KI-Check ohne Tageslimit, für mehrere Suchbegriffe</li><li>Website-Komplettcheck: Ladezeit, Google-Grundlagen, SSL, E-Mail-Schutz, Backlinks</li><li>Keywords, Konkurrenz und Google-Treffer in deiner Stadt</li></ul><div class="cta"><a class="btn primary" href="/de/preise">Pakete und Preise ansehen</a><a class="btn" href="/de/konto">Ich habe schon ein Paket</a></div></article>
+  </div>
+  <p class="fine">Einmal pro Tag kostenlos, solange der Tagesvorrat reicht – mit <a href="/de/preise">Paket</a> ohne Limit. Deine Eingaben werden nach 30 Tagen gelöscht. <a href="/legal-de.html#datenschutz">Datenschutz</a></p>
+</section>
+<section class="wrap">
+  <h2>So einfach geht's</h2>
+  <ol class="steps"><li><strong>Angaben eintragen</strong>Firmenname mit Ort, deine Website und einen Suchbegriff deiner Kunden.</li><li><strong>Wir fragen Google</strong>Unser SEO-Superagent holt die Antwort von Googles KI und dein Google-Unternehmensprofil.</li><li><strong>Ergebnis lesen</strong>Du siehst sofort, ob die KI dich nennt und was in deinem Profil fehlt.</li></ol>
+</section>
+<section class="wrap">
+  <h2>Mehr als ein Check?</h2>
+  <p class="sub">Der SEO-Superagent kann noch viel mehr: Konkurrenz-Analyse, Keywords, Ladezeit, Backlinks, lokale Google-Treffer und vieles mehr – für ein paar Cent pro Abfrage, direkt aus deinem KI-Assistenten.</p>
+  <div class="cta"><a class="btn primary" href="/de/agenturen">Für Agenturen</a><a class="btn" href="/de/einrichten">Einrichten in 2 Minuten</a></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO- und KI-Sichtbarkeit für kleine Betriebe. Server in Deutschland.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="/de/ki-check">KI-Check</a></li><li><a href="/de/preise">Preise</a></li><li><a href="/de/konto">Mein Konto</a></li><li><a href="/de/partner">Partnerprogramm</a></li></ul></nav>
+  <nav aria-label="Für Profis"><h2>Für Profis</h2><ul><li><a href="/de/agenturen">Agenturen</a></li><li><a href="/de/planer">Planer</a></li><li><a href="/de/einrichten">Entwickler und KI-Agenten</a></li><li><a href="/de/status">Status</a></li></ul></nav>
+  <nav aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href="/legal-de.html#impressum">Impressum</a></li><li><a href="/legal-de.html#datenschutz">Datenschutz</a></li><li><a href="/legal-de.html#terms">Nutzungsbedingungen</a></li></ul></nav>
+</div><div class="footbase"><span>Bezahlung und Rechnung über Digistore24.</span><span>Betrieben in Deutschland.</span></div></div></footer>
+<script src="/kicheck.js" defer></script>
+<script src="/aff.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

@@ -12,6 +12,7 @@ export const SITE_COUNTER = "site";
 const GROUPS: [string, string[]][] = [
   ["home", ["/", "/index.html", "/de", "/de/", "/index-de.html"]],
   ["agencies", ["/agencies", "/agentur-en.html", "/de/agenturen", "/agenturen", "/agentur-de.html"]],
+  ["ai_check", ["/ai-check", "/ki-check-en.html", "/de/ki-check", "/ki-check", "/ki-check-de.html"]],
   ["status", ["/status", "/status.html", "/de/status", "/de/status.html"]],
   ["docs", ["/legal.html", "/legal-de.html", "/quickstart.html", "/llms.txt", "/openapi.json"]],
   ["agent_files", ["/.well-known/agent.json", "/agent.json", "/.well-known/mcp/server-card.json", "/.well-known/mcp.json", "/.well-known/x402"]],

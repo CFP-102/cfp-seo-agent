@@ -286,7 +286,28 @@ describe("admin live panel and anonymous page counters", () => {
     expect(page.headers.get("content-security-policy")).toContain("connect-src 'self'"); // the live panel and trends fetch same-origin JSON
     expect(html).toContain('id="live"');
     expect(html).toContain('id="lbigval"');
-    expect(html).toMatch(/<a href="#money">Money<\/a>/);
+    expect(html).toMatch(/<a href="\/admin#money">Money<\/a>/);
+    expect(html).toMatch(/<a href="\/admin#customers">Customers<\/a>/);
+    expect(html).toContain('id="customers"');
     expect(html).not.toMatch(/ style=|<script(?![^>]*src=)/); // no inline styles or scripts under the CSP
+  });
+});
+
+describe("admin customer overview (licenses)", () => {
+  it("lists every license with plan, status and credits; no keys or hashes", async () => {
+    const { app, store } = buildTestApp({ fetchImpl: routedUpstream([]).impl, env: { ADMIN_PASSWORD: "x".repeat(20) } });
+    const { LicenseStore } = await import("../src/licenses/store.js");
+    const ls = new LicenseStore(store.db);
+    ls.insert({ id: "l1", key_hash: "HASH-SECRET-1", order_id: "ORD111" }, { plan_id: "1588693", status: "active", status_reason: null, period_key: "p1", period_end: new Date(Date.now() + 9 * 86_400_000).toISOString(), credits_total: 600 }, new Date().toISOString());
+    store.db.prepare("UPDATE licenses SET credits_used = 540 WHERE id = 'l1'").run();
+    const base = await start(app);
+    const res = await fetch(base + "/admin/", { headers: { authorization: "Basic " + Buffer.from("admin:" + "x".repeat(20)).toString("base64") } });
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(html).toContain("ORD111");
+    expect(html).toContain("Growth");
+    expect(html).toContain("90%");
+    expect(html).toContain("€19.99");
+    expect(html).not.toContain("HASH-SECRET-1");
   });
 });

@@ -43,6 +43,8 @@ const EnvSchema = z
 
     // Public site / discovery
     SITE_NAME: z.preprocess((v) => (v === "" ? undefined : v), z.string().trim().min(1).max(60).default("Agent Data API")),
+    // Name shown on the website (brand of the product sold via Digistore). SITE_NAME stays the API/agent name in discovery documents.
+    SITE_BRAND: z.preprocess((v) => (v === "" ? undefined : v), z.string().trim().min(1).max(60).default("SEO Super Agent")),
     CONTACT_EMAIL: z.union([z.string().email(), z.literal("")]).default(""),
     /** EIP-191 signatures of the origin by the PAY_TO wallet (optional, comma separated), see docs/MARKETPLACES.md. */
     OWNERSHIP_PROOFS: z.string().default(""),
@@ -92,6 +94,24 @@ const EnvSchema = z
     GIFTCARDS_QUOTE_TTL_SECONDS: z.coerce.number().int().min(60).max(600).default(300),
     /** Facilitator / network fee per order that we pay, in USD (decimal string), added before rounding. */
     GIFTCARDS_PAYMENT_FEE_USD: z.string().regex(/^(0|[1-9]\d{0,2})(\.\d{1,6})?$/, "decimal like 0.001, no leading zeros").default("0"),
+
+    // Digistore24 licenses (docs/DIGISTORE.md). Off unless all three secrets are set (in .env.digistore locally).
+    DIGISTORE_IPN_PASSPHRASE: z.string().default(""),
+    DIGISTORE_IPN_HEADER_SECRET: z.string().default(""),
+    DIGISTORE_API_KEY: z.string().default(""),
+    DIGISTORE_API_URL: z.string().url().startsWith("https://").default("https://www.digistore24.com/api/call"),
+    /** Public order page of the license product (buy buttons). */
+    DIGISTORE_BUY_URL: z.string().url().startsWith("https://").default("https://www.checkout-ds24.com/product/781603/"),
+    // German duplicate of the product (DE store); used by the German pages.
+    DIGISTORE_BUY_URL_DE: z.string().url().startsWith("https://").default("https://www.checkout-ds24.com/product/782570/"),
+    /** Where partners sign up for the affiliate program (Digistore: product -> affiliate program link). */
+    DIGISTORE_AFFILIATE_URL: z.string().url().startsWith("https://").default("https://www.digistore24.com/de/affiliates/"),
+    /**
+     * Digistore24 trust badges (required for US approval): the script URL from Digistore's badge code
+     * (My products -> Conversion tools -> Trust badges). Only https URLs on digistore24 domains; empty = no badge.
+     */
+    DIGISTORE_TRUSTBADGE_SALES_SRC: z.string().regex(/^(https:\/\/([a-z0-9-]+\.)*(digistore24|digistore24-scripts|checkout-ds24)\.com\/[^\s"'<>]*)?$/).default(""),
+    DIGISTORE_TRUSTBADGE_THANKS_SRC: z.string().regex(/^(https:\/\/([a-z0-9-]+\.)*(digistore24|digistore24-scripts|checkout-ds24)\.com\/[^\s"'<>]*)?$/).default(""),
 
     // Abuse protection
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(60),
@@ -163,6 +183,16 @@ const EnvSchema = z
     }
     if (env.GIFTCARDS_MODE !== "off" && !env.GIFTCARDS_ENCRYPTION_KEY) {
       ctx.addIssue({ code: "custom", path: ["GIFTCARDS_ENCRYPTION_KEY"], message: "required when gift cards are enabled (openssl rand -hex 32)" });
+    }
+    const ds = [env.DIGISTORE_IPN_PASSPHRASE, env.DIGISTORE_IPN_HEADER_SECRET, env.DIGISTORE_API_KEY];
+    if (ds.some(Boolean) && !ds.every(Boolean)) {
+      ctx.addIssue({ code: "custom", path: ["DIGISTORE_API_KEY"], message: "set all of DIGISTORE_IPN_PASSPHRASE, DIGISTORE_IPN_HEADER_SECRET and DIGISTORE_API_KEY, or none" });
+    }
+    if (env.DIGISTORE_IPN_PASSPHRASE && env.DIGISTORE_IPN_PASSPHRASE.length < 24) {
+      ctx.addIssue({ code: "custom", path: ["DIGISTORE_IPN_PASSPHRASE"], message: "use >= 24 random characters (openssl rand -hex 24)" });
+    }
+    if (env.DIGISTORE_IPN_HEADER_SECRET && env.DIGISTORE_IPN_HEADER_SECRET.length < 24) {
+      ctx.addIssue({ code: "custom", path: ["DIGISTORE_IPN_HEADER_SECRET"], message: "use >= 24 random characters (openssl rand -hex 24)" });
     }
     if (env.ADMIN_VIEWER_PASSWORD && env.ADMIN_VIEWER_PASSWORD === env.ADMIN_PASSWORD) {
       ctx.addIssue({ code: "custom", path: ["ADMIN_VIEWER_PASSWORD"], message: "must differ from ADMIN_PASSWORD" });

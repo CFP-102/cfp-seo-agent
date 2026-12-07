@@ -19,6 +19,9 @@ const disabled = (process.env.DISABLED_SERVICES ?? "")
   .map((s) => s.trim())
   .filter(Boolean);
 
+// US market size needs a free Census API key in live mode; without it the service is switched off.
+if (env.DATAFORSEO_MODE === "live" && !process.env.CENSUS_API_KEY) disabled.push("us-market-size");
+
 // Margin check: refuse to sell live data below the worst-case upstream cost.
 for (const s of SERVICES) {
   const worst = SERVICE_CONFIG[s.id]!.worstCaseUsd;
@@ -81,6 +84,16 @@ const purgeCommerce = () => {
 };
 purgeCommerce();
 setInterval(purgeCommerce, 6 * 3600_000).unref();
+
+// Licenses: forget them 30+ days after their paid period ended (same retention as request contents).
+const licenses = app.locals.licenses as import("./licenses/index.js").Licenses;
+const purgeLicenses = () => {
+  const n = licenses.purge(env.RETENTION_DAYS);
+  if (n) log.info("retention: deleted ended licenses", { rows: n, retention_days: env.RETENTION_DAYS });
+};
+purgeLicenses();
+setInterval(purgeLicenses, 6 * 3600_000).unref();
+if (licenses.enabled()) log.info("digistore licenses on");
 
 // E-mail alerts (budget, payments needing attention, daily summary). Off unless configured.
 const send = smtpSender(env);

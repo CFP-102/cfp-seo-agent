@@ -50,6 +50,6 @@ describe("independent uptime (UptimeRobot, fetched by the server)", () => {
     expect(html).toContain("Unabhängige Prüfung (UptimeRobot)");
     expect(html).toContain("99.95 %");
     expect(html).toContain("erreichbar");
-    expect(html).not.toMatch(/<iframe|<img[^>]+uptimerobot|<script/);
+    expect(html).not.toMatch(/<iframe|<img[^>]+uptimerobot|<script(?![^>]*src="\/nav\.js")/); // only our own menu script
   });
 });

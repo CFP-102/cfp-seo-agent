@@ -40,6 +40,8 @@ export function buildTestApp(opts: {
   services?: typeof SERVICES;
   /** Gift card supplier for commerce tests (default: mock). */
   giftcardProvider?: GiftCardProvider;
+  /** Fake Digistore API for license tests. */
+  digistoreApi?: import("../src/licenses/digistore.js").DigistoreApi;
 }) {
   const env = loadEnv({ NODE_ENV: "test", DB_PATH: ":memory:", RATE_LIMIT_PER_MINUTE: "1000", ...opts.env });
   const store = new Store(":memory:");
@@ -50,6 +52,6 @@ export function buildTestApp(opts: {
   const payments = opts.facilitator
     ? createPayments({ mode: "testnet", payTo: PAY_TO, publicBaseUrl: "http://api.test", facilitator: opts.facilitator }, { store, pipeline, services })
     : undefined;
-  const app = createApp({ env, store, pipeline, payments, commerceFacilitator: opts.facilitator, giftcardProvider: opts.giftcardProvider });
+  const app = createApp({ env, store, pipeline, payments, commerceFacilitator: opts.facilitator, giftcardProvider: opts.giftcardProvider, digistoreApi: opts.digistoreApi });
   return { app, store, pipeline, guard, env };
 }

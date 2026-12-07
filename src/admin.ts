@@ -1,12 +1,12 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import express, { type RequestHandler, type Router } from "express";
 import type { Env } from "./config/env.js";
-import { FACILITATOR_FEE_USD } from "./config/services.js";
+import { FACILITATOR_FEE_USD, LICENSE_PLANS, planByDigistoreId } from "./config/services.js";
 import { buildInsights } from "./adminInsights.js";
 import { liveSnapshots, type Live } from "./adminLive.js";
 import { FailureThrottle } from "./lib/rateLimit.js";
 import { today, type Store } from "./lib/store.js";
-import { esc, kpi, mono, panel, table, tag } from "./adminUi.js";
+import { adminHeader, esc, group, kpi, mono, panel, table, tag } from "./adminUi.js";
 import { createCommerceAdmin } from "./commerce/admin.js";
 import type { Commerce } from "./commerce/index.js";
 import type { Pipeline } from "./services/pipeline.js";
@@ -194,7 +194,63 @@ function livePages(live: Live): string {
   return `<div class="tablewrap"><table><thead><tr><th>page</th><th>visitors</th><th>bots</th></tr></thead><tbody>${rows.map((p) => `<tr><td>${esc(p.page)}</td><td class="num">${p.human}</td><td class="num">${p.bot}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
-function renderPage(env: Env, st: Stats, liveData: Live): string {
+interface LicenseAdminRow { order_id: string; plan_id: string; status: string; status_reason: string | null; period_end: string; credits_total: number; credits_used: number; check_ok_at: string; created_at: string }
+
+/** Prepaid license customers (Digistore24): one row per license, no names or e-mail addresses (none are stored). */
+export function licenseRows(store: Store): LicenseAdminRow[] {
+  const exists = store.db.prepare("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'licenses'").get();
+  if (!exists) return [];
+  return store.db
+    .prepare("SELECT order_id, plan_id, status, status_reason, period_end, credits_total, credits_used, check_ok_at, created_at FROM licenses ORDER BY status = 'active' DESC, (CAST(credits_used AS REAL) / MAX(credits_total, 1)) DESC, created_at DESC")
+    .all() as unknown as LicenseAdminRow[];
+}
+
+function customersGroup(rows: LicenseAdminRow[], now = new Date()): string {
+  const plan = (id: string) => planByDigistoreId(id);
+  const active = rows.filter((r) => r.status === "active");
+  const pct = (r: LicenseAdminRow) => (r.credits_total ? Math.round((r.credits_used / r.credits_total) * 100) : 0);
+  const nearLimit = active.filter((r) => pct(r) >= 75).length;
+  const used = active.reduce((n, r) => n + r.credits_used, 0);
+  const total = active.reduce((n, r) => n + r.credits_total, 0);
+  const mrr = active.reduce((n, r) => { const p = plan(r.plan_id); return n + (p && p.kind === "abo" ? p.nextEur ?? p.firstEur : 0); }, 0);
+  const eur = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const day = (iso: string) => (iso ? iso.slice(0, 10) : "–");
+  const daysLeft = (iso: string) => Math.ceil((Date.parse(iso) - now.getTime()) / 86_400_000);
+  const statusTag = (r: LicenseAdminRow) => (r.status === "active" ? tag("active", "ok") : tag(r.status_reason ? `${r.status} · ${r.status_reason}` : r.status, r.status === "blocked" ? "bad" : "muted"));
+  const usage = (r: LicenseAdminRow) => ({ t: `${pct(r)}%`, c: pct(r) >= 90 ? "negative" : pct(r) >= 75 ? "warn" : "" });
+
+  const kpis = `<div class="kpis">
+    ${kpi("Active customers", String(active.length), `${rows.length} licenses in total`)}
+    ${kpi("Monthly revenue (gross)", `€${eur(mrr)}`, "active subscriptions, before VAT and fees")}
+    ${kpi("Credits used", `${used.toLocaleString("en-US")} / ${total.toLocaleString("en-US")}`, "current periods of active licenses")}
+    ${kpi("Near the limit", String(nearLimit), "75% or more used", nearLimit ? "warn" : "")}
+  </div>`;
+
+  const perPlan = table(
+    ["plan", "kind", "price", "active", "all", "credits used", "credits granted", "revenue / month (gross)"],
+    LICENSE_PLANS.map((p) => {
+      const mine = rows.filter((r) => planByDigistoreId(r.plan_id) === p);
+      const act = mine.filter((r) => r.status === "active");
+      return [p.name.en, p.kind === "abo" ? "monthly" : "one-time", `€${eur(p.nextEur ?? p.firstEur)}`, act.length, mine.length, act.reduce((n, r) => n + r.credits_used, 0), act.reduce((n, r) => n + r.credits_total, 0), p.kind === "abo" ? `€${eur(act.length * (p.nextEur ?? p.firstEur))}` : "–"];
+    }),
+  );
+
+  const list = table(
+    ["order", "plan", "status", "used", "left", "of", "usage", "period ends", "days left", "last Digistore check", "customer since"],
+    rows.map((r) => [
+      mono(r.order_id), plan(r.plan_id)?.name.en ?? r.plan_id, statusTag(r), r.credits_used, Math.max(0, r.credits_total - r.credits_used), r.credits_total, usage(r),
+      day(r.period_end), r.status === "active" ? daysLeft(r.period_end) : "–", day(r.check_ok_at), day(r.created_at),
+    ]),
+  );
+
+  return group("customers", "Customers", "Prepaid licenses sold via Digistore24: plan, status and credits per customer. Only the Digistore order id is stored – no names, e-mails or keys. Names and invoices are in Digistore.", [
+    kpis,
+    panel("All customers and their credits", `<p class="fine">Sorted: active first, highest usage first. Use the search box above to find an order id.</p>` + list, { badge: rows.length ? String(rows.length) : "", open: true }),
+    panel("Per plan", perPlan, { open: false }),
+  ]);
+}
+
+function renderPage(env: Env, st: Stats, liveData: Live, customers: LicenseAdminRow[] = []): string {
   const realSum = (p: Stats["day"], k: "revenue_usdc" | "paid" | "approx_margin_usd") =>
     p.per_network.filter((r) => r.real_money).reduce((a, r) => a + Number((r as Record<string, unknown>)[k] ?? 0), 0);
   const section = (p: Stats["day"]) => `
@@ -227,7 +283,6 @@ function renderPage(env: Env, st: Stats, liveData: Live): string {
   const attention = st.needs_attention.length;
   const flagged = st.margins.filter((m) => m.flag).length;
   const monthMargin = realSum(st.month, "approx_margin_usd");
-  const group = (id: string, title: string, intro: string, panels: string[]) => `<section id="${id}" class="group"><h2>${esc(title)}</h2><p class="fine group-intro">${esc(intro)}</p>${panels.join("\n")}</section>`;
 
   const money = group("money", "Money", "Revenue, margin and buyers. Real money only; own test wallets are hidden.", [
     `<div class="kpis">
@@ -253,13 +308,14 @@ function renderPage(env: Env, st: Stats, liveData: Live): string {
             tag(m.flag, "bad"),
           ]),
         ),
-      { badge: flagged ? `${flagged} flagged` : "", tone: flagged ? "warn" : "" },
+      { badge: flagged ? `${flagged} flagged` : "", tone: flagged ? "warn" : "", open: flagged > 0 },
     ),
     panel(
       "Buyers",
       `<p class="line">Buyers <strong>${esc(st.buyers.buyers)}</strong> · repeat buyers (2+ paid calls) <strong>${esc(st.buyers.repeat_buyers)}</strong> <span class="fine">· this month, by wallet address</span></p>` +
         table(["wallet", "paid calls", "USDC", "last seen"], st.buyers.top.map((b) => [mono(b.payer), b.calls, usd(b.usdc), b.last_seen])) +
         `<p class="fine"><a href="/admin/payments.csv">Download this month as CSV</a> · other month: /admin/payments.csv?month=YYYY-MM</p>`,
+      { open: false, badge: st.buyers.buyers ? String(st.buyers.buyers) : "" },
     ),
     panel("This month", section(st.month), { open: false }),
   ]);
@@ -286,16 +342,15 @@ function renderPage(env: Env, st: Stats, liveData: Live): string {
           ["created", "service", "status", "error", "retries", "price USDC", "network", "payer", "tx", "request id"],
           st.needs_attention.map((r) => [r.created_at as string, r.service_id as string, tag(String(r.status ?? ""), "bad"), r.error_code as string, r.retries as number, r.price_usdc as number, r.network as string, mono(r.payer as string), mono(r.tx_hash as string), mono(r.id as string)]),
         ),
-      { badge: attention ? String(attention) : "all clear", tone: attention ? "bad" : "" },
+      { badge: attention ? String(attention) : "all clear", tone: attention ? "bad" : "", open: attention > 0 },
     ),
-    panel("DataForSEO budget", meter("Today", st.budget.daily_spent_usd, st.budget.daily_limit_usd) + meter("This month", st.budget.monthly_spent_usd, st.budget.monthly_limit_usd)),
+    panel("DataForSEO budget", meter("Today", st.budget.daily_spent_usd, st.budget.daily_limit_usd) + meter("This month", st.budget.monthly_spent_usd, st.budget.monthly_limit_usd), { open: false }),
     panel("Services", table(["service", "price USDC", "enabled"], st.services.map((s) => [s.id, s.price_usdc, s.enabled ? tag("yes", "ok") : tag("no", "bad")])), { open: false }),
   ]);
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Admin – ${esc(env.SITE_NAME)}</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
-<body class="admin"><header class="top"><div class="wrap bar"><span class="brand"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${esc(env.SITE_NAME)} · admin</span></span>
-<nav class="anchors" aria-label="Sections"><a href="#live">Live</a><a href="#money">Money</a><a href="#traffic">Traffic</a><a href="#operations">Operations</a><a href="/admin/commerce">Commerce</a></nav></div></header>
+<body class="admin">${adminHeader(env.SITE_NAME, "admin", "Live")}
 <main class="wrap wide">
   ${livePanel(liveData)}
   <div class="toolbar">
@@ -304,6 +359,7 @@ function renderPage(env: Env, st: Stats, liveData: Live): string {
     <button type="button" id="expand">Expand all</button><button type="button" id="collapse">Collapse all</button>
     <span class="fine">Generated ${esc(st.generated_at)} · <a href="/admin/stats.json">stats.json</a> · <a href="/admin/live.json">live.json</a></span>
   </div>
+  ${customersGroup(customers)}
   ${money}
   ${traffic}
   ${operations}
@@ -344,7 +400,7 @@ export function createAdminRouter(deps: { env: Env; store: Store; pipeline: Pipe
   router.get("/", (_req, res) => {
     res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     fresh();
-    res.type("html").send(renderPage(env, buildAdminStats(env, store, pipeline), live()));
+    res.type("html").send(renderPage(env, buildAdminStats(env, store, pipeline), live(), licenseRows(store)));
   });
   router.get("/payments.csv", (req, res) => {
     const asked = typeof req.query.month === "string" ? req.query.month : "";

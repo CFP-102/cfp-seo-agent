@@ -33,3 +33,18 @@ export function kpi(label: string, value: string, sub = "", tone = ""): string {
   return `<div class="kpi ${tone}"><span class="klabel">${esc(label)}</span><span class="kvalue">${esc(value)}</span><span class="ksub">${esc(sub)}</span></div>`;
 }
 
+
+/** One header and menu for every admin page, so all sections look and navigate the same. */
+export const ADMIN_MENU: Array<[string, string]> = [
+  ["Live", "/admin#live"], ["Customers", "/admin#customers"], ["Money", "/admin#money"], ["Traffic", "/admin#traffic"], ["Operations", "/admin#operations"], ["Commerce", "/admin/commerce"],
+];
+export function adminHeader(siteName: string, area: string, current: string): string {
+  const links = ADMIN_MENU.map(([t, h]) => `<a href="${esc(h)}"${t === current ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("");
+  return `<header class="top"><div class="wrap bar"><span class="brand"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${esc(siteName)} · ${esc(area)}</span></span>
+<nav class="anchors" aria-label="Admin menu">${links}</nav></div></header>`;
+}
+
+/** Group = heading + one-line intro + optional KPI row + collapsible panels. Same format everywhere. */
+export function group(id: string, title: string, intro: string, parts: string[]): string {
+  return `<section id="${esc(id)}" class="group"><h2>${esc(title)}</h2><p class="fine group-intro">${esc(intro)}</p>${parts.join("\n")}</section>`;
+}

@@ -1,0 +1,458 @@
+// KI-Check landing page: two free samples (Google AI Mode + Google Business Profile), shown in plain words.
+// No inline code (CSP script-src 'self'); all third-party text is inserted with textContent, never as HTML.
+(function () {
+  "use strict";
+  var de = document.documentElement.lang === "de";
+  var T = de ? {
+    checking: "Wir fragen Google … das dauert etwa 20 Sekunden.",
+    missing: "Bitte Firmenname mit Ort und einen Suchbegriff eintragen.",
+    queryIsUrl: "Beim Suchbegriff bitte keine Website eintragen, sondern Wörter wie „friseur rosenheim“. Die Website gehört ins Feld darüber.",
+    businessIsUrl: "Beim Firmennamen bitte den Namen mit Ort eintragen (z. B. „Salon Anna Rosenheim“), nicht die Website.",
+    tooShort: "Der Suchbegriff ist zu kurz. Nimm zwei Wörter: Leistung und Ort, z. B. „bäckerei rosenheim“.",
+    cleaned: "Hinweis: Sonderzeichen wurden entfernt. Gesucht wurde „{q}“.",
+    done: "Fertig. Hier ist dein Ergebnis:",
+    conn: "Keine Verbindung. Bitte prüfe dein Internet und versuche es nochmal.",
+    used: "Du hast deinen kostenlosen Check heute schon genutzt. Morgen geht es wieder.",
+    exhausted: "Die kostenlosen Checks für heute sind leider vergeben. Morgen geht es wieder.",
+    running: "Dein Check läuft schon. Bitte kurz warten.",
+    badInput: "Diese Eingabe konnten wir nicht verarbeiten. Bitte nur Wörter verwenden, ohne Sonderzeichen wie ? ! , oder Anführungszeichen.",
+    badLocale: "Für dieses Land ist der Check gerade nicht möglich. Bitte ein anderes Land wählen.",
+    upstream: "Google-Daten sind gerade nicht erreichbar. Es wurde nichts verbraucht – bitte in ein paar Minuten nochmal versuchen.",
+    licOn: "Mit deinem Paket: kein Tageslimit. Jeder Check kostet ein paar Credits.",
+    licLeft: "Noch {n} Credits übrig.",
+    licEmpty: "Deine Credits sind aufgebraucht. Sie werden mit der nächsten Zahlung aufgefüllt – oder hol dir ein Paket unter „Preise“.",
+    licInactive: "Dein Paket ist nicht (mehr) aktiv. Details findest du unter „Mein Konto“.",
+    licUnknown: "Dein Lizenzschlüssel ist unbekannt. Bitte unter „Mein Konto“ neu anmelden.",
+    sumTitle: "Dein Ergebnis auf einen Blick",
+    sumScore: "Richtwert: {s} von 100",
+    sumGood: "Stark! Du bist für Google und die KI gut aufgestellt.",
+    sumMid: "Solide Basis – mit ein paar Schritten holst du deutlich mehr raus.",
+    sumLow: "Hier verschenkst du Kunden. Die gute Nachricht: Das meiste lässt sich schnell beheben.",
+    sumNote: "Unser einfacher Richtwert aus KI-Nennung und Vollständigkeit deines Google-Profils.",
+    sumTop: "Deine wichtigsten nächsten Schritte:",
+    chkAi: "Googles KI nennt dich",
+    chkAiNa: "KI-Nennung (keine Website angegeben oder keine KI-Antwort)",
+    chkProfile: "Google-Profil gefunden",
+    chkComplete: "Profil vollständig",
+    aiTitle: "Googles KI-Antwort",
+    aiQuery: "Suche: „{q}“",
+    aiYes: "Ja! Googles KI nennt deine Website als Quelle Nr. {n} von {t}.",
+    aiNo: "Deine Website wird in dieser KI-Antwort nicht genannt.",
+    aiNoSite: "Trag deine Website ein, dann sehen wir, ob du genannt wirst.",
+    aiNone: "Für diese Suche zeigt Google gerade keine KI-Antwort.",
+    aiNoneTip: "Das ist häufig bei sehr kurzen oder sehr speziellen Suchen. Probier beim nächsten Check eine Frage, wie Kunden sie stellen, z. B. „beste bäckerei in rosenheim“ oder „bäckerei rosenheim sonntag geöffnet“.",
+    aiAnswer: "Was die KI deinen Kunden antwortet",
+    aiAnswerNote: "KI-Text von Google, gekürzt. Er kann Fehler enthalten.",
+    aiSources: "Auf diese Seiten verlässt sich die KI:",
+    aiRivals: "Diese Seiten empfiehlt die KI statt dir:",
+    aiTipTitle: "So steigen deine Chancen, genannt zu werden:",
+    aiTips: [
+      "Eine eigene Seite genau für diese Leistung und deinen Ort (z. B. „Bäckerei in Rosenheim“).",
+      "Klare Fakten auf der Seite: Leistungen, Preise, Öffnungszeiten, Anfahrt.",
+      "Häufige Kundenfragen beantworten (FAQ) – die KI übernimmt gern kurze, klare Antworten.",
+      "In Branchenverzeichnissen und lokalen Portalen auftauchen, die die KI oben zitiert."
+    ],
+    aiKeep: "Halte deine Seite aktuell – KI-Antworten ändern sich laufend.",
+    gbpTitle: "Dein Google-Unternehmensprofil",
+    gbpSearched: "Gesucht nach: „{q}“",
+    gbpNotFound: "Kein Google-Profil gefunden.",
+    gbpNotFoundTips: [
+      "Prüfe die Schreibweise: genau so wie dein Eintrag bei Google Maps, plus Ort.",
+      "Noch kein Profil? Kostenlos anlegen unter business.google.com – das ist die Grundlage, um bei „in der Nähe“-Suchen und in der KI aufzutauchen."
+    ],
+    gbpIsItYou: "Ist das deine Firma? Falls nicht, beim nächsten Check den Namen genauer eintragen.",
+    gbpRating: "{r} von 5 Sternen · {n} Bewertungen",
+    gbpNoRating: "Noch keine Bewertungen",
+    gbpOpenNow: "Gerade geöffnet",
+    gbpClosedNow: "Gerade geschlossen",
+    gbpPhotos: "{n} Fotos",
+    gbpDays: "Öffnungszeiten an {n} von 7 Tagen",
+    gbpChecklist: "Profil-Checkliste",
+    gbpTopics: "Darüber sprechen deine Kunden in Bewertungen:",
+    gbpGood: "Die wichtigsten Angaben sind vollständig. Stark!",
+    checks: {
+      not_claimed: ["Profil von dir bestätigt", "Unter business.google.com beanspruchen – sonst können Fremde deine Angaben ändern."],
+      no_website: ["Website verlinkt", "Website im Profil eintragen – die KI nutzt sie als Quelle."],
+      no_phone: ["Telefonnummer", "Nummer ergänzen – viele Kunden rufen direkt aus Google Maps an."],
+      no_hours: ["Öffnungszeiten", "Öffnungszeiten eintragen – sonst zeigt Google „Öffnungszeiten unbekannt“."],
+      few_reviews: ["Mindestens 10 Bewertungen", "Zufriedene Kunden um eine Bewertung bitten, z. B. per QR-Code an der Kasse."],
+      few_photos: ["Mindestens 10 Fotos", "Aktuelle Fotos hochladen: Team, Räume, Produkte, Arbeitsbeispiele."]
+    },
+    lowRating: ["Bewertung ab 4,0 Sternen", "Auf Bewertungen freundlich antworten und Kritik ernst nehmen – das sehen neue Kunden."],
+    failed: "Dieser Teil hat gerade nicht geklappt: "
+  } : {
+    checking: "Asking Google … this takes about 20 seconds.",
+    missing: "Please enter your business name with town and a search term.",
+    queryIsUrl: "Please don't enter a website as the search term – use words like “hairdresser rosenheim”. The website goes in the field above.",
+    businessIsUrl: "Please enter your business name with town (e.g. “Salon Anna Rosenheim”), not the website.",
+    tooShort: "The search term is too short. Use two words: service and town, e.g. “bakery rosenheim”.",
+    cleaned: "Note: special characters were removed. We searched for “{q}”.",
+    done: "Done. Here is your result:",
+    conn: "No connection. Please check your internet and try again.",
+    used: "You already used today's free check. Come back tomorrow.",
+    exhausted: "Today's free checks are gone. Come back tomorrow.",
+    running: "Your check is already running. Please wait a moment.",
+    badInput: "We could not process this input. Please use plain words without characters like ? ! , or quotes.",
+    badLocale: "The check is not available for this country right now. Please pick another country.",
+    upstream: "Google data is not reachable right now. Nothing was used up – please try again in a few minutes.",
+    licOn: "With your plan: no daily limit. Each check costs a few credits.",
+    licLeft: "{n} credits left.",
+    licEmpty: "Your credits are used up. They are refilled with your next payment.",
+    licInactive: "Your plan is not active. See “My account”.",
+    licUnknown: "Unknown license key. Please sign in again under “My account”.",
+    sumTitle: "Your result at a glance",
+    sumScore: "Score: {s} out of 100",
+    sumGood: "Strong! You are well set up for Google and its AI.",
+    sumMid: "A solid base – a few steps will get you a lot more.",
+    sumLow: "You are losing customers here. The good news: most of it is quick to fix.",
+    sumNote: "Our simple score from AI mention and completeness of your Google profile.",
+    sumTop: "Your most important next steps:",
+    chkAi: "Google's AI names you",
+    chkAiNa: "AI mention (no website given or no AI answer)",
+    chkProfile: "Google profile found",
+    chkComplete: "Profile complete",
+    aiTitle: "Google's AI answer",
+    aiQuery: "Search: “{q}”",
+    aiYes: "Yes! Google's AI names your website as source no. {n} of {t}.",
+    aiNo: "Your website is not named in this AI answer.",
+    aiNoSite: "Enter your website to see whether you are named.",
+    aiNone: "Google shows no AI answer for this search right now.",
+    aiNoneTip: "This is common for very short or very specific searches. Next time try a question the way customers ask it, e.g. “best bakery in rosenheim” or “bakery rosenheim open sunday”.",
+    aiAnswer: "What the AI tells your customers",
+    aiAnswerNote: "AI text from Google, shortened. It may contain mistakes.",
+    aiSources: "Sites the AI relies on:",
+    aiRivals: "Sites the AI recommends instead of you:",
+    aiTipTitle: "How to raise your chances of being named:",
+    aiTips: [
+      "A dedicated page for exactly this service and your town (e.g. “Bakery in Rosenheim”).",
+      "Clear facts on the page: services, prices, opening hours, directions.",
+      "Answer common customer questions (FAQ) – the AI likes short, clear answers.",
+      "Be listed in the directories and local portals the AI cites above."
+    ],
+    aiKeep: "Keep your page up to date – AI answers change all the time.",
+    gbpTitle: "Your Google Business Profile",
+    gbpSearched: "Searched for: “{q}”",
+    gbpNotFound: "No Google profile found.",
+    gbpNotFoundTips: [
+      "Check the spelling: exactly like your Google Maps listing, plus the town.",
+      "No profile yet? Create one for free at business.google.com – it is the basis for showing up in “near me” searches and in the AI."
+    ],
+    gbpIsItYou: "Is this your business? If not, enter the name more precisely next time.",
+    gbpRating: "{r} out of 5 stars · {n} reviews",
+    gbpNoRating: "No reviews yet",
+    gbpOpenNow: "Open now",
+    gbpClosedNow: "Closed now",
+    gbpPhotos: "{n} photos",
+    gbpDays: "Opening hours on {n} of 7 days",
+    gbpChecklist: "Profile checklist",
+    gbpTopics: "What your customers talk about in reviews:",
+    gbpGood: "The key details are complete. Great!",
+    checks: {
+      not_claimed: ["Profile claimed by you", "Claim it at business.google.com – otherwise others can change your details."],
+      no_website: ["Website linked", "Add your website to the profile – the AI uses it as a source."],
+      no_phone: ["Phone number", "Add your number – many customers call straight from Google Maps."],
+      no_hours: ["Opening hours", "Add opening hours – otherwise Google shows “hours unknown”."],
+      few_reviews: ["At least 10 reviews", "Ask happy customers for a review, e.g. with a QR code at the till."],
+      few_photos: ["At least 10 photos", "Upload current photos: team, premises, products, work samples."]
+    },
+    lowRating: ["Rating of 4.0 stars or more", "Reply kindly to reviews and take criticism seriously – new customers read this."],
+    failed: "This part did not work right now: "
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("check"), msg = $("msg"), go = $("go");
+  if (!form) return;
+
+  function fill(text, vars) { return String(text).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? String(vars[k]) : m; }); }
+  function say(text, bad) { msg.textContent = text; msg.className = "status-line" + (bad ? " bad" : ""); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function list(items, cls, tag) { var l = el(tag || "ul", cls); items.forEach(function (t) { l.appendChild(el("li", "", t)); }); return l; }
+  function host(v) {
+    var s = String(v || "").trim().toLowerCase();
+    if (!s) return "";
+    try { s = new URL(/^https?:\/\//.test(s) ? s : "https://" + s).hostname; } catch (e) { return ""; }
+    return s.replace(/^www\./, "");
+  }
+  function sameSite(domain, site) {
+    var d = String(domain || "").toLowerCase().replace(/^www\./, "");
+    return !!site && (d === site || d.slice(-(site.length + 1)) === "." + site);
+  }
+  function looksLikeUrl(v) { return /^https?:\/\/|^www\.|\.(de|com|at|ch|net|org|eu|info|bayern)(\/|$)/i.test(String(v).trim()); }
+  // Mirror of the server's keyword rules: drop characters it rejects instead of failing the whole check.
+  function cleanTerm(v) {
+    var s = String(v || "").replace(/[\u0000-\u001f\u007f<>{}\[\]|\\^~`!@%*=;?,":]/g, " ").replace(/(^|\s)-+/g, "$1").replace(/\s+/g, " ").trim();
+    return s.split(" ").slice(0, 10).join(" ").slice(0, 80).trim();
+  }
+  function errorText(out) {
+    var code = out && out.body && out.body.error, st = out ? out.status : 0;
+    if (code === "credits_exhausted") return T.licEmpty;
+    if (code === "license_inactive") return T.licInactive;
+    if (code === "license_unknown" || code === "license_throttled") return T.licUnknown;
+    if (code === "sample_used") return T.used;
+    if (code === "sample_exhausted" || code === "sample_failures") return T.exhausted;
+    if (code === "sample_in_progress") return T.running;
+    if (code === "invalid_input") return T.badInput;
+    if (code === "unsupported_parameters") return T.badLocale;
+    if (!st) return T.conn;
+    return T.upstream;
+  }
+  // A customer with a license (signed in on /de/konto) uses the normal service route with credits instead of the daily sample.
+  function licenseKey() {
+    try { return sessionStorage.getItem("seoLicenseKey") || localStorage.getItem("seoLicenseKey") || ""; } catch (e) { return ""; }
+  }
+  async function sample(id, body) {
+    var key = licenseKey();
+    var headers = { "content-type": "application/json" };
+    if (key) headers["x-license-key"] = key;
+    try {
+      var r = await fetch(key ? "/api/v1/" + id : "/api/v1/free-sample/" + id, { method: "POST", headers: headers, body: JSON.stringify(body) });
+      var j = {};
+      try { j = await r.json(); } catch (e) { /* keep empty */ }
+      return { ok: r.ok, status: r.status, body: j };
+    } catch (e) {
+      return { ok: false, status: 0, body: {} };
+    }
+  }
+
+  // --- evaluation (pure) ---
+  function evalAi(out, site) {
+    if (!out.ok) return { state: "error" };
+    var r = out.body.result || {};
+    if (!r.answered) return { state: "none" };
+    var sources = Array.isArray(r.sources) ? r.sources : [];
+    var hit = -1;
+    sources.forEach(function (s, i) { if (hit < 0 && sameSite(s.domain, site)) hit = i; });
+    var rivals = [];
+    sources.forEach(function (s) { var d = String(s.domain || "").replace(/^www\./, ""); if (d && !sameSite(d, site) && rivals.indexOf(d) < 0) rivals.push(d); });
+    return { state: !site ? "nosite" : hit >= 0 ? "yes" : "no", hit: hit, sources: sources, rivals: rivals, answer: typeof r.answer === "string" ? r.answer : "" };
+  }
+  function evalGbp(out) {
+    if (!out.ok) return { state: "error" };
+    var r = out.body.result || {};
+    if (!r.found || !r.profile) return { state: "missing" };
+    var p = r.profile;
+    var failedCodes = (r.findings || []).filter(function (f) { return f.level === "warning"; }).map(function (f) { return f.code; });
+    var items = Object.keys(T.checks).map(function (code) { return { code: code, ok: failedCodes.indexOf(code) < 0, label: T.checks[code][0], tip: T.checks[code][1] }; });
+    if (typeof p.rating === "number" && (p.reviews_count || 0) >= 5) items.push({ code: "low_rating", ok: p.rating >= 4, label: T.lowRating[0], tip: T.lowRating[1] });
+    return { state: "found", profile: p, items: items };
+  }
+  // Simple, transparent score: AI mention 40 points, profile 60 (found 15 + checklist). Unknown parts are left out, not counted as zero.
+  function score(ai, gbp) {
+    var got = 0, max = 0;
+    if (ai.state === "yes" || ai.state === "no") { max += 40; if (ai.state === "yes") got += 40; }
+    if (gbp.state === "found" || gbp.state === "missing") {
+      max += 60;
+      if (gbp.state === "found") {
+        got += 15;
+        var per = 45 / gbp.items.length;
+        gbp.items.forEach(function (i) { if (i.ok) got += per; });
+      }
+    }
+    return max ? Math.round((got / max) * 100) : null;
+  }
+
+  // --- rendering ---
+  function checkRow(ok, label, na) {
+    var li = el("li", na ? "na" : ok ? "ok" : "bad");
+    li.appendChild(el("span", "mark", na ? "–" : ok ? "✓" : "✗"));
+    li.appendChild(el("span", "", label));
+    return li;
+  }
+
+  function renderSummary(box, ai, gbp) {
+    box.textContent = "";
+    var s = score(ai, gbp);
+    if (s === null) { box.hidden = true; return; }
+    box.hidden = false;
+    box.appendChild(el("h3", "", T.sumTitle));
+    var level = s >= 75 ? "ok" : s >= 45 ? "warn" : "bad";
+    var head = el("div", "scorehead");
+    var ring = el("div", "score " + level);
+    ring.appendChild(el("strong", "", String(s)));
+    ring.appendChild(el("span", "", "/100"));
+    head.appendChild(ring);
+    var txt = el("div", "");
+    txt.appendChild(el("p", "scoretext", s >= 75 ? T.sumGood : s >= 45 ? T.sumMid : T.sumLow));
+    txt.appendChild(el("p", "note", T.sumNote));
+    head.appendChild(txt);
+    box.appendChild(head);
+    var bar = el("div", "scorebar " + level);
+    var fillEl = el("span", "");
+    fillEl.style.width = s + "%";
+    bar.appendChild(fillEl);
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", fill(T.sumScore, { s: s }));
+    box.appendChild(bar);
+
+    var checks = el("ul", "checklist");
+    var aiKnown = ai.state === "yes" || ai.state === "no";
+    checks.appendChild(checkRow(ai.state === "yes", aiKnown ? T.chkAi : T.chkAiNa, !aiKnown));
+    if (gbp.state !== "error") {
+      checks.appendChild(checkRow(gbp.state === "found", T.chkProfile));
+      if (gbp.state === "found") checks.appendChild(checkRow(gbp.items.every(function (i) { return i.ok; }), T.chkComplete));
+    }
+    box.appendChild(checks);
+
+    var todo = [];
+    if (gbp.state === "missing") todo.push(T.gbpNotFoundTips[1]);
+    if (gbp.state === "found") gbp.items.forEach(function (i) { if (!i.ok) todo.push(i.tip); });
+    if (ai.state === "no") todo.splice(Math.min(1, todo.length), 0, T.aiTips[0]);
+    if (todo.length) {
+      box.appendChild(el("p", "label", T.sumTop));
+      box.appendChild(list(todo.slice(0, 3), "steps-todo", "ol"));
+    }
+  }
+
+  function renderAi(box, out, ai, query) {
+    box.textContent = "";
+    box.appendChild(el("h3", "", T.aiTitle));
+    box.appendChild(el("p", "query", fill(T.aiQuery, { q: query })));
+    if (ai.state === "error") { box.appendChild(el("p", "verdict warn", T.failed + errorText(out))); return; }
+    if (ai.state === "none") {
+      box.appendChild(el("p", "verdict warn", T.aiNone));
+      box.appendChild(el("p", "note", T.aiNoneTip));
+      return;
+    }
+    if (ai.state === "nosite") box.appendChild(el("p", "verdict", T.aiNoSite));
+    else if (ai.state === "yes") box.appendChild(el("p", "verdict ok", fill(T.aiYes, { n: ai.hit + 1, t: ai.sources.length })));
+    else box.appendChild(el("p", "verdict bad", T.aiNo));
+
+    if (ai.answer) {
+      var d = el("details", "answer");
+      d.appendChild(el("summary", "", T.aiAnswer));
+      var text = ai.answer.length > 900 ? ai.answer.slice(0, 900).replace(/\s+\S*$/, "") + " …" : ai.answer;
+      text.split(/\n{2,}/).slice(0, 6).forEach(function (para) { if (para.trim()) d.appendChild(el("p", "", para.trim())); });
+      d.appendChild(el("p", "note", T.aiAnswerNote));
+      box.appendChild(d);
+    }
+    if (ai.state === "no" && ai.rivals.length) {
+      box.appendChild(el("p", "label", T.aiRivals));
+      var chips = el("ul", "chips");
+      ai.rivals.slice(0, 6).forEach(function (r) { chips.appendChild(el("li", "", r)); });
+      box.appendChild(chips);
+    } else if (ai.sources.length) {
+      box.appendChild(el("p", "label", T.aiSources));
+      var ol = el("ol", "sources");
+      ai.sources.slice(0, 8).forEach(function (s, i) { ol.appendChild(el("li", i === ai.hit ? "me" : "", s.domain || s.title || "")); });
+      box.appendChild(ol);
+    }
+    if (ai.state === "no" || ai.state === "nosite") {
+      box.appendChild(el("p", "label", T.aiTipTitle));
+      box.appendChild(list(T.aiTips, "tips"));
+    } else if (ai.state === "yes") {
+      box.appendChild(el("p", "note", T.aiKeep));
+    }
+  }
+
+  function renderGbp(box, out, gbp, searched) {
+    box.textContent = "";
+    box.appendChild(el("h3", "", T.gbpTitle));
+    box.appendChild(el("p", "query", fill(T.gbpSearched, { q: searched })));
+    if (gbp.state === "error") { box.appendChild(el("p", "verdict warn", T.failed + errorText(out))); return; }
+    if (gbp.state === "missing") {
+      box.appendChild(el("p", "verdict bad", T.gbpNotFound));
+      box.appendChild(list(T.gbpNotFoundTips, "tips"));
+      return;
+    }
+    var p = gbp.profile;
+    var id = el("div", "bizcard");
+    id.appendChild(el("p", "bizname", p.name || ""));
+    var meta = [p.category, p.address].filter(Boolean).join(" · ");
+    if (meta) id.appendChild(el("p", "biz", meta));
+    box.appendChild(id);
+    box.appendChild(el("p", "note", T.gbpIsItYou));
+
+    if (typeof p.rating === "number") {
+      box.appendChild(el("p", "stars", fill(T.gbpRating, { r: String(p.rating).replace(".", de ? "," : "."), n: p.reviews_count || 0 })));
+      var dist = p.rating_distribution || {}, total = 0;
+      ["1", "2", "3", "4", "5"].forEach(function (k) { total += Number(dist[k]) || 0; });
+      if (total > 0) {
+        var bars = el("div", "dist");
+        ["5", "4", "3", "2", "1"].forEach(function (k) {
+          var row = el("div", "distrow");
+          row.appendChild(el("span", "", k + " ★"));
+          var b = el("span", "distbar");
+          var f = el("span", "");
+          f.style.width = Math.round(((Number(dist[k]) || 0) / total) * 100) + "%";
+          b.appendChild(f);
+          row.appendChild(b);
+          row.appendChild(el("span", "n", String(Number(dist[k]) || 0)));
+          bars.appendChild(row);
+        });
+        box.appendChild(bars);
+      }
+    } else {
+      box.appendChild(el("p", "stars", T.gbpNoRating));
+    }
+
+    var facts = [];
+    if (p.open_now === true) facts.push(T.gbpOpenNow);
+    if (p.open_now === false) facts.push(T.gbpClosedNow);
+    var days = 0;
+    Object.keys(p.opening_hours || {}).forEach(function (d) { if ((p.opening_hours[d] || []).length) days++; });
+    if (days) facts.push(fill(T.gbpDays, { n: days }));
+    if (typeof p.total_photos === "number") facts.push(fill(T.gbpPhotos, { n: p.total_photos }));
+    if (facts.length) {
+      var fl = el("ul", "chips soft");
+      facts.forEach(function (f) { fl.appendChild(el("li", "", f)); });
+      box.appendChild(fl);
+    }
+
+    box.appendChild(el("p", "label", T.gbpChecklist));
+    var cl = el("ul", "checklist");
+    gbp.items.forEach(function (i) {
+      var row = checkRow(i.ok, i.label);
+      if (!i.ok) row.appendChild(el("small", "how", i.tip));
+      cl.appendChild(row);
+    });
+    box.appendChild(cl);
+    if (gbp.items.every(function (i) { return i.ok; })) box.appendChild(el("p", "verdict ok", T.gbpGood));
+
+    var topics = Array.isArray(p.review_topics) ? p.review_topics : [];
+    if (topics.length) {
+      box.appendChild(el("p", "label", T.gbpTopics));
+      var tc = el("ul", "chips");
+      topics.slice(0, 8).forEach(function (t) { tc.appendChild(el("li", "", t.topic + (t.mentions ? " (" + t.mentions + ")" : ""))); });
+      box.appendChild(tc);
+    }
+  }
+
+  if (licenseKey()) say(T.licOn);
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var rawBusiness = $("business").value, rawQuery = $("query").value;
+    var site = host($("website").value);
+    if (rawBusiness.trim().length < 3 || rawQuery.trim().length < 2) return say(T.missing, true);
+    if (looksLikeUrl(rawQuery)) return say(T.queryIsUrl, true);
+    if (looksLikeUrl(rawBusiness) && rawBusiness.trim().indexOf(" ") < 0) return say(T.businessIsUrl, true);
+    var business = cleanTerm(rawBusiness), query = cleanTerm(rawQuery);
+    if (business.length < 3) return say(T.missing, true);
+    if (query.length < 3) return say(T.tooShort, true);
+    var loc = Number($("country").value) || 2276;
+    go.disabled = true;
+    say(T.checking);
+    var lang = de ? "de" : "en";
+    try {
+      var both = await Promise.all([
+        sample("google-ai-mode", { keyword: query, location_code: loc, language_code: lang }),
+        sample("business-profile", { keyword: business, location_code: loc, language_code: lang })
+      ]);
+      if (!both[0].ok && !both[1].ok) { say(errorText(both[0]), true); return; }
+      var ai = evalAi(both[0], site), gbp = evalGbp(both[1]);
+      $("results").hidden = false;
+      renderSummary($("r-sum"), ai, gbp);
+      renderAi($("r-ai"), both[0], ai, query);
+      renderGbp($("r-gbp"), both[1], gbp, business);
+      var changed = query.toLowerCase() !== rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
+      var lic = (both[1].body && both[1].body.license) || (both[0].body && both[0].body.license);
+      var left = lic && typeof lic.credits_left === "number" ? " " + fill(T.licLeft, { n: lic.credits_left }) : "";
+      say((changed ? T.done + " " + fill(T.cleaned, { q: query }) : T.done) + left);
+      $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      say(T.conn, true);
+    } finally {
+      go.disabled = false;
+    }
+  });
+})();

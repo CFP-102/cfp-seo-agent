@@ -13,8 +13,9 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
-    <nav class="mainnav" aria-label="Hauptmenü"><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/planer">Planer</a><a href="/de/status">Status</a></nav>
-    <div class="actions"><a class="lang" href="/legal.html" hreflang="en" lang="en">EN</a><a class="btn primary navcta" href="/de/einrichten">Loslegen</a></div>
+    <nav class="mainnav" id="mainnav" aria-label="Hauptmenü"><a href="/de/ki-check">KI-Check</a><a href="/de/preise">Preise</a><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/partner">Partner</a></nav>
+    <div class="actions"><a class="lang" href="/legal.html" hreflang="en" lang="en">EN</a><a class="btn primary navcta" href="/de/konto">Mein Konto</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menü</button>
   </div>
 </header>
 <main class="wrap legal">
@@ -23,6 +24,7 @@
   <h2 id="impressum">Impressum</h2>
   <p>gemäß § 5 TMG</p>
   <p>
+    Telefon: <a href="tel:+4986186849901">0861 86849901</a><br>
     E-Mail: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
   </p>
   <h3>Anbieter</h3>
@@ -37,6 +39,7 @@
   </p>
   <p>
     Kontaktaufnahme unter Bezugnahme auf § 5 TMG:<br>
+    Telefon: <a href="tel:+4986186849901">0861 86849901</a><br>
     E-Mail-Adresse: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
   </p>
   <h3>Weitere Angaben</h3>
@@ -66,8 +69,7 @@
   </p>
   <h3>Online-Streitbeilegung</h3>
   <p>
-    Plattform der EU-Kommission zur Online-Streitbeilegung: <a href="http://ec.europa.eu/consumers/odr" rel="noopener">http://ec.europa.eu/consumers/odr</a><br>
-    Die Plattform dient als Anlaufstelle zur außergerichtlichen Beilegung von Streitigkeiten aus online abgeschlossenen Kauf- und Dienstleistungsverträgen, an denen ein Verbraucher beteiligt ist.
+    Die frühere Online-Streitbeilegungsplattform der EU-Kommission wurde zum 20. Juli 2025 eingestellt.
     Die Burcleon Europe Ltd. und etwaige Tochtergesellschaften sind nicht bereit und nicht verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
   </p>
   <h3>Haftungshinweis</h3>
@@ -91,6 +93,7 @@
   <h3>1. Verantwortlicher</h3>
   <p>
     Burcleon Europe Limited, Zweigniederlassung Engelsberg, Maderlechnerstraße 14, 84549 Engelsberg, Deutschland<br>
+    Telefon: <a href="tel:+4986186849901">0861 86849901</a><br>
     E-Mail: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> (weitere Angaben im Impressum)<br>
     Ein Datenschutzbeauftragter ist nicht benannt.
   </p>
@@ -99,7 +102,7 @@
   <p>
     Dieser Dienst ist eine Schnittstelle (API) für Software und KI-Agenten, die gegen kleine Zahlungen in Stablecoin-Währung (USDC) Daten abrufen.
     Es gibt <strong>kein Benutzerkonto, keine Registrierung, keine Cookies, kein Tracking, keine Analyse-Werkzeuge und keine externen Schriften oder Skripte</strong> auf dieser Website.
-    Wir verarbeiten nur, was für den Abruf und die Zahlung erforderlich ist. Die Nutzung richtet sich an Unternehmer (siehe Nutzungsbedingungen); trotzdem gelten die folgenden Hinweise für alle, deren Daten verarbeitet werden.
+    Wir verarbeiten nur, was für den Abruf und die Zahlung erforderlich ist. Abrufe per x402 richten sich an Unternehmer, Pakete auch an Verbraucher (siehe Nutzungsbedingungen); trotzdem gelten die folgenden Hinweise für alle, deren Daten verarbeitet werden.
   </p>
 
   <h3>3. Hosting und Verbindungsdaten</h3>
@@ -148,6 +151,8 @@
   <p><strong>Wetter per Ortsname:</strong> Senden Sie statt Koordinaten einen Ortsnamen, wird er nur auf unserem Server mit der DWD-Stationsliste abgeglichen; der DWD erhält nur die Stationskennung.</p>
   <p><strong>EZB-Wechselkurse:</strong> Nach Zahlung lädt unser Server die öffentliche Tagesdatei der Referenzkurse der Europäischen Zentralbank. Ihre Eingaben (Währungen, Betrag) werden nicht an die EZB übermittelt; die EZB sieht unsere Server-IP.</p>
   <p><strong>Prüfung der USt-IdNr. (EU):</strong> Nach Zahlung sendet unser Server die eingegebene Umsatzsteuer-Identifikationsnummer an den VIES-Dienst der Europäischen Kommission, der das nationale Steuerregister abfragt. Die Antwort kann den eingetragenen Namen und die Anschrift enthalten; bei Einzelunternehmern können das personenbezogene Daten sein. Nutzen Sie die Prüfung nur für geschäftliche Zwecke (B2B). Nummer und Antwort werden mit dem Vorgang 30 Tage gespeichert; die Europäische Kommission sieht unsere Server-IP, nie Ihre.</p>
+  <p><strong>Domain-Profil:</strong> Nach Zahlung sendet unser Server die eingegebene Domain an drei öffentliche Dienste: den RDAP-Dienst der zuständigen Registrierungsstelle (gefunden über die öffentliche Liste der IANA), die Wayback Machine des Internet Archive (USA) und den Abfragedienst von Wikidata (Wikimedia Foundation, USA). Übermittelt wird nur die Domain; die Anbieter sehen unsere Server-IP, nie Ihre. Ergebnisse werden bis zu 24 Stunden zwischengespeichert und mit dem Vorgang 30 Tage gespeichert. Wikidata-Inhalte stehen unter CC0.</p>
+  <p><strong>US-Marktgröße:</strong> Nach Zahlung sendet unser Server die eingegebene US-Postleitzahl und den Branchencode an die API des U.S. Census Bureau. Keine personenbezogenen Daten; das Census Bureau sieht unsere Server-IP. Ergebnisse werden bis zu 7 Tage zwischengespeichert. Quelle: U.S. Census Bureau (gemeinfrei); dieses Angebot wird vom Census Bureau weder geprüft noch unterstützt.</p>
   <p><strong>Feiertage:</strong> Werden nur auf unserem Server berechnet; keine externe Stelle erhält Ihre Eingaben.</p>
   <p><strong>Planer-Seiten (Content-Planer, Videoprojekt-Planer):</strong> An unseren Server gehen nur die Planungsangaben des jeweiligen Dienstes. Projekt- oder Kundentitel, Agenturlogo und Akzentfarbe für den Kundenbericht werden ausschließlich in Ihrem Browser verarbeitet: Sie werden nicht hochgeladen, nicht an uns übermittelt und nicht im Browser-Speicher abgelegt. Als Logo werden nur PNG-, JPG- oder WebP-Bilder angenommen und als reine Bildpunkte neu gezeichnet. Gespeicherte Plan-Dateien liegen nur bei Ihnen.</p>
   <p><strong>Agent Commerce:</strong> Das Finanzverzeichnis (/de/finanzen) dient nur der Information; beim Abruf wird nichts über Sie gespeichert.</p>
@@ -168,6 +173,23 @@
     <strong>Zahlungsabwickler (Facilitator):</strong> Die Zahlungsfreigabe wird über den Dienst „CDP Facilitator“ der Coinbase-Gruppe (Coinbase, Inc., USA, bzw. verbundene Unternehmen) geprüft und ausgeführt. Dabei werden Zahlungsfreigabe, Wallet-Adresse und Betrag übermittelt;
     der Anbieter führt dabei auch Sanktions- und Risikoprüfungen durch. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO. Eine Übermittlung in die USA stützt sich nach den Angaben des Anbieters auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.
     Im Testbetrieb wird stattdessen ein öffentlicher Test-Abwickler verwendet, es fließt kein echtes Geld.
+  </p>
+
+  <h3>5a. Pakete mit Lizenzschlüssel (Digistore24)</h3>
+  <p>
+    Pakete mit Credits verkauft für uns die <strong>Digistore24 GmbH</strong>, St.-Godehard-Straße 32, 31139 Hildesheim, als Wiederverkäufer. Bestellung, Bezahlung, Rechnung, Kündigung und die Zustellung des Lizenzschlüssels laufen bei Digistore24; dafür gilt deren Datenschutzerklärung. Wir erhalten von Digistore24 keine Zahlungsdaten.
+  </p>
+  <p>
+    <strong>Was wir speichern:</strong> Wenn Sie Ihren Schlüssel aktivieren, prüfen wir Bestellnummer und Schlüssel einmal über die Schnittstelle von Digistore24 (nur lesend) und danach regelmäßig, ob das Paket noch bezahlt ist. Gespeichert werden nur: Bestellnummer, Paket, Status (aktiv/abgelaufen/gesperrt), Ende des bezahlten Zeitraums, Kennung der letzten Zahlung, Credit-Stand und ein nicht umkehrbarer Fingerabdruck (SHA-256) des Schlüssels – nicht der Schlüssel selbst, keine Namen, E-Mail- oder Postadressen. Die Antwort von Digistore24 kann solche Angaben enthalten; sie werden nur im Arbeitsspeicher ausgewertet und sofort verworfen.
+    <strong>Vertrauenssiegel:</strong> Auf den Preisseiten (/de/preise, /pricing) und den Kontoseiten (/de/konto, /account) binden wir das Vertrauenssiegel von Digistore24 ein. Dabei lädt Ihr Browser Skripte und Grafiken direkt von Digistore24 (www.digistore24.com); Digistore24 erhält dabei Ihre IP-Adresse und Browserdaten und kann ein Cookie setzen (nach Angaben Dritter bis zu 7 Tage) (Art. 6 Abs. 1 lit. f DSGVO; berechtigtes Interesse: Nachweis des sicheren Kaufs, von Digistore24 für den US-Verkauf verlangt). Auf allen anderen Seiten wird nichts von Dritten geladen.<br>
+    Digistore24 meldet uns außerdem Zahlungs-, Erstattungs- und Kündigungsereignisse (IPN). Aus diesen Meldungen nutzen wir nur die Bestellnummer und die Art des Ereignisses; der Inhalt wird nicht gespeichert.
+    Ihre Abfragen mit Schlüssel werden wie alle Abfragen behandelt (Abschnitt 4); im Ledger steht dabei keine Zuordnung zu Ihrer Bestellung.
+  </p>
+  <p>
+    <strong>Im Browser:</strong> Auf „Mein Konto“ liegt Ihr Schlüssel im Sitzungsspeicher des Browsers und – nur wenn Sie „angemeldet bleiben“ wählen – im lokalen Speicher Ihres Geräts. Er wird nur an unseren Server gesendet. Abmelden löscht ihn aus dem Browser.
+  </p>
+  <p>
+    Zweck: Vertragserfüllung (Freischaltung, Credits, Sperre bei Erstattung oder Rückbuchung). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. <strong>Speicherdauer:</strong> bis 30 Tage nach Ende des bezahlten Zeitraums bzw. nach einer Sperre; Buchungsbelege bewahrt Digistore24 als Verkäufer auf.
   </p>
 
   <h3>6. Datenanbieter</h3>
@@ -205,10 +227,10 @@
   <h2 id="terms">Nutzungsbedingungen (API)</h2>
   <p class="fine">Stand: 23. Oktober 2026.</p>
 
-  <h3>§ 1 Geltungsbereich, nur Unternehmer</h3>
+  <h3>§ 1 Geltungsbereich, Kundengruppen</h3>
   <p>
     (1) Diese Bedingungen gelten für die Nutzung der Schnittstellen (REST-API, MCP-Server) und der Website der Burcleon Europe Limited, Zweigniederlassung Engelsberg („Anbieter“).<br>
-    (2) Das Angebot richtet sich <strong>ausschließlich an Unternehmer</strong> im Sinne von § 14 BGB (einschließlich Freiberufler und Behörden). Verbraucher sind von der Nutzung ausgeschlossen. Mit jedem Abruf bestätigt der Nutzer, als Unternehmer zu handeln, auch wenn er durch Software oder einen KI-Agenten handelt.<br>
+    (2) <strong>Pakete mit Credits</strong> (Verkauf über Digistore24, § 4a) und der kostenlose KI-Check stehen <strong>Unternehmern und Verbrauchern</strong> offen. <strong>Abrufe mit Zahlung per x402</strong> (USDC, §§ 3–5) und die kostenlosen Proben der Schnittstelle richten sich <strong>ausschließlich an Unternehmer</strong> im Sinne von § 14 BGB (einschließlich Freiberufler und Behörden); mit jedem solchen Abruf bestätigt der Nutzer, als Unternehmer zu handeln, auch wenn er durch Software oder einen KI-Agenten handelt.<br>
     (3) Abweichende Bedingungen des Nutzers gelten nicht. Mit dem Abruf werden diese Bedingungen in der zum Zeitpunkt des Abrufs unter dieser Adresse veröffentlichten Fassung Vertragsbestandteil.
   </p>
 
@@ -234,6 +256,16 @@
     (2) Zahlungen auf der Blockchain sind nach Bestätigung technisch <strong>endgültig und nicht rückholbar</strong>. Gesetzliche Ansprüche des Nutzers gegen den Anbieter bleiben dadurch unberührt; eine Erstattung erfolgt nach § 5.<br>
     (3) Netzwerkgebühren der Transaktion trägt nach dem Stand dieser Bedingungen der Zahlungsabwickler; der Anbieter darf dies ändern, der dann maßgebliche Betrag steht in der Zahlungsaufforderung.<br>
     (4) Eingaben werden vor der Zahlungsaufforderung geprüft. Ungültige oder nicht unterstützte Anfragen (z. B. nicht unterstütztes Land/Sprache) werden abgelehnt, ohne dass eine Zahlung abgewickelt wird.
+  </p>
+
+  <h3>§ 4a Pakete mit Credits (Digistore24)</h3>
+  <p>
+    (1) Pakete mit Credits werden über die Digistore24 GmbH als Wiederverkäufer verkauft; für Kauf, Bezahlung, Rechnung und Kündigung gelten deren Bedingungen. Preise in Euro inkl. MwSt.<br>
+    (2) Ein Paket gewährt pro bezahltem Zeitraum die angegebene Zahl an Credits. Jeder Abruf mit Lizenzschlüssel verbraucht die in der Preisliste (/de/preise) und im Dienstkatalog angegebenen Credits; sie werden vor dem Abruf abgebucht. Nicht verbrauchte Credits verfallen am Ende des Zeitraums und werden nicht ausgezahlt.<br>
+    (3) Schlägt ein Abruf auf unserer Seite oder beim Datenanbieter fehl, werden die Credits automatisch zurückgebucht. Ungültige Eingaben werden vor der Abbuchung abgelehnt.<br>
+    (4) Der Lizenzschlüssel ist vertraulich und nur für das eigene Unternehmen bestimmt. Bei Erstattung, Rückbuchung oder Ende des bezahlten Zeitraums wird er gesperrt.<br>
+    (5) Die Abschnitte über Zahlung per x402 (§ 4) gelten für Abrufe mit Lizenzschlüssel nicht.<br>
+    (6) Pakete können auch Verbraucher kaufen. Verkäufer und Vertragspartner beim Kauf ist Digistore24; Widerrufsrecht, Rückgabe und Erstattung richten sich nach den Bedingungen von Digistore24, die beim Kauf angezeigt werden; zusätzlich gilt eine Geld-zurück-Garantie von 60 Tagen ab der ersten Zahlung. Nach einer Erstattung oder Rücklastschrift wird der Lizenzschlüssel gesperrt.
   </p>
 
   <h3>§ 5 Störungen und Erstattung</h3>
@@ -286,5 +318,6 @@
 
   <p><a href="/">← Back</a></p>
 </main>
+<script src="/nav.js" defer></script>
 </body>
 </html>

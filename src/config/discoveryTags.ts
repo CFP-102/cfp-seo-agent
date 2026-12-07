@@ -44,6 +44,8 @@ const TAGS: Record<string, string[]> = {
   "public-holidays": ["holidays", "calendar", "germany", "austria", "switzerland"],
   "exchange-rates": ["fx", "exchange-rates", "currency", "ecb", "finance"],
   "vat-check": ["vat", "tax", "eu", "company", "b2b"],
+  "domain-profile": ["domain", "whois", "rdap", "wikidata", "seo"],
+  "us-market-size": ["census", "usa", "local", "market", "competition"],
   "weather-forecast": ["weather", "forecast", "germany", "dwd", "open-data"],
   "regional-data": ["places", "travel", "germany", "bavaria", "open-data"],
   "open-data-search": ["open-data", "government", "germany", "datasets", "search"],

@@ -25,3 +25,14 @@
     text.textContent = de ? "Status nicht abrufbar" : "Status unavailable";
   }
 })();
+
+// Collapsible sections on the start page: open the one a link points to (e.g. "Dienste" -> #services).
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "start" }); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openTarget); else openTarget();
+})();

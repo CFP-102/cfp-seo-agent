@@ -2,7 +2,7 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import express, { type RequestHandler, type Router } from "express";
 import type { Env } from "../config/env.js";
 import { MAX_MARKUP_BPS } from "../config/commerce.js";
-import { esc, kpi, mono, panel, table, tag } from "../adminUi.js";
+import { adminHeader, esc, kpi, mono, panel, table, tag } from "../adminUi.js";
 import type { Store } from "../lib/store.js";
 import { today } from "../lib/store.js";
 import type { Commerce } from "./index.js";
@@ -134,8 +134,8 @@ export function createCommerceAdmin(deps: { env: Env; store: Store; commerce: Co
 
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Commerce – ${esc(env.SITE_NAME)}</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
-<body class="admin"><header class="top"><div class="wrap bar"><span class="brand"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${esc(env.SITE_NAME)} · commerce</span></span>
-<nav class="anchors" aria-label="Sections"><a href="/admin">Data API</a><a href="#giftcards">Gift cards</a><a href="#finance">Finance</a><a href="#audit">Audit log</a></nav></div></header>
+<body class="admin">${adminHeader(env.SITE_NAME, "commerce", "Commerce")}
+<nav class="subanchors wrap wide" aria-label="On this page"><a href="#giftcards">Gift cards</a><a href="#finance">Finance</a><a href="#audit">Audit log</a></nav>
 <main class="wrap wide">
   ${note ? `<p class="note" role="status">${esc(note)}</p>` : ""}
   <section id="giftcards" class="group"><h2>Agent Gift Cards</h2>

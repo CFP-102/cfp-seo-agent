@@ -1559,7 +1559,7 @@ describe("agent commerce pages", () => {
       expect(csp).not.toMatch(/unsafe-inline|unsafe-eval/);
       const html = await res.text();
       expect(html, path).not.toMatch(/\{\{[A-Z_0-9]+\}\}/);
-      expect(html, path).not.toMatch(/<script|\son[a-z]+=|style=/);
+      expect(html, path).not.toMatch(/<script(?![^>]*src="\/nav\.js")|\son[a-z]+=|style=/);
       expect(html).toMatch(/no partnership|keine Partnerschaft/);
       expect(html, path).not.toMatch(/gutschein|giftcard/i);
     }

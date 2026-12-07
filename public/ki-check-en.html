@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI check: Does Google's AI recommend you? – {{NAME}}</title>
+<meta name="description" content="Free 20-second check: is your business named in Google's AI answers, and is your Google profile complete?">
+<link rel="canonical" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/ki-check">
+<meta property="og:title" content="AI check: Does Google's AI recommend you?"><meta property="og:description" content="Free 20-second check: is your business named in Google's AI answers, and is your Google profile complete?"><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/ai-check">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="check-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><a href="/ai-check" aria-current="page">AI Check</a><a href="/pricing">Pricing</a><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/partners">Partners</a></nav>
+    <div class="actions"><a class="lang" href="/de/ki-check" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/account">My account</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<main>
+<section class="hero wrap check-hero">
+  <p class="eyebrow">Free · no sign-up · 20 seconds</p>
+  <h1>Does Google's AI recommend you?</h1>
+  <p class="lead">More and more customers don't just search Google – they ask the AI. We check for you: are you named in Google's AI answer, and is your Google profile in good shape?</p>
+  <form id="check" class="checkform" novalidate>
+    <label class="field"><span>Business name and town</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="e.g. Huber Bakery Rosenheim"><small class="hint">As your listing is called on Google Maps – with the town.</small></label>
+    <label class="field"><span>Your website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="e.g. huber-bakery.com"><small class="hint">Optional, but only with it can we see whether the AI names you.</small></label>
+    <label class="field"><span>What do your customers search for?</span><input id="query" name="query" required maxlength="80" placeholder="e.g. bakery rosenheim"><small class="hint">The way customers ask: e.g. “hairdresser rosenheim” or “best pizza traunstein”. No address, no website.</small></label>
+    <label class="field small"><span>Country</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option></select></label>
+    <button class="btn primary big" type="submit" id="go">Check now for free</button>
+    <p class="status-line" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="results" class="results" hidden aria-live="polite">
+    <article class="card result summary" id="r-sum"></article>
+    <article class="card result" id="r-ai"></article>
+    <article class="card result" id="r-gbp"></article>
+    <article class="card result next" id="r-next"><h3>This was a snapshot – your market moves every day</h3><p>AI answers and Google profiles change all the time. The SEO super agent checks this for you regularly: several search terms, competitors, reviews, page speed and keywords – with clear next steps.</p><ul class="tips plain"><li>Several search terms instead of one</li><li>Comparison with your competitors</li><li>History: are you getting better or worse?</li></ul><div class="cta"><a class="btn primary" href="/pricing">See plans and pricing</a><a class="btn" href="/account">I already have a plan</a></div></article>
+  </div>
+  <p class="fine">Free once a day while the daily allowance lasts. Your input is deleted after 30 days. <a href="/legal.html#datenschutz">Privacy</a></p>
+</section>
+<section class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps"><li><strong>Enter your details</strong>Business name with town, your website and a search term your customers use.</li><li><strong>We ask Google</strong>Our SEO super agent fetches Google's AI answer and your Google Business Profile.</li><li><strong>Read the result</strong>You see at once whether the AI names you and what your profile is missing.</li></ol>
+</section>
+<section class="wrap">
+  <h2>Want more than one check?</h2>
+  <p class="sub">The SEO super agent does much more: competitor analysis, keywords, page speed, backlinks, local Google results and more – for a few cents per query, straight from your AI assistant.</p>
+  <div class="cta"><a class="btn primary" href="/agencies">For agencies</a><a class="btn" href="/connect">Set up in 2 minutes</a></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO and AI visibility for small businesses. Servers in Germany.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/ai-check">AI Check</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/account">My account</a></li><li><a href="/partners">Partner program</a></li></ul></nav>
+  <nav aria-label="For professionals"><h2>For professionals</h2><ul><li><a href="/agencies">Agencies</a></li><li><a href="/planner">Planner</a></li><li><a href="/connect">Developers and AI agents</a></li><li><a href="/status">Status</a></li></ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/legal.html#impressum">Imprint</a></li><li><a href="/legal.html#datenschutz">Privacy</a></li><li><a href="/legal.html#terms">Terms</a></li></ul></nav>
+</div><div class="footbase"><span>Payment and invoice via Digistore24.</span><span>Operated in Germany.</span></div></div></footer>
+<script src="/kicheck.js" defer></script>
+<script src="/aff.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

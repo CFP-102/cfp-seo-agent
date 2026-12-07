@@ -1,7 +1,7 @@
 import type { Env } from "./config/env.js";
 import type { Pipeline } from "./services/pipeline.js";
 import { inputJsonSchema, toolNameOf } from "./services/common.js";
-import { serviceConfig } from "./config/services.js";
+import { creditsOf, serviceConfig } from "./config/services.js";
 
 /** Public, free description of what we sell. Used by GET /api/v1/services and the MCP list_services tool. */
 export function buildCatalog(deps: { env: Env; pipeline: Pipeline; network?: string; freeSample?: Record<string, unknown>; wishlist?: Record<string, unknown> }) {
@@ -22,6 +22,7 @@ export function buildCatalog(deps: { env: Env; pipeline: Pipeline; network?: str
       path: s.route,
       mcp_tool: toolNameOf(s.id),
       price_usdc: s.priceUsdc,
+      license_credits: creditsOf(s.priceUsdc),
       enabled: pipeline.isEnabled(s),
       data_source: s.executeLocal ? "local" : pipeline.dataSource,
       max_inputs: s.limits.maxInputs,

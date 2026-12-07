@@ -253,3 +253,40 @@ describe("public holidays, ECB exchange rates, EU VAT check", async () => {
     expect(() => mapVies({ userError: "MS_UNAVAILABLE" }, { vat_number: "DE314196886" }, false)).toThrow(/VIES unavailable/);
   });
 });
+
+describe("KI-Check landing page", async () => {
+  const { buildTestApp } = await import("./helpers.js");
+  const { routedUpstream, start } = await import("./x402helpers.js");
+  const { readFileSync } = await import("node:fs");
+
+  it("serves DE and EN with a strict CSP, no inline code, both free samples and links from the home pages and sitemap", async () => {
+    const { app } = buildTestApp({ fetchImpl: routedUpstream([]).impl, env: { FREE_SAMPLE_DAILY_LIMIT: "5" } });
+    const base = await start(app);
+    for (const path of ["/de/ki-check", "/ai-check"]) {
+      const res = await fetch(base + path);
+      expect(res.status, path).toBe(200);
+      const csp = res.headers.get("content-security-policy") ?? "";
+      expect(csp).toContain("script-src 'self'");
+      expect(csp).not.toMatch(/unsafe-inline|unsafe-eval/);
+      const html = await res.text();
+      expect(html).not.toMatch(/\{\{[A-Z_0-9]+\}\}/);
+      expect(html).not.toMatch(/<script(?![^>]*src="\/(kicheck|aff|nav)\.js")|\son[a-z]+=|style=/);
+      expect(html).toContain('id="check"');
+    }
+    expect(await (await fetch(base + "/de/")).text()).toContain('href="/de/ki-check"');
+    expect(await (await fetch(base + "/")).text()).toContain('href="/ai-check"');
+    const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+    expect(sitemap).toContain("/de/ki-check");
+    expect(sitemap).toContain("/ai-check");
+    const catalog = await (await fetch(base + "/api/v1/services")).json();
+    expect(catalog.free_sample.per_service_eligible).toEqual(expect.arrayContaining(["google-ai-mode", "business-profile"]));
+  });
+
+  it("the page script only calls the two services (free sample, or the service route with a license key) and never inserts HTML", () => {
+    const js = readFileSync(new URL("../public/kicheck.js", import.meta.url), "utf8");
+    expect(js).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/);
+    expect([...js.matchAll(/sample\("([a-z-]+)"/g)].map((m) => m[1]).sort()).toEqual(["business-profile", "google-ai-mode"]);
+    expect(js.match(/fetch\(/g)).toHaveLength(1);
+    expect(js).toContain('key ? "/api/v1/" + id : "/api/v1/free-sample/" + id');
+  });
+});

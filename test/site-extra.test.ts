@@ -16,7 +16,7 @@ describe("German homepage, status page and agent cards", () => {
     expect(de).toContain('data-id="google-serp"');
     const en = await (await fetch(base + "/")).text();
     expect(en).toContain('href="/de/" hreflang="de"');
-    expect(en).toContain("Built for agencies and agents in DACH");
+    expect(en).toContain("Your AI-powered SEO department");
   });
 
   it("status page (EN/DE) and status.json show uptime and delivery success without caller data", async () => {
@@ -36,7 +36,7 @@ describe("German homepage, status page and agent cards", () => {
     expect(en.headers.get("content-security-policy")).toContain("default-src 'none'");
     const html = await en.text();
     expect(html).toContain("Status and trust");
-    expect(html).not.toMatch(/<script/i);
+    expect(html).not.toMatch(/<script(?![^>]*src="\/nav\.js")/i); // only the same-origin menu script
     expect(await (await fetch(base + "/de/status")).text()).toContain("Status und Vertrauen");
   });
 

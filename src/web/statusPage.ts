@@ -93,12 +93,13 @@ export function renderStatusPage(st: Status, lang: "en" | "de", values: { NAME: 
 <link rel="canonical" href="${values.BASE_URL}${lang === "en" ? "/status" : "/de/status"}">
 <link rel="alternate" hreflang="en" href="${values.BASE_URL}/status">
 <link rel="alternate" hreflang="de" href="${values.BASE_URL}/de/status">
+<link rel="alternate" hreflang="x-default" href="${values.BASE_URL}/status">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="${home}"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">${values.NAME}</span></a><nav class="mainnav" aria-label="${lang === "en" ? "Main" : "Hauptmenü"}"><a href="${home}#services">${lang === "en" ? "Services" : "Dienste"}</a><a href="${lang === "en" ? "/agencies" : "/de/agenturen"}">${lang === "en" ? "Agencies" : "Agenturen"}</a><a href="${lang === "en" ? "/planner" : "/de/planer"}">${lang === "en" ? "Planner" : "Planer"}</a><a href="#uptime" aria-current="page">Status</a></nav><div class="actions"><a class="lang" href="${other.href}" hreflang="${other.label.toLowerCase()}">${other.label}</a><a class="btn primary navcta" href="${lang === "en" ? "/connect" : "/de/einrichten"}">${lang === "en" ? "Get started" : "Loslegen"}</a></div></div></header>
+${siteHeader(lang, home, other)}
 <main>
 <section class="hero wrap">
   <p class="eyebrow">${esc(t.kicker)}</p>
@@ -144,7 +145,36 @@ export function renderStatusPage(st: Status, lang: "en" | "de", values: { NAME: 
   <p class="fine">${esc(st.method)}</p>
 </section>
 </main>
-<footer><div class="wrap foot"><div><strong>${values.NAME}</strong></div><div class="fine"><a href="/legal.html#impressum">Impressum</a> · <a href="/legal.html#datenschutz">Datenschutz / Privacy</a> · <a href="/legal.html#terms">Terms of use</a></div></div></footer>
+${siteFooter(lang, values.NAME, values.CONTACT_EMAIL)}
+<script src="/nav.js" defer></script>
 </body>
 </html>`;
+}
+
+/** Shared site header (same markup as the static pages, incl. the mobile menu button handled by /nav.js). */
+function siteHeader(lang: "en" | "de", home: string, other: { href: string; label: string }): string {
+  const en = lang === "en";
+  const links: [string, string][] = en
+    ? [["/ai-check", "AI Check"], ["/pricing", "Pricing"], ["/#services", "Services"], ["/agencies", "Agencies"], ["/partners", "Partners"]]
+    : [["/de/ki-check", "KI-Check"], ["/de/preise", "Preise"], ["/de/#services", "Dienste"], ["/de/agenturen", "Agenturen"], ["/de/partner", "Partner"]];
+  return `<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="${home}"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">SEO Super Agent</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="${en ? "Main" : "Hauptmenü"}">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+    <div class="actions"><a class="lang" href="${other.href}" hreflang="${other.label.toLowerCase()}" lang="${other.label.toLowerCase()}">${other.label}</a><a class="btn primary navcta" href="${en ? "/account" : "/de/konto"}">${en ? "My account" : "Mein Konto"}</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>${en ? "Menu" : "Menü"}</button>
+  </div>
+</header>`;
+}
+
+/** Shared site footer (same columns as the static pages). */
+function siteFooter(lang: "en" | "de", name: string, email: string): string {
+  const en = lang === "en";
+  const col = (title: string, links: [string, string][]) => `<nav aria-label="${title}"><h2>${title}</h2><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></nav>`;
+  return `<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>${name}</strong><p>${en ? "SEO and AI visibility for small businesses. Servers in Germany." : "SEO- und KI-Sichtbarkeit für kleine Betriebe. Server in Deutschland."}</p><p><a href="mailto:${email}">${email}</a></p></div>
+  ${en ? col("Product", [["/ai-check", "AI Check"], ["/pricing", "Pricing"], ["/account", "My account"], ["/partners", "Partner program"]]) : col("Produkt", [["/de/ki-check", "KI-Check"], ["/de/preise", "Preise"], ["/de/konto", "Mein Konto"], ["/de/partner", "Partnerprogramm"]])}
+  ${en ? col("For professionals", [["/agencies", "Agencies"], ["/planner", "Planner"], ["/connect", "Developers and AI agents"], ["/status", "Status"]]) : col("Für Profis", [["/de/agenturen", "Agenturen"], ["/de/planer", "Planer"], ["/de/einrichten", "Entwickler und KI-Agenten"], ["/de/status", "Status"]])}
+  ${en ? col("Legal", [["/legal.html#impressum", "Imprint"], ["/legal.html#datenschutz", "Privacy"], ["/legal.html#terms", "Terms"]]) : col("Rechtliches", [["/legal-de.html#impressum", "Impressum"], ["/legal-de.html#datenschutz", "Datenschutz"], ["/legal-de.html#terms", "Nutzungsbedingungen"]])}
+</div><div class="footbase"><span>${en ? "Payment and invoice via Digistore24." : "Bezahlung und Rechnung über Digistore24."}</span><span>${en ? "Operated in Germany." : "Betrieben in Deutschland."}</span></div></div></footer>`;
 }

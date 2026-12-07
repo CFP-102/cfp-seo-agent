@@ -13,6 +13,9 @@ import { toolResult, type McpCall } from "../payments/x402.js";
 import type { FreeSample } from "../freeSample.js";
 import type { Wishlist } from "../wishlist.js";
 import { searchDachLocations } from "../config/locales.js";
+import type { Licenses } from "../licenses/index.js";
+import { licenseView } from "../licenses/index.js";
+import { creditsOf } from "../config/services.js";
 
 export const MCP_SERVER_NAME = "agent-data-api";
 export const MCP_SERVER_VERSION = "0.2.0";
@@ -25,6 +28,7 @@ export interface McpDeps {
   payments?: { network: string; mcp: { callPaidTool: McpCall } };
   freeSample?: FreeSample;
   wishlist?: Wishlist;
+  licenses?: Licenses;
 }
 
 const FREE_TOOLS: Tool[] = [
@@ -134,8 +138,10 @@ function returnsOf(s: ServiceDefinition): string {
   return keys.length ? `JSON with ${keys.join(", ")}` : "JSON";
 }
 
-function paidTool(s: ServiceDefinition, deps: McpDeps): Tool {
-  const payNote = deps.payments
+function paidTool(s: ServiceDefinition, deps: McpDeps, licensed: boolean): Tool {
+  const payNote = licensed
+    ? `LICENSE: ${creditsOf(s.priceUsdc)} credit(s) per call from your license (no crypto payment needed). `
+    : deps.payments
     ? `PAID: ${s.priceUsdc} USDC per call (USDC on ${deps.payments.network}, x402 v2). ` +
       `Requires an x402-capable MCP client that attaches the payment in _meta["x402/payment"] (e.g. createx402MCPClient from @x402/mcp). ` +
       `Without a payment this tool returns a "payment required" result and charges nothing.`
@@ -150,14 +156,24 @@ function paidTool(s: ServiceDefinition, deps: McpDeps): Tool {
 
 const text = (body: Record<string, unknown>, isError = false): CallToolResult => toolResult(body, isError);
 
-export function createMcpServer(deps: McpDeps, clientId = "unknown"): Server {
+const LICENSE_TOOL: Tool = {
+  name: "license_status",
+  description: "FREE. Show your license plan, credits left and when the paid period ends (needs the license key in the X-License-Key header of this MCP connection).",
+  inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  annotations: { title: "License status", readOnlyHint: true, openWorldHint: false },
+};
+
+export function createMcpServer(deps: McpDeps, clientId = "unknown", licenseKey?: string): Server {
+  const licensed = Boolean(licenseKey && deps.licenses?.enabled());
   const { pipeline, store } = deps;
   const server = new Server(
     { name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION },
     {
       capabilities: { tools: {} },
       instructions:
-        "Pay-per-call SEO data tools. Call list_services for prices. Paid tools need an x402-capable client (USDC on Base); " +
+        (licensed
+          ? "SEO and local-visibility data tools. This connection uses a prepaid license: every data tool costs a few credits (see its description), license_status shows the credits left. "
+          : "Pay-per-call SEO data tools. Call list_services for prices. Paid tools need an x402-capable client (USDC on Base) or a prepaid license key in the X-License-Key header; ") +
         "free tools (list_services, preflight, find_location, free_sample, wishlist, get_result, retry_request) need no payment. Inputs are validated before any payment is requested. " +
         `For businesses only (B2B): a paid call confirms that you act as a business and accept the terms of use at ${deps.env.PUBLIC_BASE_URL}/legal.html#terms.`,
     },
@@ -166,7 +182,11 @@ export function createMcpServer(deps: McpDeps, clientId = "unknown"): Server {
   const byTool = (name: string) => pipeline.services.find((s) => toolNameOf(s.id) === name && pipeline.isEnabled(s));
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: [...FREE_TOOLS.filter((t) => t.name !== "free_sample" || deps.freeSample?.enabled()), ...pipeline.services.filter((s) => pipeline.isEnabled(s)).map((s) => paidTool(s, deps))],
+    tools: [
+      ...FREE_TOOLS.filter((t) => t.name !== "free_sample" || deps.freeSample?.enabled()),
+      ...(licensed ? [LICENSE_TOOL] : []),
+      ...pipeline.services.filter((s) => pipeline.isEnabled(s)).map((s) => paidTool(s, deps, licensed)),
+    ],
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
@@ -220,6 +240,13 @@ export function createMcpServer(deps: McpDeps, clientId = "unknown"): Server {
         return text(out.body as Record<string, unknown>, out.status >= 400);
       }
 
+      case "license_status": {
+        if (!licensed) return text({ error: "license_missing", message: "Connect with your license key in the X-License-Key header." }, true);
+        const r = await deps.licenses!.status(licenseKey!, clientId);
+        if (!("row" in r)) return text(r.body, true);
+        return text({ license: licenseView(r.row) });
+      }
+
       case "retry_request": {
         const out = await pipeline.retry(String(args.request_id ?? ""), typeof args.result_token === "string" ? args.result_token : undefined);
         return text(out.body as Record<string, unknown>, out.status >= 400);
@@ -235,6 +262,10 @@ export function createMcpServer(deps: McpDeps, clientId = "unknown"): Server {
       store.bump(service.id, `refused_${prep.body.error}`);
       // Refused BEFORE any payment challenge: a client can never pay for something we would not serve.
       return text(prep.body as Record<string, unknown>, true);
+    }
+    if (licensed) {
+      const out = await deps.licenses!.run(licenseKey!, clientId, prep.prepared, "mcp");
+      return text(out.body, out.status >= 400);
     }
     if (deps.payments) return deps.payments.mcp.callPaidTool(prep.prepared, args, meta, clientId);
     return runUnpaidSandbox(deps, prep.prepared);
@@ -274,7 +305,7 @@ export function createMcpHandler(deps: McpDeps): RequestHandler {
     if (Array.isArray(req.body)) {
       return void res.status(400).json({ jsonrpc: "2.0", error: { code: -32600, message: "Batch requests are not supported. Send one message per request." }, id: null });
     }
-    const server = createMcpServer(deps, req.ip ?? "unknown");
+    const server = createMcpServer(deps, req.ip ?? "unknown", deps.licenses?.keyOf(req));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => {
       void transport.close();

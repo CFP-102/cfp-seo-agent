@@ -1,0 +1,49 @@
+{
+ "_fixture_note": "Hand-made fixture in Census API table shape (invented values).",
+ "tasks": [
+  {
+   "result": [
+    {
+     "type": [
+      [
+       "ESTAB",
+       "NAICS2017",
+       "zip code"
+      ],
+      [
+       "14",
+       "621210",
+       "10001"
+      ]
+     ],
+     "total": [
+      [
+       "ESTAB",
+       "NAICS2017",
+       "zip code"
+      ],
+      [
+       "5200",
+       "00",
+       "10001"
+      ]
+     ],
+     "acs": [
+      [
+       "B01003_001E",
+       "B11001_001E",
+       "B19013_001E",
+       "zip code tabulation area"
+      ],
+      [
+       "27000",
+       "14500",
+       "-666666666",
+       "10001"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

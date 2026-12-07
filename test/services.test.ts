@@ -74,6 +74,8 @@ describe("registry", () => {
       "public-holidays": { region: "DE-BY" },
       "exchange-rates": { base: "USD", symbols: ["EUR"] },
       "vat-check": { vat_number: "DE314196886" },
+      "domain-profile": { domain: "example.com" },
+      "us-market-size": { zip: "10001", business_type: "dentist" },
       "website-check": { url: "https://example.com/", link_urls: ["https://example.com/about", "https://example.com/contact"] },
       "website-content": { url: "https://example.com/" },
       "website-changes": { url: "https://example.com/", previous: { url: "https://example.com/", text: "Old example." } },

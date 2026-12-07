@@ -67,6 +67,48 @@ export const FREE_SOURCES = {
   ecbDaily: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
   vies: "https://ec.europa.eu/taxation_customs/vies/rest-api/ms",
 } as const;
+/** Domain profile: fixed public hosts (RDAP servers come from the IANA bootstrap list, https only). */
+export const DOMAIN_PROFILE_SOURCES = {
+  rdapBootstrap: "https://data.iana.org/rdap/dns.json",
+  wayback: "https://archive.org/wayback/available",
+  wikidataSparql: "https://query.wikidata.org/sparql",
+} as const;
+/** US Census Bureau API (free key in CENSUS_API_KEY; without it the service is switched off in live mode). Vintages checked 2026-12-02. */
+export const CENSUS_SOURCES = { base: "https://api.census.gov/data", cbpYear: "2023", acsYear: "2023" } as const;
+/** Business types for us-market-size, mapped to 6-digit NAICS 2017 codes used by County Business Patterns. */
+export const US_BUSINESS_TYPES: Record<string, { naics: string; label: string }> = {
+  dentist: { naics: "621210", label: "Offices of dentists" },
+  doctor: { naics: "621111", label: "Offices of physicians" },
+  chiropractor: { naics: "621310", label: "Offices of chiropractors" },
+  physical_therapist: { naics: "621340", label: "Offices of physical, occupational and speech therapists" },
+  veterinarian: { naics: "541940", label: "Veterinary services" },
+  lawyer: { naics: "541110", label: "Offices of lawyers" },
+  accountant: { naics: "541211", label: "Offices of certified public accountants" },
+  real_estate_agent: { naics: "531210", label: "Offices of real estate agents and brokers" },
+  insurance_agency: { naics: "524210", label: "Insurance agencies and brokerages" },
+  restaurant: { naics: "722511", label: "Full-service restaurants" },
+  fast_food: { naics: "722513", label: "Limited-service restaurants" },
+  coffee_shop: { naics: "722515", label: "Snack and nonalcoholic beverage bars" },
+  bar: { naics: "722410", label: "Drinking places" },
+  bakery: { naics: "311811", label: "Retail bakeries" },
+  hair_salon: { naics: "812112", label: "Beauty salons" },
+  barber: { naics: "812111", label: "Barber shops" },
+  nail_salon: { naics: "812113", label: "Nail salons" },
+  gym: { naics: "713940", label: "Fitness and recreational sports centers" },
+  auto_repair: { naics: "811111", label: "General automotive repair" },
+  plumber_hvac: { naics: "238220", label: "Plumbing, heating and air-conditioning contractors" },
+  electrician: { naics: "238210", label: "Electrical contractors" },
+  roofer: { naics: "238160", label: "Roofing contractors" },
+  landscaper: { naics: "561730", label: "Landscaping services" },
+  cleaning_service: { naics: "561720", label: "Janitorial services" },
+  hotel: { naics: "721110", label: "Hotels and motels" },
+  florist: { naics: "453110", label: "Florists" },
+  photographer: { naics: "541921", label: "Photography studios, portrait" },
+  marketing_agency: { naics: "541810", label: "Advertising agencies" },
+  it_services: { naics: "541511", label: "Custom computer programming services" },
+  daycare: { naics: "624410", label: "Child day care services" },
+};
+
 /** Manual OSM pilot import only; no public Overpass backend for buyer calls. */
 export const OSM_IMPORT = {
   endpoint: "https://overpass-api.de/api/interpreter",
@@ -231,6 +273,20 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
     enabled: true, maxInputs: 1, maxResults: 1,
     dataforseoEndpoint: "direct:vat-check", maxUpstreamCostUsd: 0,
     cacheTtlSeconds: 0, upstreamPerMinute: 20,
+  },
+  "domain-profile": {
+    id: "domain-profile", name: "Domain Profile", route: "/api/v1/domain-profile",
+    worstCaseUsd: 0, priceUsdc: "0.01", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 3,
+    dataforseoEndpoint: "direct:rdap+wayback+wikidata", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 24 * 3600, upstreamPerMinute: 20,
+  },
+  "us-market-size": {
+    id: "us-market-size", name: "US Local Market Size", route: "/api/v1/us-market-size",
+    worstCaseUsd: 0, priceUsdc: "0.02", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 1,
+    dataforseoEndpoint: "direct:census-cbp+acs", maxUpstreamCostUsd: 0,
+    cacheTtlSeconds: 7 * 24 * 3600, upstreamPerMinute: 20,
   },
   "open-data-search": {
     id: "open-data-search", name: "Open Data Catalog Search", route: "/api/v1/open-data-search",
@@ -580,3 +636,124 @@ export function serviceConfig(id: string): ServiceConfig {
   if (!c) throw new Error(`unknown service ${id}`);
   return c;
 }
+
+/**
+ * Prepaid licenses sold through Digistore24 (docs/DIGISTORE.md). A license holds credits; a call costs
+ * creditsOf(service) credits = its x402 list price in US cents, rounded up. Because every price is above the
+ * worst-case upstream cost, one credit never costs us more than CREDIT_USD (enforced by tests), and a plan's
+ * credits are bounded so that even the worst-case use of all credits stays below the net revenue of its payment.
+ */
+export const CREDIT_USD = 0.01;
+export const creditsOf = (priceUsdc: string): number => Math.max(1, Math.ceil(Number(priceUsdc) / CREDIT_USD - 1e-9));
+
+/** Digistore24 products that grant licenses: the English product (US/UK/IE stores) and its German duplicate (DE store,
+ * owner decision 2026-12-03). Same software, same plans; each product has its own payment plan ids. Orders for any other product are ignored. */
+export const LICENSE_PRODUCT_ID = "781603";
+export const LICENSE_PRODUCT_ID_DE = "782570";
+/**
+ * Owner decision 2026-12-03: subscriptions and one-time credit packs are separate Digistore products (EN + DE each), so an
+ * order form never mixes a subscription with a one-time purchase. 781603/782570 = subscriptions. Packs: 782635 (EN) and
+ * 782609 (DE). Earlier pack plans in 781603/782570 stay valid as legacy pairs.
+ */
+export const LICENSE_PACK_PRODUCT_ID: string | null = "782635";
+export const LICENSE_PACK_PRODUCT_ID_DE: string | null = "782609";
+
+export interface LicensePlan {
+  /** Stable internal key (pricing page, tests). */
+  key: string;
+  /** Digistore24 payment plan id of product 781603; null = not set up in Digistore yet (cannot be bought or activated). */
+  id: string | null;
+  /** Payment plan id of the same plan in the German product; null = not set up there. */
+  idDe: string | null;
+  /** Earlier product/plan id pairs of this plan that still activate (licenses bought before a product move). */
+  legacy?: { product: string; plan: string }[];
+  name: { de: string; en: string };
+  /** "abo" = subscription, "pack" = one-time credit pack. */
+  kind: "abo" | "pack";
+  /** Shown apart from the regular plans (higher price, for agencies). */
+  separate?: boolean;
+  /** Highlighted as the recommended plan. */
+  featured?: boolean;
+  /** Gross EUR price of the first payment and of each later payment (null = one-time). */
+  firstEur: number;
+  nextEur: number | null;
+  /** Billing period in months for subscriptions; one-time packs are valid for validDays after payment. */
+  periodMonths: number | null;
+  validDays: number | null;
+  /** Credits granted per payment (unused credits expire with the period). */
+  credits: number;
+  /** Order link of exactly this payment plan (Digistore: payment plans -> link); null = general product link (DIGISTORE_BUY_URL). */
+  buyUrl: string | null;
+}
+
+/**
+ * Plans (owner decision 2026-12-02): subscriptions from 8.99 EUR, one-time packs of 15 / 30 / 50 EUR, Agency shown apart.
+ * Pricier plans give clearly more credits per euro. Ids 1588688/1588691/1588693/1588694 are the existing Digistore plans
+ * that have to be changed to these prices in Digistore; null = plan still to be created there.
+ */
+export const LICENSE_PLANS: LicensePlan[] = [
+  { key: "starter", id: "1588688", idDe: "1590414", name: { de: "Starter", en: "Starter" }, kind: "abo", firstEur: 8.99, nextEur: 8.99, periodMonths: 1, validDays: null, credits: 220, buyUrl: null },
+  { key: "growth", id: "1588693", idDe: "1590416", name: { de: "Growth", en: "Growth" }, kind: "abo", featured: true, firstEur: 19.99, nextEur: 19.99, periodMonths: 1, validDays: null, credits: 600, buyUrl: null },
+  { key: "pro", id: "1588694", idDe: "1590417", name: { de: "Pro", en: "Pro" }, kind: "abo", firstEur: 49.99, nextEur: 49.99, periodMonths: 1, validDays: null, credits: 1800, buyUrl: null },
+  { key: "agency", id: "1589201", idDe: "1590420", name: { de: "Agentur", en: "Agency" }, kind: "abo", separate: true, firstEur: 99.99, nextEur: 99.99, periodMonths: 1, validDays: null, credits: 4000, buyUrl: null },
+  { key: "pack15", id: "1590529", idDe: "1590498", legacy: [{ product: "781603", plan: "1588691" }, { product: "782570", plan: "1590415" }], name: { de: "Paket S", en: "Pack S" }, kind: "pack", firstEur: 15, nextEur: null, periodMonths: null, validDays: 365, credits: 300, buyUrl: null },
+  { key: "pack30", id: "1590530", idDe: "1590558", legacy: [{ product: "781603", plan: "1589187" }, { product: "782570", plan: "1590418" }], name: { de: "Paket M", en: "Pack M" }, kind: "pack", firstEur: 30, nextEur: null, periodMonths: null, validDays: 365, credits: 650, buyUrl: null },
+  { key: "pack50", id: "1590531", idDe: "1590499", legacy: [{ product: "781603", plan: "1589188" }, { product: "782570", plan: "1590419" }], name: { de: "Paket L", en: "Pack L" }, kind: "pack", firstEur: 50, nextEur: null, periodMonths: null, validDays: 365, credits: 1200, buyUrl: null },
+];
+
+/**
+ * Assumptions for the margin check (tests): German VAT, Digistore fee 7.9 % of gross + 1 EUR (help.digistore24.com,
+ * checked 2026-12-02), affiliate commission at most 40 % (owner decision 2026-12-02; Digistore computes it after VAT and fee), 1 USD <= 1 EUR.
+ */
+export const LICENSE_MARGIN = { vat: 0.19, feeRate: 0.079, feeFixedEur: 1, affiliateMax: 0.4 } as const;
+/** What is left of one payment after VAT and the Digistore fee (base of the affiliate commission). */
+export const afterFeesEur = (grossEur: number) => grossEur / (1 + LICENSE_MARGIN.vat) - (grossEur * LICENSE_MARGIN.feeRate + LICENSE_MARGIN.feeFixedEur);
+/** What is left for us after VAT, fee and the highest affiliate commission. */
+export const netEur = (grossEur: number) => afterFeesEur(grossEur) * (1 - LICENSE_MARGIN.affiliateMax);
+
+/**
+ * Order link of one plan: an explicit buyUrl, else the product order form with ?plan=<payment plan id>
+ * (Digistore preselects that plan; help.digistore24.com article 23952609946513), else the plain product link.
+ */
+export function planBuyUrl(plan: LicensePlan, productUrl: string, lang: "de" | "en" = "en"): string {
+  if (plan.buyUrl) return plan.buyUrl;
+  const id = lang === "de" ? plan.idDe : plan.id;
+  if (!id) return productUrl;
+  const u = new URL(`https://www.checkout-ds24.com/product/${planProduct(plan, lang)}/`);
+  u.searchParams.set("plan", id);
+  return u.toString();
+}
+
+/** Digistore product that sells this plan in the given language (subscription product or pack product). */
+export function planProduct(plan: LicensePlan, lang: "de" | "en"): string {
+  const pack = lang === "de" ? LICENSE_PACK_PRODUCT_ID_DE : LICENSE_PACK_PRODUCT_ID;
+  if (plan.kind === "pack" && pack) return pack;
+  return lang === "de" ? LICENSE_PRODUCT_ID_DE : LICENSE_PRODUCT_ID;
+}
+
+/** Every product/plan id pair that grants a license. */
+const PLAN_PAIRS = (): { product: string; plan: string; p: LicensePlan }[] => LICENSE_PLANS.flatMap((p) => [
+  ...(p.id ? [{ product: planProduct(p, "en"), plan: p.id, p }] : []),
+  ...(p.idDe ? [{ product: planProduct(p, "de"), plan: p.idDe, p }] : []),
+  ...(p.legacy ?? []).map((l) => ({ ...l, p })),
+]);
+
+/** All Digistore products that grant licenses; orders for any other product are ignored. */
+export const licenseProductIds = (): string[] => [...new Set(PLAN_PAIRS().map((x) => x.product))];
+
+/** The plan behind a Digistore payment plan id; with productId, the pair must belong together. */
+export function planByDigistoreId(planId: string, productId?: string): LicensePlan | undefined {
+  if (!planId) return undefined;
+  return PLAN_PAIRS().find((x) => x.plan === planId && (productId === undefined || x.product === productId))?.p;
+}
+
+
+/** Digistore return policy (Settings -> Return policy, owner 2026-12-03): money back within this many days from the first payment. Shown on the sales pages; must match Digistore. */
+export const LICENSE_REFUND_DAYS = 60;
+
+/** Grace after the paid period ends (Digistore retries failed rebills for a few days). */
+export const LICENSE_GRACE_DAYS = 3;
+/** A license is re-checked against the Digistore API at most this often (and right after any IPN for its order). */
+export const LICENSE_RECHECK_MS = 6 * 3600_000;
+/** If the Digistore API is unreachable, a license that was valid at its last check keeps working this long. */
+export const LICENSE_OFFLINE_GRACE_MS = 48 * 3600_000;

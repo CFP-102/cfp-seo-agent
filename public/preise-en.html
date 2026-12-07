@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – {{NAME}}</title>
+<meta name="description" content="SEO and AI visibility checks for small businesses: try free, then from {{PRICE_FROM}} a month with credits. Full website check, AI check, keywords, competitors – in the browser or right inside Claude and ChatGPT.">
+<link rel="canonical" href="{{BASE_URL}}/pricing">
+<link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/preise"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/pricing"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/pricing">
+<meta property="og:title" content="Pricing – SEO Super Agent"><meta property="og:description" content="Try free, then from {{PRICE_FROM}} a month. In the browser or inside Claude and ChatGPT."><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/pricing">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="pricing-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><a href="/ai-check">AI Check</a><a href="/pricing" aria-current="page">Pricing</a><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/partners">Partners</a></nav>
+    <div class="actions"><a class="lang" href="/de/preise" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/account">My account</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<main>
+<section class="hero wrap pricing-top" id="plans">
+  <h1>Pricing that fits a small business</h1>
+  <p class="lead">You buy credits and use them to run checks – in the browser or right inside Claude and ChatGPT. More credits, less per check.</p>
+  <div class="plan-switch" role="radiogroup" aria-label="Type of plan">
+    <input type="radio" name="plankind" id="k-abo" value="abo" checked><label for="k-abo"><strong>Monthly</strong><span>subscription, cancel monthly</span></label>
+    <input type="radio" name="plankind" id="k-pack" value="pack"><label for="k-pack"><strong>One-time</strong><span>no subscription, valid 365 days</span></label>
+  </div>
+  <div class="plans abo" id="abo">
+{{PLAN_CARDS}}
+{{AGENCY_CARD}}
+  </div>
+  <div class="plans packs" id="packs">
+{{PACK_CARDS}}
+  </div>
+  <p class="plan-foot"><span class="when-abo">Unused credits expire at the end of the month.</span><span class="when-pack">Pay once, use for a year.</span> Not sure yet? <a href="/ai-check">Try the AI check for free</a> – no sign-up.</p>
+  <ul class="facts trust"><li>{{REFUND_DAYS}}-day money-back guarantee</li><li>Cancel monthly</li><li>Invoice by Digistore24</li><li>License key by email right away</li></ul>
+</section>
+
+<section class="wrap" id="buy">
+  <h2>What you buy</h2>
+  <p class="single-offer"><strong>One single item: credits for the web software SEO Super Agent.</strong> Credits are a digital balance you use to run queries in the software. Nothing is shipped, nothing else is included. Plans differ only in the number of credits and in whether they renew monthly (subscription) or are bought once.</p>
+  <p class="guarantee"><strong>{{REFUND_DAYS}}-day money-back guarantee:</strong> Within {{REFUND_DAYS}} days of your first payment you get your money back through Digistore24 – no questions asked. Your license key is then blocked.</p>
+  <p class="fine">Prices include VAT where applicable and are charged in euros (EUR) by our reseller Digistore24, who handles payment, invoice and cancellation; your card or PayPal converts the amount. Plans can be cancelled at the end of any month.</p>
+</section>
+
+<section class="wrap" id="credits">
+  <h2>What does what cost?</h2>
+  <p class="sub">Each lookup costs a few credits, depending on how much it costs us. You see the credits before you start and what is left afterwards.</p>
+  <div class="examples">
+    <div class="card"><h3>AI check</h3><p class="big-num">{{AICHECK_CREDITS}} <span>credits</span></p><p>Does Google's AI mention your business? Plus your Google Business Profile with reviews, hours, photos and a checklist.</p></div>
+    <div class="card"><h3>Full website check</h3><p class="big-num">{{FULLCHECK_CREDITS}} <span>credits</span></p><p>Page speed (mobile + desktop), Google basics, titles and descriptions, headings, broken links, sitemap, SSL, email security, domain expiry, Wikidata, technology, backlinks.</p></div>
+    <div class="card"><h3>Single tools</h3><p class="big-num">1–12 <span>credits</span></p><p>Keywords, search volume, local Google results, competitors, trends, reviews, US market size – each on its own.</p></div>
+  </div>
+  <details class="credit-table">
+    <summary>Show all tools and their credits</summary>
+    <div class="tablewrap"><table><thead><tr><th>Tool</th><th class="num">Credits per call</th></tr></thead><tbody>{{CREDIT_ROWS}}</tbody></table></div>
+    <p class="fine">1 credit equals 1 US cent of our list price per call (rounded up). If a lookup fails on our side, the credits are refunded automatically.</p>
+  </details>
+</section>
+
+<section class="wrap" id="use">
+  <h2>How to use your plan</h2>
+  <ol class="steps">
+    <li><strong>Buy</strong>Pick a plan and pay with Digistore24. Your order ID and license key arrive by email right away. Digital product only: online access to the SEO tools, nothing is shipped.</li>
+    <li><strong>Activate once</strong>Enter order ID and license key under “My account”. After that, the key is all you need.</li>
+    <li><strong>Get going</strong>Run checks in the dashboard – or add the key to Claude or ChatGPT and simply ask: “Check my website”.</li>
+  </ol>
+  <div class="cta"><a class="btn primary" href="/account">Go to my account</a><a class="btn" href="/account#ki">Guide for Claude & ChatGPT</a></div>
+</section>
+
+<div class="wrap">{{TRUST_BADGE}}</div>
+<section class="wrap" id="faq">
+  <h2>FAQ</h2>
+  <details><summary>What is a credit?</summary><p>Our unit of account. Cheap lookups such as a DNS check cost 1 credit, expensive ones such as search volume for up to 1,000 keywords cost 12 credits. The table above lists every tool.</p></details>
+  <details><summary>What happens when my credits run out?</summary><p>No further lookups run and nothing extra is charged. Your next monthly payment refills them – or add a one-time pack (from {{PACK_FROM}}).</p></details>
+  <details><summary>Does it work for US businesses?</summary><p>Yes. Google results, Maps, keywords and the AI check work for the United States and 90+ other countries; the US market size tool uses official US Census Bureau data by ZIP code.</p></details>
+  <details><summary>Can I get a refund?</summary><p>Yes. Within {{REFUND_DAYS}} days of your first payment Digistore24 refunds the full amount – via the link in your order confirmation or Digistore24 customer support. Your license key is then blocked.</p></details>
+  <details><summary>How do I cancel?</summary><p>Via the link in your Digistore24 order confirmation. You can keep using your plan until the end of the paid period.</p></details>
+  <details><summary>Do I get an invoice?</summary><p>Yes, Digistore24 issues one automatically as the seller.</p></details>
+  <details><summary>Will this get me to #1 on Google?</summary><p>Nobody can guarantee rankings. We show you where you stand and what to fix; results depend on your market and your work. Data comes from third parties and can differ from what you see yourself.</p></details>
+  <details><summary>What do you store about me?</summary><p>Only order ID, plan, period, credit balance and a one-way fingerprint of your key – no names, no addresses. Request contents are deleted after 30 days. <a href="/legal.html#datenschutz">Privacy</a></p></details>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO and AI visibility for small businesses. Servers in Germany.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/ai-check">AI Check</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/account">My account</a></li><li><a href="/partners">Partner program</a></li></ul></nav>
+  <nav aria-label="For professionals"><h2>For professionals</h2><ul><li><a href="/agencies">Agencies</a></li><li><a href="/planner">Planner</a></li><li><a href="/connect">Developers and AI agents</a></li><li><a href="/status">Status</a></li></ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/legal.html#impressum">Imprint</a></li><li><a href="/legal.html#datenschutz">Privacy</a></li><li><a href="/legal.html#terms">Terms</a></li></ul></nav>
+</div><div class="footbase"><span>Payment and invoice via Digistore24.</span><span>Operated in Germany.</span></div></div></footer>
+<script src="/aff.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

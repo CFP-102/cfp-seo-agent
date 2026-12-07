@@ -13,8 +13,9 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
-    <nav class="mainnav" aria-label="Main"><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/planner">Planner</a><a href="/status">Status</a></nav>
-    <div class="actions"><a class="lang" href="/legal-de.html" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/connect">Get started</a></div>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><a href="/ai-check">AI Check</a><a href="/pricing">Pricing</a><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/partners">Partners</a></nav>
+    <div class="actions"><a class="lang" href="/legal-de.html" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/account">My account</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
 <main class="wrap legal">
@@ -23,7 +24,7 @@
 
   <h2 id="impressum">Legal notice</h2>
   <p>Under section 5 TMG (German Telemedia Act), as referenced in the existing German notice.</p>
-  <p>Email: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+  <p>Phone: <a href="tel:+4986186849901">+49 861 86849901</a><br>Email: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
   <h3>Provider</h3>
   <p>Responsible for the content and services provided at {{BASE_URL}}:<br>
     Burcleon Europe Limited<br>
@@ -33,7 +34,7 @@
     84549 Engelsberg<br>
     DE – Germany
   </p>
-  <p>Contact under section 5 TMG:<br>Email address: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+  <p>Contact under section 5 TMG:<br>Phone: <a href="tel:+4986186849901">+49 861 86849901</a><br>Email address: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
   <h3>Additional information</h3>
   <p>Managing director authorized to represent the branch:<br>Peter W. Rödel</p>
   <p>Commercial register:<br>Amtsgericht Traunstein, HRB 26433</p>
@@ -41,7 +42,7 @@
   <p>Registered head office address:<br>Burcleon Europe Ltd.<br>Suite 2231<br>26/27 Upper Pembroke Street<br>Dublin 2<br>IRL – Ireland</p>
   <p>Registered with the Companies Registration Office in Dublin, Ireland:<br>Registration no. 607023 (Company Number of Irish Registered Company as Private Company Limited by Shares)</p>
   <h3>Online dispute resolution</h3>
-  <p>The existing German notice refers to the European Commission's online dispute resolution platform: <a href="http://ec.europa.eu/consumers/odr" rel="noopener">http://ec.europa.eu/consumers/odr</a>, described there as a point of contact for out-of-court settlement of disputes involving consumers under online sales and service contracts.
+  <p>The European Commission's former online dispute resolution platform was discontinued on 20 July 2025.
     Burcleon Europe Ltd. and any subsidiaries are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration body.
   </p>
   <h3>Liability notice</h3>
@@ -54,13 +55,14 @@
   <p class="fine">As of October 23, 2026.</p>
   <h3>1. Controller</h3>
   <p>Burcleon Europe Limited, Engelsberg branch, Maderlechnerstraße 14, 84549 Engelsberg, Germany<br>
+    Phone: <a href="tel:+4986186849901">+49 861 86849901</a><br>
     Email: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> (further details in the legal notice)<br>
     No data protection officer has been appointed.
   </p>
   <h3>2. Overview</h3>
   <p>This service is an application programming interface (API) for software and AI agents to retrieve data in exchange for small stablecoin payments (USDC).
     This website has <strong>no user accounts, registration, cookies, tracking, analytics tools, or externally loaded fonts or scripts</strong>.
-    We process only what is necessary for the request and payment. The service is intended for businesses (see the terms of use); the following information nevertheless applies to everyone whose data is processed.
+    We process only what is necessary for the request and payment. Requests paid via x402 are intended for businesses, credit plans also for consumers (see the terms of use); the following information nevertheless applies to everyone whose data is processed.
   </p>
   <h3>3. Hosting and connection data</h3>
   <p><strong>Hosting:</strong> The service runs on a virtual server provided by Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, at the Falkenstein data center in Germany.
@@ -100,6 +102,8 @@
   <p><strong>Weather by place name:</strong> If you send a place name instead of coordinates, it is only matched on our server against the DWD station list; DWD receives the station identifier only.</p>
   <p><strong>ECB Exchange Rates:</strong> After payment, our server downloads the public daily reference-rate file of the European Central Bank. Your input (currencies, amount) is not sent to the ECB; the ECB sees our server IP.</p>
   <p><strong>EU VAT Number Check:</strong> After payment, our server sends the VAT number you entered to the European Commission's VIES service, which queries the national tax register. The answer can contain the registered name and address; for sole traders these can be personal data. Use the check only for business purposes (B2B). The VAT number and the answer are kept with the request for 30 days; the European Commission sees our server IP, never yours.</p>
+  <p><strong>Domain Profile:</strong> After payment, our server sends the domain you entered to three public services: the RDAP service of the responsible registry (found via the public IANA list), the Internet Archive's Wayback Machine (USA) and the Wikidata query service (Wikimedia Foundation, USA). Only the domain is sent; the providers see our server IP, never yours. Results are cached for up to 24 hours and kept with the request for 30 days. Wikidata content is CC0.</p>
+  <p><strong>US Local Market Size:</strong> After payment, our server sends the US ZIP code and industry code you chose to the U.S. Census Bureau API. No personal data; the Census Bureau sees our server IP. Results are cached for up to 7 days. Source: U.S. Census Bureau (public domain); this product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
   <p><strong>Public Holidays:</strong> Calculated on our server only; no external source receives your input.</p>
   <p><strong>Planner pages (content planner, video project planner):</strong> Only the planning data of the respective service is sent to our server. Project or client titles, the agency logo and the accent colour for the client report are processed only in your browser: they are not uploaded, not sent to us and not kept in browser storage. Only PNG, JPG or WebP images are accepted as a logo and are redrawn as plain pixels. Saved plan files stay with you.</p>
   <p><strong>Agent Commerce:</strong> The finance directory (/finance) is information only; calling it stores nothing about you.</p>
@@ -115,6 +119,13 @@
     Legal basis: Article 6(1)(b) and (f) GDPR. According to the provider, transfers to the USA rely on the EU-US Data Privacy Framework or standard contractual clauses.
     In test mode, a public test facilitator is used instead and no real money changes hands.
   </p>
+  <h3>5a. Credit plans with a license key (Digistore24)</h3>
+  <p>Credit plans are sold on our behalf by <strong>Digistore24 GmbH</strong>, St.-Godehard-Straße 32, 31139 Hildesheim, Germany, as reseller. Ordering, payment, invoicing, cancellation and delivery of the license key happen at Digistore24 under its privacy policy. We receive no payment data from Digistore24.</p>
+  <p><strong>What we store:</strong> When you activate your key, we check order ID and key once through Digistore24's read-only API, and later regularly whether the plan is still paid. We store only: order ID, plan, status (active/expired/blocked), end of the paid period, ID of the last payment, credit balance and an irreversible fingerprint (SHA-256) of the key – not the key itself, no names, email or postal addresses. Digistore24's answer may contain such details; they are evaluated in memory only and discarded immediately.
+    <strong>Trust badge:</strong> The pricing pages (/de/preise, /pricing) and account pages (/de/konto, /account) show the Digistore24 trust badge. Your browser then loads scripts and images directly from Digistore24 (www.digistore24.com), which receives your IP address and browser data and may set a cookie (reportedly for up to 7 days) (Art. 6(1)(f) GDPR; legitimate interest: proof of a secure purchase, required by Digistore24 for US sales). No other page loads anything from third parties.<br>
+    Digistore24 also notifies us of payment, refund and cancellation events (IPN). From these we use only the order ID and the event type; their content is not stored. Requests made with a key are handled like all requests (section 4); the ledger does not link them to your order.</p>
+  <p><strong>In the browser:</strong> On "My account" your key is kept in the browser's session storage and – only if you choose "stay signed in" – in your device's local storage. It is sent only to our server. Signing out removes it from the browser.</p>
+  <p>Purpose: performance of the contract (activation, credits, blocking after a refund or chargeback). Legal basis: Article 6(1)(b) GDPR. <strong>Retention:</strong> until 30 days after the paid period ends or after a block; accounting records are kept by Digistore24 as the seller.</p>
   <h3>6. Data provider</h3>
   <p>To answer a request, we transmit the input to <strong>DataForSEO OÜ</strong>, Vesivärava tn 50-201, 10152 Tallinn, Estonia. According to its privacy policy, the provider processes the data to execute the query and stores query data for up to 365 days.
     Where personal data are included, the provider acts as a processor under its data processing terms (including standard contractual clauses for subprocessors in third countries). Legal basis: Article 6(1)(b) GDPR. The provider does not receive your wallet address or payment data.
@@ -137,9 +148,9 @@
 
   <h2 id="terms">Terms of use (API)</h2>
   <p class="fine">As of October 23, 2026.</p>
-  <h3>§ 1 Scope; businesses only</h3>
+  <h3>§ 1 Scope; customer groups</h3>
   <p>(1) These terms govern the interfaces (REST API, MCP server) and website of Burcleon Europe Limited, Engelsberg branch (the “Provider”).<br>
-    (2) The service is intended <strong>exclusively for businesses</strong> within the meaning of section 14 of the German Civil Code (BGB), including freelancers and public authorities. Consumers are excluded. With every request, the user confirms that they act as a business, including when acting through software or an AI agent.<br>
+    (2) <strong>Credit plans</strong> (sold through Digistore24, § 4a) and the free AI check are open to <strong>businesses and consumers</strong>. <strong>Requests paid via x402</strong> (USDC, §§ 3–5) and the free API samples are intended <strong>exclusively for businesses</strong> within the meaning of section 14 of the German Civil Code (BGB), including freelancers and public authorities; with every such request the user confirms that they act as a business, including when acting through software or an AI agent.<br>
     (3) Conflicting user terms do not apply. By making a request, the user incorporates these terms in the version published at this address at the time of the request into the contract.
   </p>
   <h3>§ 2 Service</h3>
@@ -159,6 +170,14 @@
     (2) Once confirmed, blockchain payments are technically <strong>final and irreversible</strong>. This does not affect the user's statutory claims against the Provider; refunds are governed by section 5.<br>
     (3) Under these terms, the payment facilitator bears transaction network fees. The Provider may change this; the applicable amount will be shown in the payment requirement.<br>
     (4) Inputs are checked before a payment requirement is issued. Invalid or unsupported requests (such as unsupported country/language combinations) are rejected without settling a payment.
+  </p>
+  <h3>§ 4a Credit plans (Digistore24)</h3>
+  <p>(1) Credit plans are sold through Digistore24 GmbH as reseller; its terms apply to purchase, payment, invoicing and cancellation. Prices in euro including VAT.<br>
+    (2) A plan grants the stated number of credits per paid period. Each request with a license key uses the credits shown in the price list (/de/preise) and the service catalog; they are deducted before the request. Unused credits expire at the end of the period and are not paid out.<br>
+    (3) If a request fails on our side or at the data provider, the credits are returned automatically. Invalid inputs are rejected before any deduction.<br>
+    (4) The license key is confidential and for the customer's own business only. It is blocked after a refund, chargeback or the end of the paid period.<br>
+    (5) The x402 payment terms (§ 4) do not apply to requests made with a license key.<br>
+    (6) Consumers may buy credit plans too. Seller and contracting party for the purchase is Digistore24; withdrawal, returns and refunds follow Digistore24's terms shown at checkout; in addition, a 60-day money-back guarantee applies from the first payment. After a refund or chargeback the license key is blocked.
   </p>
   <h3>§ 5 Failures and refunds</h3>
   <p>(1) If the data provider fails after payment or a request cannot be fulfilled for other reasons, the user receives a request ID and token with the error message and may <strong>retry once for free</strong>.<br>
@@ -195,5 +214,6 @@
   </p>
   <p><a href="/">← Back to home</a> · <a href="/legal-de.html" lang="de">Deutsche Fassung</a></p>
 </main>
+<script src="/nav.js" defer></script>
 </body>
 </html>

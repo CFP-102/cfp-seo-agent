@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate program – {{NAME}}</title>
+<meta name="description" content="Recommend the SEO Super Agent and earn up to {{PARTNER_RATE}} commission – on every monthly payment for as long as your customer stays. Tracking and payouts by Digistore24.">
+<link rel="canonical" href="{{BASE_URL}}/partners"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/partners"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/partner"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/partners">
+<meta property="og:title" content="Affiliate program – SEO Super Agent"><meta property="og:description" content="Up to {{PARTNER_RATE}} recurring commission. Paid out by Digistore24."><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/partners">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="partner-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><a href="/ai-check">AI Check</a><a href="/pricing">Pricing</a><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/partners" aria-current="page">Partners</a></nav>
+    <div class="actions"><a class="lang" href="/de/partner" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/account">My account</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menu</button>
+  </div>
+</header>
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Affiliate program · paid out by Digistore24</p>
+  <h1>Recommend the SEO Super Agent – and earn every month</h1>
+  <p class="lead">Up to <strong>{{PARTNER_RATE}} commission</strong> – not just once, but on every monthly payment for as long as your customer stays. A single {{PARTNER_EXAMPLE_PLAN}} customer earns you about <strong>{{PARTNER_EXAMPLE}} a year</strong>.</p>
+  <div class="cta"><a class="btn primary big-inline" href="{{AFFILIATE_URL}}" rel="noopener">Become a partner – free</a><a class="btn" href="#link">Create your link</a></div>
+</section>
+
+<section class="wrap" id="verdienst">
+  <h2>What you earn</h2>
+  <p class="sub">Commission at {{PARTNER_RATE}}. Digistore24 calculates it on the amount after VAT and its fee and pays you directly – no invoicing to us.</p>
+  <div class="tablewrap"><table class="partner-table"><thead><tr><th>Plan</th><th class="num">Customer pays</th><th class="num">Your commission per payment</th><th class="num">Per year (plans)</th></tr></thead><tbody>{{PARTNER_ROWS}}</tbody></table></div>
+  <p class="fine">Rounded, assuming 19% German VAT (US sales without VAT pay slightly more). If a purchase is refunded, the commission is reversed (Digistore24 rule). Prices are charged in EUR.</p>
+</section>
+
+<section class="wrap" id="fuer-wen">
+  <h2>Who it is for</h2>
+  <div class="examples">
+    <div class="card"><h3>Web designers & agencies</h3><p>Clients asking about Google and AI? Give them a tool for ongoing checks – you earn monthly and spend less time on support.</p></div>
+    <div class="card"><h3>SEO & marketing consultants</h3><p>Show the free AI check in your first call, then recommend the right plan. With the Agency plan you check many client sites yourself.</p></div>
+    <div class="card"><h3>Creators, networks, coaches</h3><p>You write or speak for small business owners, trades, practices, restaurants? A tool that shows value in a minute is easy to recommend.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="produkt">
+  <h2>What you recommend</h2>
+  <ul class="tips">
+    <li><strong>AI check (free to try):</strong> Does Google's AI mention the business? Plus the Google Business Profile with reviews and a checklist.</li>
+    <li><strong>Full website check:</strong> page speed on mobile and desktop, Google basics, headings, broken links, sitemap, SSL, email security, domain expiry, technology, backlinks – with a score, to-do list and PDF/CSV export.</li>
+    <li><strong>Single tools:</strong> keywords and search volume, local Google results, competitors, trends, reviews, US market size by ZIP code.</li>
+    <li><strong>Works right inside Claude and ChatGPT</strong> – with the same license key.</li>
+  </ul>
+  <div class="cta"><a class="btn" href="/ai-check">Try the AI check yourself</a><a class="btn" href="/pricing">See all plans</a></div>
+</section>
+
+<section class="wrap" id="link">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Join Digistore24</strong>Free. Your Digistore ID is your affiliate name.</li>
+    <li><strong>Create your link</strong>Enter your ID below – your link is ready.</li>
+    <li><strong>Share</strong>On your website, in your newsletter, on social media or in client calls.</li>
+    <li><strong>Get paid</strong>Digistore24 attributes purchases to your link and pays out automatically.</li>
+  </ol>
+  <div class="card linkbuilder">
+    <label class="field"><span>Your Digistore24 ID</span><input id="affid" maxlength="64" autocomplete="off" placeholder="e.g. janedoe"><small class="hint">Letters, digits, dot, dash and underscore only.</small></label>
+    <p class="label">Your affiliate link (leads to the pricing page):</p>
+    <div class="copyline"><code id="afflink">https://www.checkout-ds24.com/redir/{{PRODUCT_ID}}/YOUR-ID/</code><button class="btn small" type="button" data-copy="afflink">Copy</button></div>
+    <p class="fine" id="affmsg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="wrap" id="material">
+  <h2>Ready-to-use copy</h2>
+  <p class="sub">Feel free to adapt – but stick to the approved claims below.</p>
+  <div class="examples">
+    <div class="card"><h3>Short social post</h3><p class="copytext" id="t1">Does Google's AI recommend you when someone nearby asks for what you offer? The free AI check tells you in a minute – plus a check of your Google Business Profile. [your link] (#ad, affiliate link)</p><button class="btn small" type="button" data-copy="t1">Copy</button></div>
+    <div class="card"><h3>Newsletter paragraph</h3><p class="copytext" id="t2">Tool tip: the SEO Super Agent checks your website like a pro – page speed, Google basics, broken links, SSL, email security and backlinks – and gives you a clear to-do list. The AI check is free to try; plans start at {{PRICE_FROM}} a month or {{PACK_FROM}} one-time. [your link] – Disclosure: this is an affiliate link; I earn a commission if you buy.</p><button class="btn small" type="button" data-copy="t2">Copy</button></div>
+    <div class="card"><h3>For client conversations</h3><p class="copytext" id="t3">To see where your website stands between our meetings, I recommend the SEO Super Agent. A full check takes about a minute and gives you a list of the most important fixes. [your link] (affiliate link)</p><button class="btn small" type="button" data-copy="t3">Copy</button></div>
+  </div>
+</section>
+
+<section class="wrap" id="regeln">
+  <h2>Approved claims</h2>
+  <div class="examples">
+    <div class="card"><h3>✓ Allowed</h3><ul class="tips plain"><li>“Checks whether Google's AI mentions your business”</li><li>“Website check with a clear to-do list”</li><li>“Try the AI check for free”</li><li>“Works inside Claude and ChatGPT”</li><li>“Cancel monthly, or buy a pack without subscription”</li></ul></div>
+    <div class="card"><h3>✗ Not allowed</h3><ul class="tips plain"><li>Guaranteed rankings or “#1 on Google”</li><li>Invented results, reviews or testimonials</li><li>“Free” for paid plans (only the AI check is free)</li><li>Spam, bought email lists, bidding on our brand name in Google Ads</li><li>Promotion without a clear affiliate disclosure (FTC rules in the US)</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap" id="fragen">
+  <h2>FAQ</h2>
+  <details><summary>Who pays my commission?</summary><p>Digistore24. You need a free account there; tracking, statements and payouts all run through it.</p></details>
+  <details><summary>Do I earn on renewals?</summary><p>Yes. For monthly plans you earn on every payment for as long as the subscription runs.</p></details>
+  <details><summary>Can I try the tool myself?</summary><p>The AI check is free. For demos of the full check, drop us a line at <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p></details>
+  <details><summary>Do I have to disclose?</summary><p>Yes. Always mark affiliate links clearly, e.g. “#ad” or “affiliate link” – in the US this is required by the FTC.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO and AI visibility for small businesses. Servers in Germany.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/ai-check">AI Check</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/account">My account</a></li><li><a href="/partners">Partner program</a></li></ul></nav>
+  <nav aria-label="For professionals"><h2>For professionals</h2><ul><li><a href="/agencies">Agencies</a></li><li><a href="/planner">Planner</a></li><li><a href="/connect">Developers and AI agents</a></li><li><a href="/status">Status</a></li></ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/legal.html#impressum">Imprint</a></li><li><a href="/legal.html#datenschutz">Privacy</a></li><li><a href="/legal.html#terms">Terms</a></li></ul></nav>
+</div><div class="footbase"><span>Payment and invoice via Digistore24.</span><span>Operated in Germany.</span></div></div></footer>
+<script src="/aff.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

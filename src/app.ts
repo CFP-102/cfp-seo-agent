@@ -13,6 +13,7 @@ import { createSiteRouter } from "./web/site.js";
 import { createPageViewCounter } from "./lib/pageViews.js";
 import { searchDachLocations } from "./config/locales.js";
 import { createCommerce } from "./commerce/index.js";
+import { createLicenses, type Licenses } from "./licenses/index.js";
 import type { GiftCardProvider } from "./commerce/provider.js";
 import type { FacilitatorClient } from "@x402/core/server";
 
@@ -38,6 +39,8 @@ export interface AppDeps {
   commerceFacilitator?: FacilitatorClient;
   /** Gift card supplier; defaults to the mock supplier (tests inject their own). */
   giftcardProvider?: GiftCardProvider;
+  /** Digistore24 API (tests inject a fake); default: real read-only client when the Digistore secrets are set. */
+  digistoreApi?: import("./licenses/digistore.js").DigistoreApi;
 }
 
 type Locals = { prepared?: Prepared; service?: ServiceDefinition; requestId?: string; resultToken?: string; executed?: boolean };
@@ -63,6 +66,9 @@ export function createApp(deps: AppDeps) {
   app.use(express.json({ limit: "128kb", strict: true }));
 
   const limiter = rateLimit({ perMinute: env.RATE_LIMIT_PER_MINUTE });
+  // Prepaid licenses (Digistore24): own routes, and a step on every service route before x402.
+  const licenses: Licenses = createLicenses({ env, store, pipeline, api: deps.digistoreApi });
+  app.locals.licenses = licenses;
   const bearer = (req: Request) => {
     const auth = req.get("authorization") ?? "";
     return auth.startsWith("Bearer ") ? auth.slice(7).trim() : undefined;
@@ -73,6 +79,9 @@ export function createApp(deps: AppDeps) {
     res.setHeader("Cache-Control", "no-store");
     next();
   });
+
+  app.use(["/api/v1/plans", "/api/v1/license", "/api/v1/digistore"], limiter);
+  app.use(licenses.router);
 
   app.get("/health", (_req, res) => {
     res.json({ ok: true, data_source: pipeline.dataSource, payments: env.PAYMENT_MODE });
@@ -212,7 +221,7 @@ export function createApp(deps: AppDeps) {
   };
 
   for (const service of services) {
-    const chain: RequestHandler[] = [limiter, prepareStep(service)];
+    const chain: RequestHandler[] = [limiter, prepareStep(service), licenses.restStep];
     if (deps.payments) chain.push(deps.payments.claimPayment, deps.payments.x402);
     else chain.push(sandboxOnly, sandboxClaim);
     chain.push(executeStep);
@@ -233,7 +242,7 @@ export function createApp(deps: AppDeps) {
   app.use(commerce.router);
 
   // MCP over Streamable HTTP (stateless). Free tools need no payment; paid tools use x402 in the call's _meta.
-  app.all("/mcp", limiter, createMcpHandler({ env, store, pipeline, payments: deps.payments, freeSample, wishlist }));
+  app.all("/mcp", limiter, createMcpHandler({ env, store, pipeline, payments: deps.payments, freeSample, wishlist, licenses }));
 
   // Internal monitoring (HTTP Basic auth; 404 unless ADMIN_PASSWORD is set).
   const pageViews = createPageViewCounter(store);

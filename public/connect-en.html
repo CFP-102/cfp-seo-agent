@@ -2,12 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect your AI tool – {{NAME}}</title>
 <meta name="description" content="Connect Codex, Claude Code or Cursor through MCP. Check the connection for free without a wallet, then choose a task.">
-<link rel="canonical" href="{{BASE_URL}}/connect"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/connect"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/einrichten"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<link rel="canonical" href="{{BASE_URL}}/connect"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/connect"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/connect"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/einrichten"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
 <body class="task-page"><header class="top">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
-    <nav class="mainnav" aria-label="Main"><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/planner">Planner</a><a href="/status">Status</a></nav>
-    <div class="actions"><a class="lang" href="/de/einrichten">DE</a><a class="btn primary navcta" href="/connect">Get started</a></div>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><a href="/ai-check">AI Check</a><a href="/pricing">Pricing</a><a href="/#services">Services</a><a href="/agencies">Agencies</a><a href="/partners">Partners</a></nav>
+    <div class="actions"><a class="lang" href="/de/einrichten" hreflang="de" lang="de">DE</a><a class="btn primary navcta" href="/account">My account</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#clients">Choose your app</a><a href="#check">Free check</a><a href="/quickstart.html">Purchase guide</a></div></nav>
@@ -34,4 +35,10 @@ npm install @modelcontextprotocol/sdk@1.32.1
 curl -fSL {{BASE_URL}}/examples/mcp-check.mjs -o mcp-check.mjs
 node mcp-check.mjs {{BASE_URL}}/mcp</code></pre><p><a href="/examples/mcp-check.mjs">Inspect the complete check script</a>. Success is JSON with connected: true, preflight.ok: true and paid: false. This is a one-time check, not a background monitor.</p></details></section>
 <section class="wrap"><h2>If the connection fails</h2><ul><li>Use the complete /mcp URL and Streamable HTTP, not an /sse URL.</li><li>Check server status and reload the client configuration. A disabled service can fail preflight even when the MCP connection works.</li><li>No OAuth login or wallet key is needed for these two free calls. A plain browser GET on /mcp is not a connection test.</li><li>A payment-required response from a paid tool means it needs an x402 buyer. Follow the purchase guide before approving a purchase.</li></ul><p><a href="/status">Server status</a> · <a href="/quickstart.html#mcp">Purchase guide</a></p></section>
-<section class="wrap"><h2>Choose your first task</h2><p><a href="/keyword-research">Check keywords</a> · <a href="/local-visibility">Check local visibility</a> · <a href="/content-planning">Plan a content month</a></p><p class="fine">For businesses only (B2B). See <a href="/legal.html">privacy and terms</a>.</p></section></main><footer><div class="wrap foot"><a href="/">Home</a><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></div></footer><script src="/tasks.js" defer></script></body></html>
+<section class="wrap"><h2>Choose your first task</h2><p><a href="/keyword-research">Check keywords</a> · <a href="/local-visibility">Check local visibility</a> · <a href="/content-planning">Plan a content month</a></p><p class="fine">For businesses only (B2B). See <a href="/legal.html">privacy and terms</a>.</p></section></main><footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO and AI visibility for small businesses. Servers in Germany.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/ai-check">AI Check</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/account">My account</a></li><li><a href="/partners">Partner program</a></li></ul></nav>
+  <nav aria-label="For professionals"><h2>For professionals</h2><ul><li><a href="/agencies">Agencies</a></li><li><a href="/planner">Planner</a></li><li><a href="/connect">Developers and AI agents</a></li><li><a href="/status">Status</a></li></ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/legal.html#impressum">Imprint</a></li><li><a href="/legal.html#datenschutz">Privacy</a></li><li><a href="/legal.html#terms">Terms</a></li></ul></nav>
+</div><div class="footbase"><span>Payment and invoice via Digistore24.</span><span>Operated in Germany.</span></div></div></footer><script src="/tasks.js" defer></script><script src="/nav.js" defer></script>
+</body></html>

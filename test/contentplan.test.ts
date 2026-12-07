@@ -291,7 +291,7 @@ describe("content planning services: pricing, category and payment order", () =>
     const base = await start(app);
     for (const path of ["/", "/de/"]) {
       const html = await (await fetch(base + path)).text();
-      const [data, filmPart] = html.split('<section id="content"');
+      const [data, filmPart] = html.split('id="content"');
       expect(filmPart, path).toBeDefined();
       for (const id of offered()) { expect(filmPart!, path + id).toContain(`data-id="${id}"`); expect(data!, path + id).not.toContain(`data-id="${id}"`); }
       expect(data!).toContain('data-id="keyword-metrics"'); expect(filmPart!).not.toContain('data-id="keyword-metrics"');

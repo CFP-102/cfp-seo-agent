@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preise – {{NAME}}</title>
+<meta name="description" content="SEO- und KI-Sichtbarkeits-Checks für kleine Unternehmen: kostenlos testen, dann ab {{PRICE_FROM}} im Monat mit Credits. Website-Komplettcheck, KI-Check, Keywords, Konkurrenz – im Browser oder direkt in Claude und ChatGPT.">
+<link rel="canonical" href="{{BASE_URL}}/de/preise"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/pricing"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/preise"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/pricing">
+<meta property="og:title" content="Preise – SEO-Superagent"><meta property="og:description" content="Kostenlos testen, dann ab {{PRICE_FROM}} im Monat. Im Browser oder direkt in Claude und ChatGPT."><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/de/preise">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="pricing-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/de/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Hauptmenü"><a href="/de/ki-check">KI-Check</a><a href="/de/preise" aria-current="page">Preise</a><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/partner">Partner</a></nav>
+    <div class="actions"><a class="lang" href="/pricing" hreflang="en" lang="en">EN</a><a class="btn primary navcta" href="/de/konto">Mein Konto</a></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menü</button>
+  </div>
+</header>
+<main>
+<section class="hero wrap pricing-top" id="pakete">
+  <h1>Preise, die zu kleinen Betrieben passen</h1>
+  <p class="lead">Du kaufst Credits und startest damit Checks – im Browser oder direkt in Claude und ChatGPT. Mehr Credits, günstiger pro Check.</p>
+  <div class="plan-switch" role="radiogroup" aria-label="Art des Pakets">
+    <input type="radio" name="plankind" id="k-abo" value="abo" checked><label for="k-abo"><strong>Monatlich</strong><span>Abo, monatlich kündbar</span></label>
+    <input type="radio" name="plankind" id="k-pack" value="pack"><label for="k-pack"><strong>Einmalig</strong><span>ohne Abo, 365 Tage gültig</span></label>
+  </div>
+  <div class="plans abo" id="abo">
+{{PLAN_CARDS}}
+{{AGENCY_CARD}}
+  </div>
+  <div class="plans packs" id="einmal">
+{{PACK_CARDS}}
+  </div>
+  <p class="plan-foot"><span class="when-abo">Übrige Credits verfallen mit dem Monat.</span><span class="when-pack">Einmal zahlen, ein Jahr lang nutzen.</span> Noch unsicher? <a href="/de/ki-check">KI-Check kostenlos testen</a> – ohne Anmeldung.</p>
+  <ul class="facts trust"><li>{{REFUND_DAYS}} Tage Geld-zurück-Garantie</li><li>Monatlich kündbar</li><li>Rechnung über Digistore24</li><li>Lizenzschlüssel sofort per E-Mail</li></ul>
+</section>
+
+<section class="wrap" id="kauf">
+  <h2>Was du kaufst</h2>
+  <p class="single-offer"><strong>Eine einzige Leistung: Credits für die Web-Software SEO Super Agent.</strong> Credits sind ein digitales Guthaben, mit dem du in der Software Abfragen startest. Kein Versand, nichts anderes. Die Pakete unterscheiden sich nur in der Zahl der Credits und darin, ob sie monatlich neu kommen (Abo) oder einmalig gekauft werden.</p>
+  <p class="guarantee"><strong>{{REFUND_DAYS}} Tage Geld-zurück-Garantie:</strong> Innerhalb von {{REFUND_DAYS}} Tagen ab der ersten Zahlung bekommst du dein Geld über Digistore24 zurück – ohne Angabe von Gründen. Der Lizenzschlüssel wird dann gesperrt.</p>
+  <p class="fine">Preise inkl. MwSt. Bezahlung, Rechnung und Kündigung laufen über unseren Vertriebspartner Digistore24. Abos sind jederzeit zum Monatsende kündbar.</p>
+</section>
+
+<section class="wrap" id="credits">
+  <h2>Was kostet was?</h2>
+  <p class="sub">Jede Abfrage kostet ein paar Credits – je nachdem, wie aufwendig sie für uns ist. Du siehst vor jedem Start, wie viele Credits sie braucht, und danach, wie viele du noch hast.</p>
+  <div class="examples">
+    <div class="card"><h3>KI-Check</h3><p class="big-num">{{AICHECK_CREDITS}} <span>Credits</span></p><p>Nennt dich Googles KI? Plus dein Google-Unternehmensprofil mit Bewertungen, Öffnungszeiten, Fotos und Checkliste.</p></div>
+    <div class="card"><h3>Website-Komplettcheck</h3><p class="big-num">{{FULLCHECK_CREDITS}} <span>Credits</span></p><p>Ladezeit (Handy + Computer), Google-Note, Titel und Beschreibung, Überschriften, kaputte Links, Sitemap, SSL, E-Mail-Schutz, Domain-Ablauf, Wikidata, Technik, Backlinks.</p></div>
+    <div class="card"><h3>Einzelne Werkzeuge</h3><p class="big-num">1–12 <span>Credits</span></p><p>Keywords, Suchvolumen, Google-Treffer in deiner Stadt, Konkurrenz, Trends, Bewertungen – alles einzeln abrufbar.</p></div>
+  </div>
+  <details class="credit-table">
+    <summary>Alle Werkzeuge und ihre Credits anzeigen</summary>
+    <div class="tablewrap"><table><thead><tr><th>Werkzeug</th><th class="num">Credits pro Abfrage</th></tr></thead><tbody>{{CREDIT_ROWS}}</tbody></table></div>
+    <p class="fine">1 Credit entspricht 1 US-Cent unseres Listenpreises pro Abfrage (aufgerundet). Schlägt eine Abfrage auf unserer Seite fehl, bekommst du die Credits automatisch zurück.</p>
+  </details>
+</section>
+
+<section class="wrap" id="nutzen">
+  <h2>So nutzt du dein Paket</h2>
+  <ol class="steps">
+    <li><strong>Kaufen</strong>Paket wählen und bei Digistore24 bezahlen. Bestellnummer und Lizenzschlüssel kommen sofort per E-Mail. Rein digitales Produkt: Online-Zugang zu den SEO-Werkzeugen, kein Versand.</li>
+    <li><strong>Einmal aktivieren</strong>Unter „Mein Konto“ Bestellnummer und Lizenzschlüssel eingeben. Danach reicht der Schlüssel.</li>
+    <li><strong>Loslegen</strong>Im Dashboard prüfen – oder den Schlüssel in Claude oder ChatGPT eintragen und einfach fragen: „Prüfe meine Website“.</li>
+  </ol>
+  <div class="cta"><a class="btn primary" href="/de/konto">Zu meinem Konto</a><a class="btn" href="/de/konto#ki">Anleitung für Claude & ChatGPT</a></div>
+</section>
+
+<div class="wrap">{{TRUST_BADGE}}</div>
+<section class="wrap" id="fragen">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Was ist ein Credit?</summary><p>Unsere Rechnungseinheit. Günstige Abfragen wie ein DNS-Check kosten 1 Credit, aufwendige wie das Suchvolumen für bis zu 1.000 Keywords 12 Credits. Die Tabelle oben zeigt alle Werte.</p></details>
+  <details><summary>Was passiert, wenn meine Credits aufgebraucht sind?</summary><p>Dann laufen keine weiteren Abfragen, es entstehen keine Zusatzkosten. Mit der nächsten Abo-Zahlung wird wieder aufgefüllt – oder du kaufst ein Einmal-Paket dazu (ab {{PACK_FROM}}).</p></details>
+  <details><summary>Kann ich mein Geld zurückbekommen?</summary><p>Ja. Innerhalb von {{REFUND_DAYS}} Tagen ab der ersten Zahlung erstattet Digistore24 den vollen Betrag – über den Link in deiner Bestellbestätigung oder den Digistore24-Kundensupport. Danach wird der Lizenzschlüssel gesperrt.</p></details>
+  <details><summary>Wie kündige ich?</summary><p>Über den Link in deiner Digistore24-Bestellbestätigung. Du kannst bis zum Ende des bezahlten Zeitraums weiter nutzen.</p></details>
+  <details><summary>Bekomme ich eine Rechnung?</summary><p>Ja, Digistore24 stellt als Verkäufer automatisch eine Rechnung aus.</p></details>
+  <details><summary>Was speichert ihr über mich?</summary><p>Nur Bestellnummer, Paket, Zeitraum, Credit-Stand und einen nicht umkehrbaren Fingerabdruck deines Schlüssels – keine Namen, keine Adressen. Abfrage-Inhalte werden nach 30 Tagen gelöscht. <a href="/legal-de.html#datenschutz">Datenschutz</a></p></details>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO- und KI-Sichtbarkeit für kleine Betriebe. Server in Deutschland.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="/de/ki-check">KI-Check</a></li><li><a href="/de/preise">Preise</a></li><li><a href="/de/konto">Mein Konto</a></li><li><a href="/de/partner">Partnerprogramm</a></li></ul></nav>
+  <nav aria-label="Für Profis"><h2>Für Profis</h2><ul><li><a href="/de/agenturen">Agenturen</a></li><li><a href="/de/planer">Planer</a></li><li><a href="/de/einrichten">Entwickler und KI-Agenten</a></li><li><a href="/de/status">Status</a></li></ul></nav>
+  <nav aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href="/legal-de.html#impressum">Impressum</a></li><li><a href="/legal-de.html#datenschutz">Datenschutz</a></li><li><a href="/legal-de.html#terms">Nutzungsbedingungen</a></li></ul></nav>
+</div><div class="footbase"><span>Bezahlung und Rechnung über Digistore24.</span><span>Betrieben in Deutschland.</span></div></div></footer>
+<script src="/aff.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

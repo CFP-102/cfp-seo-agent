@@ -170,6 +170,8 @@ describe("OpenAPI 3.1", () => {
       "public-holidays": "onpage-content-parsing.json",
       "exchange-rates": "ecb-daily.json",
       "vat-check": "vies-check.json",
+      "domain-profile": "domain-profile.json",
+      "us-market-size": "us-market-size.json",
       "website-check": "website-check.json",
       "website-content": "onpage-content-parsing.json",
       "website-changes": "onpage-content-parsing.json",
@@ -306,7 +308,7 @@ describe("website and discovery files", () => {
     const { app } = buildTestApp({
       fetchImpl: routedUpstream([]).impl,
       facilitator: fakeFacilitator([]),
-      env: { SITE_NAME: "A <b>&\"Name\"", PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_LOGIN: "l", DATAFORSEO_PASSWORD: "p" },
+      env: { SITE_BRAND: "A <b>&\"Name\"", PAYMENT_MODE: "testnet", PAY_TO_ADDRESS: PAY_TO, DATAFORSEO_LOGIN: "l", DATAFORSEO_PASSWORD: "p" },
     });
     const html = await (await fetch((await start(app)) + "/")).text();
     expect(html).not.toContain("<b>&");
@@ -330,7 +332,7 @@ describe("website and discovery files", () => {
     expect(legal).toContain('name="robots" content="noindex"');
     expect(legal).not.toContain("TODO");
     expect(legal).toMatch(/Legal notice[\s\S]*Privacy policy[\s\S]*Terms of use/);
-    expect(legal).toContain("§ 1 Scope; businesses only");
+    expect(legal).toContain("§ 1 Scope; customer groups");
     expect(legal).toContain("automatically deleted after 30 days"); // must match RETENTION_DAYS default
     expect(legal).toContain("Falkenstein");
 

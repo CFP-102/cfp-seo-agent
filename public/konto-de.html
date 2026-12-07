@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Konto – {{NAME}}</title>
+<meta name="description" content="Dein SEO-Superagent-Dashboard: Website-Komplettcheck, KI-Check und alle Werkzeuge mit deinem Lizenzschlüssel – plus Anleitung für Claude und ChatGPT.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
+<body class="account-page"><header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/de/"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">{{NAME}}</span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Hauptmenü"><a href="/de/ki-check">KI-Check</a><a href="/de/preise">Preise</a><a href="/de/#services">Dienste</a><a href="/de/agenturen">Agenturen</a><a href="/de/partner">Partner</a></nav>
+    <div class="actions"><a class="lang" href="/account" hreflang="en" lang="en">EN</a><button class="btn navcta" type="button" id="logout" hidden>Abmelden</button></div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>Menü</button>
+  </div>
+</header>
+<main>
+<section class="wrap account-login" id="login">
+  <p class="eyebrow">Mein Konto</p>
+  <h1>Anmelden mit deinem Lizenzschlüssel</h1>
+  <p class="lead">Den Schlüssel und die Bestellnummer findest du in der E-Mail von Digistore24 nach deinem Kauf. Noch kein Paket? <a href="/de/preise">Pakete ansehen</a></p>
+  <div class="login-grid">
+  <form id="loginform" class="checkform" novalidate>
+    <label class="field"><span>Lizenzschlüssel</span><input id="lkey" name="lkey" required maxlength="100" autocomplete="off" spellcheck="false" placeholder="z. B. ABCD-1234-EFGH-5678"></label>
+    <label class="field"><span>Bestellnummer (nur beim ersten Mal)</span><input id="lorder" name="lorder" maxlength="40" autocomplete="off" spellcheck="false" placeholder="z. B. A1B2C3D4"><small class="hint">Beim ersten Anmelden prüfen wir Schlüssel und Bestellnummer einmal bei Digistore24. Danach reicht der Schlüssel.</small></label>
+    <label class="check remember"><input type="checkbox" id="lremember"> Auf diesem Gerät angemeldet bleiben</label>
+    <button class="btn primary big" type="submit" id="lgo">Anmelden</button>
+    <p class="status-line" id="lmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="card deliver">
+    <h2>Gerade gekauft?</h2>
+    <p><strong>So erhältst du dein Produkt:</strong></p>
+    <ol class="howto">
+      <li>Digistore24 schickt dir direkt nach der Zahlung eine Bestätigungs-E-Mail mit deiner <strong>Bestellnummer</strong> und deinem <strong>Lizenzschlüssel</strong>.</li>
+      <li>Trag beides oben ein und klick auf „Anmelden“. Deine Credits sind sofort verfügbar.</li>
+      <li>Danach nutzt du alles hier im Konto – oder direkt in Claude und ChatGPT (Anleitung unten).</li>
+    </ol>
+    <p class="fine">Die Abbuchung erfolgt durch Digistore24.com. Keine E-Mail bekommen? Schau im Spam-Ordner oder schreib uns an <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+  </div>
+  </div>
+  <p class="fine">Dein Schlüssel bleibt in diesem Browser und wird nur an unseren Server geschickt. Wir speichern ihn nicht im Klartext. Nutze „angemeldet bleiben“ nur auf deinem eigenen Gerät.</p>
+</section>
+
+<div class="wrap">{{TRUST_BADGE}}</div>
+<section class="wrap account-app" id="app" hidden>
+  <div class="accountbar card" id="accountbar">
+    <div class="acc-plan"><span class="label-small">Paket</span><strong id="acc-plan">–</strong><span class="fine" id="acc-period"></span></div>
+    <div class="acc-credits"><span class="label-small">Credits</span><strong id="acc-credits">–</strong><span class="scorebar" id="acc-bar"><span></span></span></div>
+    <div class="acc-actions"><button class="btn" type="button" id="refresh">Aktualisieren</button><a class="btn" href="/de/preise">Credits nachkaufen</a></div>
+  </div>
+  <p class="usage-warn" id="acc-warn" role="status" hidden></p>
+  <p class="status-line" id="appmsg" role="status" aria-live="polite"></p>
+  <div class="print-only printhead"><strong>SEO Super Agent</strong> · <span id="printhead"></span></div>
+
+  <nav class="tabs" aria-label="Bereiche" id="tabs">
+    <button type="button" class="tab" data-tab="full" aria-selected="true">Website-Komplettcheck</button>
+    <button type="button" class="tab" data-tab="ai" aria-selected="false">KI-Check</button>
+    <button type="button" class="tab" data-tab="tools" aria-selected="false">Alle Werkzeuge</button>
+    <button type="button" class="tab" data-tab="connect" aria-selected="false">Mit KI nutzen</button>
+  </nav>
+
+  <div class="tabpanel" id="panel-full">
+    <h2>Website-Komplettcheck</h2>
+    <p class="sub">Eine Adresse eingeben – wir prüfen Ladezeit auf Handy und Computer, Google-Grundlagen, Überschriften, kaputte Links, Sitemap, SSL-Zertifikat, E-Mail-Schutz, Domain-Ablauf, Wikidata-Eintrag, eingesetzte Technik und Backlinks. Du bekommst jede Einzelheit plus eine klare To-do-Liste.</p>
+    <form id="fullform" class="checkform wide" novalidate>
+      <label class="field"><span>Website-Adresse</span><input id="furl" required maxlength="300" inputmode="url" placeholder="z. B. https://www.baeckerei-huber.de/"><small class="hint">Am besten die Startseite. Wir prüfen genau diese Seite plus Domain-Einstellungen.</small></label>
+      <button class="btn primary big" type="submit" id="fgo">Komplettcheck starten · {{FULLCHECK_CREDITS}} Credits</button>
+      <p class="status-line" id="fmsg" role="status" aria-live="polite"></p>
+    </form>
+    <ol class="progress" id="fprogress" hidden></ol>
+    <div id="fresults" class="report-grid" hidden></div>
+  </div>
+
+  <div class="tabpanel" id="panel-ai" hidden>
+    <h2>KI-Check ohne Tageslimit</h2>
+    <p class="sub">Nennt dich Googles KI – und ist dein Google-Profil vollständig? Mit deinem Paket kannst du so oft prüfen, wie du willst, auch für mehrere Suchbegriffe oder Standorte. Je Check {{AICHECK_CREDITS}} Credits.</p>
+    <div class="cta"><a class="btn primary" href="/de/ki-check">KI-Check öffnen</a></div>
+  </div>
+
+  <div class="tabpanel" id="panel-tools" hidden>
+    <h2>Alle Werkzeuge</h2>
+    <p class="sub no-print">Jedes Werkzeug einzeln: Keywords, Suchvolumen, Google-Treffer in deiner Stadt, Konkurrenz, Trends, Bewertungen und mehr. Die Credits stehen auf jedem Knopf.</p>
+    <label class="field toolsearch no-print"><span>Werkzeug suchen</span><input id="tsearch" placeholder="z. B. keyword, konkurrenz, maps …" autocomplete="off"></label>
+    <div class="toollist no-print" id="toollist"></div>
+    <div class="toolbox card" id="toolbox" hidden>
+      <h3 id="tname"></h3>
+      <p class="fine" id="tsummary"></p>
+      <form id="toolform" class="toolform no-print" novalidate></form>
+      <p class="status-line" id="tmsg" role="status" aria-live="polite"></p>
+      <div id="tresult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="ki">
+  <h2>Mit Claude oder ChatGPT nutzen</h2>
+  <p class="sub">Statt Formulare auszufüllen, kannst du einfach deinen KI-Assistenten fragen: „Prüfe die Website baeckerei-huber.de und sag mir, was ich verbessern soll.“ Der Assistent ruft dann unsere Werkzeuge mit deinem Lizenzschlüssel auf und zieht die Credits ab.</p>
+  <p class="fine" id="kikeynote">Melde dich oben an, dann steht dein Schlüssel automatisch in den Anleitungen. Sonst ersetze <code>DEIN-LIZENZSCHLUESSEL</code> durch deinen Schlüssel.</p>
+
+  <details open><summary>Claude Desktop (Mac/Windows)</summary>
+    <ol class="howto">
+      <li>Installiere <a href="https://nodejs.org" rel="noopener">Node.js</a> (einmalig, „LTS“-Version).</li>
+      <li>In Claude Desktop: <strong>Einstellungen → Entwickler → Konfiguration bearbeiten</strong>. Es öffnet sich die Datei <code>claude_desktop_config.json</code>.</li>
+      <li>Diesen Inhalt einfügen (falls dort schon etwas steht, nur den Block bei <code>"seo-superagent"</code> ergänzen) und speichern:</li>
+    </ol>
+    <pre><code class="keyfill" id="cfg-desktop">{
+  "mcpServers": {
+    "seo-superagent": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "{{BASE_URL}}/mcp", "--header", "X-License-Key:DEIN-LIZENZSCHLUESSEL"]
+    }
+  }
+}</code></pre>
+    <button class="btn small copy" type="button" data-copy="cfg-desktop">Kopieren</button>
+    <ol class="howto" start="4"><li>Claude Desktop ganz beenden und neu starten. Unten im Eingabefeld erscheint ein Werkzeug-Symbol mit „seo-superagent“.</li><li>Frag zum Beispiel: <em>„Wie viele Credits habe ich noch?“</em> oder <em>„Mach einen Website-Check für meine-firma.de“</em>.</li></ol>
+  </details>
+
+  <details><summary>Claude Code (Terminal)</summary>
+    <p>Einmal im Terminal ausführen:</p>
+    <pre><code class="keyfill" id="cfg-code">claude mcp add --transport http seo-superagent {{BASE_URL}}/mcp --header "X-License-Key: DEIN-LIZENZSCHLUESSEL"</code></pre>
+    <button class="btn small copy" type="button" data-copy="cfg-code">Kopieren</button>
+  </details>
+
+  <details><summary>ChatGPT (eigener GPT)</summary>
+    <ol class="howto">
+      <li>In ChatGPT: <strong>GPTs erkunden → Erstellen → Konfigurieren → Neue Aktion erstellen</strong> (braucht ein bezahltes ChatGPT-Abo).</li>
+      <li>Bei „Schema“ auf <strong>„Von URL importieren“</strong> klicken und diese Adresse eintragen:</li>
+    </ol>
+    <pre><code id="cfg-gpt-url">{{BASE_URL}}/openapi-license.json</code></pre>
+    <button class="btn small copy" type="button" data-copy="cfg-gpt-url">Kopieren</button>
+    <ol class="howto" start="3">
+      <li>Bei „Authentifizierung“: <strong>API-Schlüssel</strong> → Auth-Typ <strong>Benutzerdefiniert</strong> → Header-Name <code>X-License-Key</code> → als Schlüssel deinen Lizenzschlüssel eintragen.</li>
+      <li>Bei „Datenschutzrichtlinie“: <code>{{BASE_URL}}/legal-de.html#datenschutz</code></li>
+      <li>Speichern – nur für dich sichtbar lassen. Dann im GPT fragen: <em>„Prüfe die Website meine-firma.de“</em>.</li>
+    </ol>
+  </details>
+
+  <details><summary>Andere Programme und eigene Skripte</summary>
+    <p>MCP-Adresse: <code>{{BASE_URL}}/mcp</code> mit dem Header <code>X-License-Key</code>. REST-API: jede Abfrage aus der <a href="/openapi.json">OpenAPI-Beschreibung</a> mit demselben Header. Beispiel:</p>
+    <pre><code class="keyfill" id="cfg-curl">curl -X POST {{BASE_URL}}/api/v1/dns-check \
+  -H "content-type: application/json" \
+  -H "X-License-Key: DEIN-LIZENZSCHLUESSEL" \
+  -d '{"domain":"meine-firma.de"}'</code></pre>
+    <button class="btn small copy" type="button" data-copy="cfg-curl">Kopieren</button>
+  </details>
+  <p class="fine">Gib deinen Schlüssel nie weiter: Wer ihn hat, verbraucht deine Credits. Wenn er in falsche Hände geraten ist, schreib uns an <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+  <div class="fbrand"><strong>{{NAME}}</strong><p>SEO- und KI-Sichtbarkeit für kleine Betriebe. Server in Deutschland.</p><p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p></div>
+  <nav aria-label="Produkt"><h2>Produkt</h2><ul><li><a href="/de/ki-check">KI-Check</a></li><li><a href="/de/preise">Preise</a></li><li><a href="/de/konto">Mein Konto</a></li><li><a href="/de/partner">Partnerprogramm</a></li></ul></nav>
+  <nav aria-label="Für Profis"><h2>Für Profis</h2><ul><li><a href="/de/agenturen">Agenturen</a></li><li><a href="/de/planer">Planer</a></li><li><a href="/de/einrichten">Entwickler und KI-Agenten</a></li><li><a href="/de/status">Status</a></li></ul></nav>
+  <nav aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href="/legal-de.html#impressum">Impressum</a></li><li><a href="/legal-de.html#datenschutz">Datenschutz</a></li><li><a href="/legal-de.html#terms">Nutzungsbedingungen</a></li></ul></nav>
+</div><div class="footbase"><span>Bezahlung und Rechnung über Digistore24.</span><span>Betrieben in Deutschland.</span></div></div></footer>
+<script src="/konto.js" defer></script>
+<script src="/nav.js" defer></script>
+</body></html>

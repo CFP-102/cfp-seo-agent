@@ -203,3 +203,10 @@ td.negative { color: var(--bad); font-weight: 600; }
 @keyframes slidein { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 @keyframes highlight { 0% { background: rgba(63,178,127,0.18); } 100% { background: transparent; } }
 @media (max-width: 720px) { .lhero { grid-template-columns: 1fr; } .fi { grid-template-columns: 56px 1fr 84px; } .fi .fw, .fi .fst { display: none; } .anchors { display: none; } }
+.anchors a[aria-current] { color: var(--text); border-color: var(--line); }
+.subanchors { display: flex; gap: 6px; padding-top: 14px; }
+.subanchors a { color: var(--muted); font-size: 0.85rem; padding: 4px 10px; border: 1px solid var(--line); text-decoration: none; }
+.subanchors a:hover { color: var(--text); }
+td.warn { color: #f0b85a; font-weight: 600; }
+.kpi.warn .kvalue { color: #f0b85a; }
+@media (max-width: 900px) { .anchors { overflow-x: auto; margin-left: 0; } }
