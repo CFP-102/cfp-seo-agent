@@ -40,7 +40,7 @@
     aiNo: "Deine Website wird in dieser KI-Antwort nicht genannt.",
     aiNoSite: "Trag deine Website ein, dann sehen wir, ob du genannt wirst.",
     aiNone: "Für diese Suche zeigt Google gerade keine KI-Antwort.",
-    aiNoneTip: "Das ist häufig bei sehr kurzen oder sehr speziellen Suchen. Probier beim nächsten Check eine Frage, wie Kunden sie stellen, z. B. „beste bäckerei in rosenheim“ oder „bäckerei rosenheim sonntag geöffnet“.",
+    aiNoneTip: "Das ist häufig bei sehr kurzen oder sehr speziellen Suchen. Probier beim nächsten Check eine Frage, wie Kunden sie stellen, z. B. „beste bäckerei in rosenheim“ oder „bäckerei rosenheim sonntag geöffnet“. In manchen Ländern und Sprachen zeigt Google noch gar keine KI-Antworten – dann hilft eine andere Suchsprache, z. B. Englisch.",
     aiAnswer: "Was die KI deinen Kunden antwortet",
     aiAnswerNote: "KI-Text von Google, gekürzt. Er kann Fehler enthalten.",
     aiSources: "Auf diese Seiten verlässt sich die KI:",
@@ -83,9 +83,9 @@
   } : {
     checking: "Asking Google … this takes about 20 seconds.",
     missing: "Please enter your business name with town and a search term.",
-    queryIsUrl: "Please don't enter a website as the search term – use words like “hairdresser rosenheim”. The website goes in the field above.",
-    businessIsUrl: "Please enter your business name with town (e.g. “Salon Anna Rosenheim”), not the website.",
-    tooShort: "The search term is too short. Use two words: service and town, e.g. “bakery rosenheim”.",
+    queryIsUrl: "Please don't enter a website as the search term – use words like “hairdresser austin”. The website goes in the field above.",
+    businessIsUrl: "Please enter your business name with town (e.g. “Salon Anna Austin”), not the website.",
+    tooShort: "The search term is too short. Use two words: service and town, e.g. “bakery austin”.",
     cleaned: "Note: special characters were removed. We searched for “{q}”.",
     done: "Done. Here is your result:",
     conn: "No connection. Please check your internet and try again.",
@@ -117,14 +117,14 @@
     aiNo: "Your website is not named in this AI answer.",
     aiNoSite: "Enter your website to see whether you are named.",
     aiNone: "Google shows no AI answer for this search right now.",
-    aiNoneTip: "This is common for very short or very specific searches. Next time try a question the way customers ask it, e.g. “best bakery in rosenheim” or “bakery rosenheim open sunday”.",
+    aiNoneTip: "This is common for very short or very specific searches. Next time try a question the way customers ask it, e.g. “best bakery in austin” or “bakery austin open sunday”. In some countries and languages Google does not show AI answers yet – then try another search language, e.g. English.",
     aiAnswer: "What the AI tells your customers",
     aiAnswerNote: "AI text from Google, shortened. It may contain mistakes.",
     aiSources: "Sites the AI relies on:",
     aiRivals: "Sites the AI recommends instead of you:",
     aiTipTitle: "How to raise your chances of being named:",
     aiTips: [
-      "A dedicated page for exactly this service and your town (e.g. “Bakery in Rosenheim”).",
+      "A dedicated page for exactly this service and your town (e.g. “Bakery in Austin”).",
       "Clear facts on the page: services, prices, opening hours, directions.",
       "Answer common customer questions (FAQ) – the AI likes short, clear answers.",
       "Be listed in the directories and local portals the AI cites above."
@@ -163,6 +163,51 @@
   var form = $("check"), msg = $("msg"), go = $("go");
   if (!form) return;
 
+  // Countries the server accepts for google-ai-mode and business-profile: "location_code:ISO:Google languages".
+  // Must match src/config/locales.json (countries + per-country languages, only SERP languages); a test checks this.
+  var COUNTRIES = "2008:AL:sq,2012:DZ:ar fr,2024:AO:pt,2031:AZ:az,2032:AR:es,2036:AU:en,2040:AT:de,2048:BH:ar,2050:BD:bn,2051:AM:hy,2056:BE:de fr nl,2068:BO:es,2070:BA:bs,2076:BR:pt,2100:BG:bg,2104:MM:en,2116:KH:en,2120:CM:fr,2124:CA:en fr,2144:LK:en,2152:CL:es,2158:TW:zh-TW,2170:CO:es,2188:CR:es,2191:HR:hr,2196:CY:el en,2203:CZ:cs,2208:DK:da,2218:EC:es,2222:SV:es,2233:EE:et,2246:FI:fi,2250:FR:fr,2276:DE:de,2288:GH:en,2300:GR:el en,2320:GT:es,2344:HK:en zh-TW,2348:HU:hu,2356:IN:en hi,2360:ID:en id,2372:IE:en,2376:IL:ar he,2380:IT:it,2384:CI:fr,2392:JP:ja,2398:KZ:ru,2400:JO:ar,2404:KE:en,2410:KR:ko,2428:LV:lv,2440:LT:lt,2458:MY:en ms,2470:MT:en,2484:MX:es,2492:MC:fr,2498:MD:ro,2504:MA:ar fr,2528:NL:nl,2554:NZ:en,2558:NI:es,2566:NG:en,2578:NO:no,2586:PK:en ur,2591:PA:es,2600:PY:es,2604:PE:es,2608:PH:en tl,2616:PL:pl,2620:PT:pt,2642:RO:ro,2682:SA:ar en,2686:SN:fr,2688:RS:sr,2702:SG:en zh-CN,2703:SK:sk,2704:VN:en vi,2705:SI:sl,2710:ZA:en,2724:ES:es,2752:SE:sv,2756:CH:de fr it,2764:TH:th,2784:AE:ar en,2788:TN:ar,2792:TR:tr,2804:UA:ru uk,2807:MK:mk,2818:EG:ar en,2826:GB:en,2840:US:en es,2854:BF:fr,2858:UY:es,2862:VE:es";
+  var TOP = de ? ["DE", "AT", "CH"] : ["US", "GB", "CA", "AU", "IN", "IE", "NZ", "ZA"];
+  var countries = COUNTRIES.split(",").map(function (row) { var p = row.split(":"); return { code: p[0], iso: p[1], langs: p[2].split(" ") }; });
+  function displayName(type, code) {
+    try { return new Intl.DisplayNames([de ? "de" : "en"], { type: type }).of(code) || code; } catch (e) { return code; }
+  }
+  function regionHint() {
+    // Preselect the visitor's country from the browser language (e.g. en-GB), never from the IP.
+    var tags = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+    for (var i = 0; i < tags.length; i++) { var m = /-([A-Za-z]{2})$/.exec(String(tags[i])); if (m) return m[1].toUpperCase(); }
+    return "";
+  }
+  function fillCountries() {
+    var sel = $("country");
+    if (!sel) return;
+    var named = countries.map(function (c) { return { c: c, name: displayName("region", c.iso) }; });
+    var top = TOP.map(function (iso) { return named.filter(function (n) { return n.c.iso === iso; })[0]; }).filter(Boolean);
+    var rest = named.filter(function (n) { return TOP.indexOf(n.c.iso) < 0; }).sort(function (a, b) { return a.name.localeCompare(b.name, de ? "de" : "en"); });
+    sel.textContent = "";
+    function add(parent, n) { var o = el("option", "", n.name); o.value = n.c.code; parent.appendChild(o); }
+    top.forEach(function (n) { add(sel, n); });
+    var group = document.createElement("optgroup");
+    group.label = de ? "Alle Länder" : "All countries";
+    rest.forEach(function (n) { add(group, n); });
+    sel.appendChild(group);
+    var hint = regionHint(), pick = named.filter(function (n) { return n.c.iso === hint; })[0] || top[0];
+    if (pick) sel.value = pick.c.code;
+  }
+  function fillLanguages() {
+    var sel = $("lang"), country = countries.filter(function (c) { return c.code === $("country").value; })[0];
+    if (!sel || !country) return;
+    var page = de ? "de" : "en", langs = country.langs.slice();
+    if (langs.indexOf("en") < 0) langs.push("en");
+    if (langs.indexOf(page) < 0) langs.push(page);
+    sel.textContent = "";
+    langs.forEach(function (l) { var o = el("option", "", displayName("language", l)); o.value = l; sel.appendChild(o); });
+    // Customers search in the local language; the page language wins where the country uses it.
+    sel.value = country.langs.indexOf(page) >= 0 ? page : country.langs[0];
+  }
+  fillCountries();
+  fillLanguages();
+  if ($("country")) $("country").addEventListener("change", fillLanguages);
+
   function fill(text, vars) { return String(text).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? String(vars[k]) : m; }); }
   function say(text, bad) { msg.textContent = text; msg.className = "status-line" + (bad ? " bad" : ""); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -177,7 +222,7 @@
     var d = String(domain || "").toLowerCase().replace(/^www\./, "");
     return !!site && (d === site || d.slice(-(site.length + 1)) === "." + site);
   }
-  function looksLikeUrl(v) { return /^https?:\/\/|^www\.|\.(de|com|at|ch|net|org|eu|info|bayern)(\/|$)/i.test(String(v).trim()); }
+  function looksLikeUrl(v) { return /^https?:\/\/|^www\.|\.(de|com|at|ch|net|org|eu|info|bayern|co|uk|us|ca|au|in|ie|nz|fr|it|es|nl|be|io|biz)(\/|$)/i.test(String(v).trim()); }
   // Mirror of the server's keyword rules: drop characters it rejects instead of failing the whole check.
   function cleanTerm(v) {
     var s = String(v || "").replace(/[\u0000-\u001f\u007f<>{}\[\]|\\^~`!@%*=;?,":]/g, " ").replace(/(^|\s)-+/g, "$1").replace(/\s+/g, " ").trim();
@@ -432,7 +477,7 @@
     var loc = Number($("country").value) || 2276;
     go.disabled = true;
     say(T.checking);
-    var lang = de ? "de" : "en";
+    var lang = ($("lang") && $("lang").value) || (de ? "de" : "en");
     try {
       var both = await Promise.all([
         sample("google-ai-mode", { keyword: query, location_code: loc, language_code: lang }),

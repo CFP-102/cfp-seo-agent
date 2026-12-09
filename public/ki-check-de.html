@@ -23,7 +23,8 @@
     <label class="field"><span>Firmenname und Ort</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="z. B. Bäckerei Huber Rosenheim"><small class="hint">So wie dein Eintrag bei Google Maps heißt – mit Ort.</small></label>
     <label class="field"><span>Deine Website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="z. B. baeckerei-huber.de"><small class="hint">Optional, aber nur damit sehen wir, ob die KI dich nennt.</small></label>
     <label class="field"><span>Wonach suchen deine Kunden?</span><input id="query" name="query" required maxlength="80" placeholder="z. B. bäckerei rosenheim"><small class="hint">So, wie Kunden fragen: z. B. „friseur rosenheim“ oder „beste pizza traunstein“. Keine Adresse, keine Website.</small></label>
-    <label class="field small"><span>Land</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option></select></label>
+    <label class="field small"><span>Land</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option><option value="2840">United States</option><option value="2826">United Kingdom</option></select></label>
+    <label class="field small"><span>Suchsprache</span><select id="lang"></select><small class="hint">In dieser Sprache suchen deine Kunden. Die KI-Antwort kommt in dieser Sprache.</small></label>
     <button class="btn primary big" type="submit" id="go">Jetzt kostenlos prüfen</button>
     <p class="status-line" id="msg" role="status" aria-live="polite"></p>
   </form>

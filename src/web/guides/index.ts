@@ -53,7 +53,7 @@ const T = {
     indexLead: "Practical guides for tradespeople, freelancers and small businesses. No jargon, just steps you can take yourself.",
     all: "All articles", more: "More articles", allLink: "All guides →", read: "Read more →", minutes: (n: number) => `${n} min read`, asOf: "Updated", tool: "Tool",
     toc: "Contents", by: "By", count: (n: number) => `${n} articles`,
-    direct: "Rather check right away?", directText: "The AI check shows in under a minute whether Google's AI Mode names your business. Free once a day, no sign-up, currently for Germany, Austria and Switzerland.",
+    direct: "Rather check right away?", directText: "The AI check shows in under a minute whether Google's AI Mode names your business. Free once a day, no sign-up, in more than 90 countries.",
     directCta: ["/ai-check", "Start the free AI check"], pricing: ["/pricing", "Plans and pricing"],
     date: (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
   },

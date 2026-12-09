@@ -1,6 +1,22 @@
 # Caddy obtains and renews the HTTPS certificate (Let's Encrypt) automatically.
 # DOMAIN comes from .env via docker-compose.
 {
+	# Everything not caught by the site's own access log (HTTP->HTTPS redirects for scanners hitting the
+	# bare IP, proxy errors such as 502 during a restart) goes to the default logger. Strip IPs and headers
+	# there too, so no log line ever holds a client address (see public/legal.html).
+	log default {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				request>headers delete
+				request>tls delete
+			}
+		}
+	}
 	servers {
 		timeouts {
 			read_header 10s

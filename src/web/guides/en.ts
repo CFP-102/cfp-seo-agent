@@ -50,7 +50,7 @@ export const GUIDES_EN: GuideArticle[] = [
 <h2>What next?</h2>
 <p>Start with whatever looked worst. Usually that's missing titles, a slow site or an incomplete Google Business Profile. Many of these fixes take less than an hour. If you'd rather not check everything by hand: the full website check in our plans tests speed, Google basics, broken links and security automatically and gives you a to-do list.</p>
 `,
-    cta: { title: "Also: a free AI check", text: "The AI check shows in under a minute whether Google's AI Mode names your business, and checks your Google profile. Free once a day, no sign-up. Currently for businesses in Germany, Austria and Switzerland.", href: "/ai-check", label: "Start the free AI check" },
+    cta: { title: "Also: a free AI check", text: "The AI check shows in under a minute whether Google's AI Mode names your business, and checks your Google profile. Free once a day, no sign-up. Works in more than 90 countries.", href: "/ai-check", label: "Start the free AI check" },
   },
   {
     id: "ai-visibility",
@@ -97,7 +97,7 @@ export const GUIDES_EN: GuideArticle[] = [
 <li>Special files sold as a miracle cure. A clean, readable website does more.</li>
 </ul>
 `,
-    cta: { title: "Does Google's AI name you yet?", text: "The AI check asks Google's AI Mode about your search term and shows whether your business is named and what your Google profile is missing. Free once a day, no sign-up. Currently for businesses in Germany, Austria and Switzerland.", href: "/ai-check", label: "Check your AI visibility for free" },
+    cta: { title: "Does Google's AI name you yet?", text: "The AI check asks Google's AI Mode about your search term and shows whether your business is named and what your Google profile is missing. Free once a day, no sign-up. Works in more than 90 countries.", href: "/ai-check", label: "Check your AI visibility for free" },
   },
   {
     id: "keyword-research",
@@ -231,7 +231,7 @@ export const GUIDES_EN: GuideArticle[] = [
 <h2>And what about AI?</h2>
 <p>More and more customers also ask ChatGPT or Google's AI to recommend a tradesperson. The good news: the steps above help there too. How to check whether an AI names you is explained in our article on <a href="/guides/ai-visibility">AI visibility</a>.</p>
 `,
-    cta: { title: "How visible is your business?", text: "The AI check shows whether Google's AI Mode names your business for a search term in your town, and what your profile is missing. Free once a day, no sign-up. Currently for businesses in Germany, Austria and Switzerland.", href: "/ai-check", label: "Check for free" },
+    cta: { title: "How visible is your business?", text: "The AI check shows whether Google's AI Mode names your business for a search term in your town, and what your profile is missing. Free once a day, no sign-up. Works in more than 90 countries.", href: "/ai-check", label: "Check for free" },
   },
   {
     id: "content-calendar",

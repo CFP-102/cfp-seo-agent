@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import locales from "../src/config/locales.json" with { type: "json" };
+import { checkLocale } from "../src/config/locales.js";
 import { crc32, deflateRawSync } from "node:zlib";
 import { PLAN_SOURCES } from "../src/config/services.js";
 import { nearestStation, simulatedKml } from "../src/services/shootLocationCheck.js";
@@ -288,5 +290,18 @@ describe("KI-Check landing page", async () => {
     expect([...js.matchAll(/sample\("([a-z-]+)"/g)].map((m) => m[1]).sort()).toEqual(["business-profile", "google-ai-mode"]);
     expect(js.match(/fetch\(/g)).toHaveLength(1);
     expect(js).toContain('key ? "/api/v1/" + id : "/api/v1/free-sample/" + id');
+  });
+
+  it("the AI check offers exactly the countries and languages the server accepts for both services", () => {
+    const js = readFileSync(new URL("../public/kicheck.js", import.meta.url), "utf8");
+    const list = /var COUNTRIES = "([^"]+)"/.exec(js)?.[1] ?? "";
+    const rows = list.split(",").map((r) => r.split(":"));
+    expect(rows.map((r) => Number(r[0])).sort()).toEqual([...locales.countries].sort());
+    expect(new Set(rows.map((r) => r[1])).size).toBe(rows.length);
+    for (const [code, iso, langs] of rows) {
+      expect(iso).toMatch(/^[A-Z]{2}$/);
+      // Every offered language, plus the fallbacks the page adds (en, de), passes the server's SERP locale check.
+      for (const lang of [...langs!.split(" "), "en", "de"]) expect(checkLocale("serp", Number(code), lang)).toBeNull();
+    }
   });
 });

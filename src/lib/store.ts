@@ -577,6 +577,12 @@ export class Store {
     return (this.db.prepare(`SELECT COALESCE(SUM(cost_usd), 0) AS s FROM upstream_spend WHERE day = ? AND data_source = 'live'`).get(day) as { s: number }).s;
   }
 
+  /** Value of one counter on one day (0 if never counted). */
+  countOn(day: string, serviceId: string, kind: string): number {
+    const row = this.db.prepare(`SELECT n FROM counters WHERE day = ? AND service_id = ? AND kind = ?`).get(day, serviceId, kind) as { n: number } | undefined;
+    return row?.n ?? 0;
+  }
+
   /** Add several counter increments in one transaction (used to flush buffered page views). */
   bumpMany(day: string, items: { serviceId: string; kind: string; n: number }[]): void {
     if (!items.length) return;

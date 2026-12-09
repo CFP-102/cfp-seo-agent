@@ -20,10 +20,11 @@
   <h1>Does Google's AI recommend you?</h1>
   <p class="lead">More and more customers don't just search Google – they ask the AI. We check for you: are you named in Google's AI answer, and is your Google profile in good shape?</p>
   <form id="check" class="checkform" novalidate>
-    <label class="field"><span>Business name and town</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="e.g. Huber Bakery Rosenheim"><small class="hint">As your listing is called on Google Maps – with the town.</small></label>
-    <label class="field"><span>Your website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="e.g. huber-bakery.com"><small class="hint">Optional, but only with it can we see whether the AI names you.</small></label>
-    <label class="field"><span>What do your customers search for?</span><input id="query" name="query" required maxlength="80" placeholder="e.g. bakery rosenheim"><small class="hint">The way customers ask: e.g. “hairdresser rosenheim” or “best pizza traunstein”. No address, no website.</small></label>
-    <label class="field small"><span>Country</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option></select></label>
+    <label class="field"><span>Business name and town</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="e.g. Miller Bakery Austin"><small class="hint">As your listing is called on Google Maps – with the town.</small></label>
+    <label class="field"><span>Your website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="e.g. millerbakery.com"><small class="hint">Optional, but only with it can we see whether the AI names you.</small></label>
+    <label class="field"><span>What do your customers search for?</span><input id="query" name="query" required maxlength="80" placeholder="e.g. bakery austin"><small class="hint">The way customers ask: e.g. “hairdresser austin” or “best pizza in leeds”. No address, no website.</small></label>
+    <label class="field small"><span>Country</span><select id="country"><option value="2276">Deutschland / Germany</option><option value="2040">Österreich / Austria</option><option value="2756">Schweiz / Switzerland</option><option value="2840">United States</option><option value="2826">United Kingdom</option></select></label>
+    <label class="field small"><span>Search language</span><select id="lang"></select><small class="hint">Customers search in this language. The AI answer comes back in it.</small></label>
     <button class="btn primary big" type="submit" id="go">Check now for free</button>
     <p class="status-line" id="msg" role="status" aria-live="polite"></p>
   </form>

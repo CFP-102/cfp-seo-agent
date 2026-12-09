@@ -35,7 +35,9 @@ export function createAlerts(deps: { env: Env; store: Store; pipeline: Pipeline;
   const clock = deps.now ?? (() => new Date());
   const sent = new Set<string>();
   let seenAttention = new Set(store.needsAttention(100).map((r) => String(r.id)));
-  let summaryDay = "";
+  // The daily summary is remembered in the database, so a restart (deploy, .env change) does not send it twice.
+  const SUMMARY = ["alerts", "daily_summary_sent"] as const;
+  const summarySent = (day: string) => store.countOn(day, ...SUMMARY) > 0;
 
   /** Sends at most once per key; returns false (and allows a retry next round) if sending failed. */
   const once = async (key: string, subject: string, text: string): Promise<boolean> => {
@@ -90,7 +92,7 @@ export function createAlerts(deps: { env: Env; store: Store; pipeline: Pipeline;
       );
     }
 
-    if (now.getUTCHours() >= 7 && summaryDay !== day) {
+    if (now.getUTCHours() >= 7 && !summarySent(day)) {
       const y = new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
       const rows = store.history(2, now)[0];
       const st = buildStatus(store, pipeline, now);
@@ -110,7 +112,7 @@ export function createAlerts(deps: { env: Env; store: Store; pipeline: Pipeline;
           `Admin: ${env.PUBLIC_BASE_URL}/admin`,
         ].join("\n"),
       );
-      if (ok) summaryDay = day;
+      if (ok) store.bumpMany(day, [{ serviceId: SUMMARY[0], kind: SUMMARY[1], n: 1 }]);
     }
   }
 

@@ -42,6 +42,22 @@ describe("e-mail alerts", () => {
     expect(mails.filter((m) => /Tagesbericht/.test(m.subject))).toHaveLength(1);
   });
 
+  it("does not send the daily summary again after a restart on the same day", async () => {
+    const { store, pipeline, env } = buildTestApp({ fetchImpl: routedUpstream([]).impl }) as any;
+    const mails: string[] = [];
+    const now = new Date();
+    now.setUTCHours(9, 0, 0, 0);
+    const send = async (subject: string) => void mails.push(subject);
+    await createAlerts({ env, store, pipeline, send, now: () => now }).check();
+    // Same database, fresh alert instance = server restarted (deploy, .env change).
+    await createAlerts({ env, store, pipeline, send, now: () => now }).check();
+    expect(mails.filter((m) => /Tagesbericht/.test(m))).toHaveLength(1);
+    // Next day it is sent again.
+    const tomorrow = new Date(now.getTime() + 24 * 3600_000);
+    await createAlerts({ env, store, pipeline, send, now: () => tomorrow }).check();
+    expect(mails.filter((m) => /Tagesbericht/.test(m))).toHaveLength(2);
+  });
+
   it("retries a mail that failed to send", async () => {
     const { store, pipeline, env } = buildTestApp({ fetchImpl: routedUpstream([]).impl }) as any;
     let fail = true;
