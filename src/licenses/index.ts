@@ -284,7 +284,7 @@ export function createLicenses(deps: LicensesDeps) {
     return {
       enabled,
       buy_url: env.DIGISTORE_BUY_URL,
-      buy_url_de: env.DIGISTORE_BUY_URL_DE,
+      buy_url_de: env.DIGISTORE_BUY_URL,
       credit_note: "1 credit = 1 US cent of the per-call list price, rounded up. Unused credits expire at the end of the paid period.",
       plans: LICENSE_PLANS.map((p: LicensePlan) => ({
         id: p.key,
@@ -297,7 +297,7 @@ export function createLicenses(deps: LicensesDeps) {
         valid_days: p.validDays,
         credits: p.credits,
         buy_url: planBuyUrl(p, env.DIGISTORE_BUY_URL),
-        buy_url_de: planBuyUrl(p, env.DIGISTORE_BUY_URL_DE, "de"),
+        buy_url_de: planBuyUrl(p, env.DIGISTORE_BUY_URL, "de"),
       })),
       services: pipeline.services
         .filter((s) => pipeline.isEnabled(s))

@@ -646,10 +646,10 @@ export function serviceConfig(id: string): ServiceConfig {
 export const CREDIT_USD = 0.01;
 export const creditsOf = (priceUsdc: string): number => Math.max(1, Math.ceil(Number(priceUsdc) / CREDIT_USD - 1e-9));
 
-/** Digistore24 products that grant licenses: the English product (US/UK/IE stores) and its German duplicate (DE store,
- * owner decision 2026-12-03). Same software, same plans; each product has its own payment plan ids. Orders for any other product are ignored. */
+/** Digistore24 subscription product (English order form). Owner decision 2026-12-09: German pages sell subscriptions through
+ * this product too; the German duplicate 782570 was never approved by Digistore and is no longer linked. Its plan ids stay
+ * valid as legacy pairs, so a license bought there would still activate. Orders for any other product are ignored. */
 export const LICENSE_PRODUCT_ID = "781603";
-export const LICENSE_PRODUCT_ID_DE = "782570";
 /**
  * Owner decision 2026-12-03: subscriptions and one-time credit packs are separate Digistore products (EN + DE each), so an
  * order form never mixes a subscription with a one-time purchase. 781603/782570 = subscriptions. Packs: 782635 (EN) and
@@ -663,7 +663,7 @@ export interface LicensePlan {
   key: string;
   /** Digistore24 payment plan id of product 781603; null = not set up in Digistore yet (cannot be bought or activated). */
   id: string | null;
-  /** Payment plan id of the same plan in the German product; null = not set up there. */
+  /** Payment plan id of the same plan in the German product; null = German pages sell the English product's plan. */
   idDe: string | null;
   /** Earlier product/plan id pairs of this plan that still activate (licenses bought before a product move). */
   legacy?: { product: string; plan: string }[];
@@ -692,10 +692,10 @@ export interface LicensePlan {
  * that have to be changed to these prices in Digistore; null = plan still to be created there.
  */
 export const LICENSE_PLANS: LicensePlan[] = [
-  { key: "starter", id: "1588688", idDe: "1590414", name: { de: "Starter", en: "Starter" }, kind: "abo", firstEur: 8.99, nextEur: 8.99, periodMonths: 1, validDays: null, credits: 220, buyUrl: null },
-  { key: "growth", id: "1588693", idDe: "1590416", name: { de: "Growth", en: "Growth" }, kind: "abo", featured: true, firstEur: 19.99, nextEur: 19.99, periodMonths: 1, validDays: null, credits: 600, buyUrl: null },
-  { key: "pro", id: "1588694", idDe: "1590417", name: { de: "Pro", en: "Pro" }, kind: "abo", firstEur: 49.99, nextEur: 49.99, periodMonths: 1, validDays: null, credits: 1800, buyUrl: null },
-  { key: "agency", id: "1589201", idDe: "1590420", name: { de: "Agentur", en: "Agency" }, kind: "abo", separate: true, firstEur: 99.99, nextEur: 99.99, periodMonths: 1, validDays: null, credits: 4000, buyUrl: null },
+  { key: "starter", id: "1588688", idDe: null, legacy: [{ product: "782570", plan: "1590414" }], name: { de: "Starter", en: "Starter" }, kind: "abo", firstEur: 8.99, nextEur: 8.99, periodMonths: 1, validDays: null, credits: 220, buyUrl: null },
+  { key: "growth", id: "1588693", idDe: null, legacy: [{ product: "782570", plan: "1590416" }], name: { de: "Growth", en: "Growth" }, kind: "abo", featured: true, firstEur: 19.99, nextEur: 19.99, periodMonths: 1, validDays: null, credits: 600, buyUrl: null },
+  { key: "pro", id: "1588694", idDe: null, legacy: [{ product: "782570", plan: "1590417" }], name: { de: "Pro", en: "Pro" }, kind: "abo", firstEur: 49.99, nextEur: 49.99, periodMonths: 1, validDays: null, credits: 1800, buyUrl: null },
+  { key: "agency", id: "1589201", idDe: null, legacy: [{ product: "782570", plan: "1590420" }], name: { de: "Agentur", en: "Agency" }, kind: "abo", separate: true, firstEur: 99.99, nextEur: 99.99, periodMonths: 1, validDays: null, credits: 4000, buyUrl: null },
   { key: "pack15", id: "1590529", idDe: "1590498", legacy: [{ product: "781603", plan: "1588691" }, { product: "782570", plan: "1590415" }], name: { de: "Paket S", en: "Pack S" }, kind: "pack", firstEur: 15, nextEur: null, periodMonths: null, validDays: 365, credits: 300, buyUrl: null },
   { key: "pack30", id: "1590530", idDe: "1590558", legacy: [{ product: "781603", plan: "1589187" }, { product: "782570", plan: "1590418" }], name: { de: "Paket M", en: "Pack M" }, kind: "pack", firstEur: 30, nextEur: null, periodMonths: null, validDays: 365, credits: 650, buyUrl: null },
   { key: "pack50", id: "1590531", idDe: "1590499", legacy: [{ product: "781603", plan: "1589188" }, { product: "782570", plan: "1590419" }], name: { de: "Paket L", en: "Pack L" }, kind: "pack", firstEur: 50, nextEur: null, periodMonths: null, validDays: 365, credits: 1200, buyUrl: null },
@@ -717,9 +717,11 @@ export const netEur = (grossEur: number) => afterFeesEur(grossEur) * (1 - LICENS
  */
 export function planBuyUrl(plan: LicensePlan, productUrl: string, lang: "de" | "en" = "en"): string {
   if (plan.buyUrl) return plan.buyUrl;
-  const id = lang === "de" ? plan.idDe : plan.id;
+  // Without a German plan id, German pages use the English product and plan (subscriptions since 2026-12-09).
+  const sell: "de" | "en" = lang === "de" && plan.idDe ? "de" : "en";
+  const id = sell === "de" ? plan.idDe : plan.id;
   if (!id) return productUrl;
-  const u = new URL(`https://www.checkout-ds24.com/product/${planProduct(plan, lang)}/`);
+  const u = new URL(`https://www.checkout-ds24.com/product/${planProduct(plan, sell)}/`);
   u.searchParams.set("plan", id);
   return u.toString();
 }
@@ -728,7 +730,7 @@ export function planBuyUrl(plan: LicensePlan, productUrl: string, lang: "de" | "
 export function planProduct(plan: LicensePlan, lang: "de" | "en"): string {
   const pack = lang === "de" ? LICENSE_PACK_PRODUCT_ID_DE : LICENSE_PACK_PRODUCT_ID;
   if (plan.kind === "pack" && pack) return pack;
-  return lang === "de" ? LICENSE_PRODUCT_ID_DE : LICENSE_PRODUCT_ID;
+  return LICENSE_PRODUCT_ID;
 }
 
 /** Every product/plan id pair that grants a license. */

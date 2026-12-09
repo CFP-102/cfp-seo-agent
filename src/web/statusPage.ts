@@ -153,20 +153,23 @@ ${siteFooter(lang, values.NAME, values.CONTACT_EMAIL)}
 }
 
 /** Shared site header (same markup as the static pages, incl. the mobile menu button handled by /nav.js). */
-function siteHeader(lang: "en" | "de", home: string, other: { href: string; label: string }): string {
+export function siteHeader(lang: "en" | "de", home: string, other: { href: string; label: string }, current?: string): string {
   const en = lang === "en";
   const links: [string, string][] = en
-    ? [["/ai-check", "AI Check"], ["/pricing", "Pricing"], ["/#services", "Services"], ["/agencies", "Agencies"], ["/partners", "Partners"]]
-    : [["/de/ki-check", "KI-Check"], ["/de/preise", "Preise"], ["/de/#services", "Dienste"], ["/de/agenturen", "Agenturen"], ["/de/partner", "Partner"]];
+    ? [["/ai-check", "AI Check"], ["/pricing", "Pricing"], ["/#services", "Services"], ["/agencies", "Agencies"], ["/guides", "Guides"], ["/partners", "Partners"]]
+    : [["/de/ki-check", "KI-Check"], ["/de/preise", "Preise"], ["/de/#services", "Dienste"], ["/de/agenturen", "Agenturen"], ["/de/ratgeber", "Ratgeber"], ["/de/partner", "Partner"]];
   return `<header class="top">
   <div class="wrap bar">
     <a class="brand" href="${home}"><img src="/logo-white.png" alt="Chiemgau Films" width="62" height="30"><span class="brandname">SEO Super Agent</span></a>
-    <nav class="mainnav" id="mainnav" aria-label="${en ? "Main" : "Hauptmenü"}">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+    <nav class="mainnav" id="mainnav" aria-label="${en ? "Main" : "Hauptmenü"}">${links.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
     <div class="actions"><a class="lang" href="${other.href}" hreflang="${other.label.toLowerCase()}" lang="${other.label.toLowerCase()}">${other.label}</a><a class="btn primary navcta" href="${en ? "/account" : "/de/konto"}">${en ? "My account" : "Mein Konto"}</a></div>
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav"><i aria-hidden="true"></i>${en ? "Menu" : "Menü"}</button>
   </div>
 </header>`;
 }
+
+/** Footer for page templates: name and e-mail stay placeholders and are filled (escaped) by the site renderer. */
+export const siteFooterTemplate = (lang: "en" | "de") => siteFooter(lang, "{{NAME}}", "{{CONTACT_EMAIL}}");
 
 /** Shared site footer (same columns as the static pages). */
 function siteFooter(lang: "en" | "de", name: string, email: string): string {
@@ -174,7 +177,7 @@ function siteFooter(lang: "en" | "de", name: string, email: string): string {
   const col = (title: string, links: [string, string][]) => `<nav aria-label="${title}"><h2>${title}</h2><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></nav>`;
   return `<footer><div class="wrap"><div class="footgrid">
   <div class="fbrand"><strong>${name}</strong><p>${en ? "SEO and AI visibility for small businesses. Servers in Germany." : "SEO- und KI-Sichtbarkeit für kleine Betriebe. Server in Deutschland."}</p><p><a href="mailto:${email}">${email}</a></p></div>
-  ${en ? col("Product", [["/ai-check", "AI Check"], ["/pricing", "Pricing"], ["/account", "My account"], ["/partners", "Partner program"]]) : col("Produkt", [["/de/ki-check", "KI-Check"], ["/de/preise", "Preise"], ["/de/konto", "Mein Konto"], ["/de/partner", "Partnerprogramm"]])}
+  ${en ? col("Product", [["/ai-check", "AI Check"], ["/guides", "Guides"], ["/pricing", "Pricing"], ["/account", "My account"], ["/partners", "Partner program"]]) : col("Produkt", [["/de/ki-check", "KI-Check"], ["/de/ratgeber", "Ratgeber"], ["/de/preise", "Preise"], ["/de/konto", "Mein Konto"], ["/de/partner", "Partnerprogramm"]])}
   ${en ? col("For professionals", [["/agencies", "Agencies"], ["/planner", "Planner"], ["/connect", "Developers and AI agents"], ["/status", "Status"]]) : col("Für Profis", [["/de/agenturen", "Agenturen"], ["/de/planer", "Planer"], ["/de/einrichten", "Entwickler und KI-Agenten"], ["/de/status", "Status"]])}
   ${en ? col("Legal", [["/legal.html#impressum", "Imprint"], ["/legal.html#datenschutz", "Privacy"], ["/legal.html#terms", "Terms"]]) : col("Rechtliches", [["/legal-de.html#impressum", "Impressum"], ["/legal-de.html#datenschutz", "Datenschutz"], ["/legal-de.html#terms", "Nutzungsbedingungen"]])}
 </div><div class="footbase"><span>${en ? "Payment and invoice via Digistore24." : "Bezahlung und Rechnung über Digistore24."}</span><span>${en ? "Operated in Germany." : "Betrieben in Deutschland."}</span></div></div></footer>`;

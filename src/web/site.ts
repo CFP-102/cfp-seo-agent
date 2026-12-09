@@ -12,9 +12,10 @@ import { renderStatusPage } from "./statusPage.js";
 import { toolNameOf } from "../services/common.js";
 import type { Pipeline } from "../services/pipeline.js";
 import type { ServiceDefinition } from "../services/types.js";
-import { afterFeesEur, creditsOf, LICENSE_MARGIN, LICENSE_PLANS, LICENSE_PRODUCT_ID, LICENSE_PRODUCT_ID_DE, LICENSE_REFUND_DAYS, planBuyUrl, serviceConfig } from "../config/services.js";
+import { afterFeesEur, creditsOf, LICENSE_MARGIN, LICENSE_PLANS, LICENSE_PRODUCT_ID, LICENSE_REFUND_DAYS, planBuyUrl, serviceConfig } from "../config/services.js";
 import type { Commerce } from "../commerce/index.js";
 import { FINANCE_DIRECTORY } from "../commerce/finance.js";
+import { GUIDE_PATHS, GUIDES, guideArticleTemplate, guideIndexTemplate, guidePaths } from "./guides/index.js";
 
 const PUBLIC_DIR = new URL("../../public/", import.meta.url);
 
@@ -130,7 +131,7 @@ export function pricingValues(env: Env, pipeline: Pipeline, lang: Lang = "de"): 
         <li>${T.or} <strong>≈ ${Math.floor(p.credits / kw)}</strong> ${T.kw}</li>
         ${p.separate ? `<li class="plan-note">${T.many}</li>` : ""}
       </ul>
-      <a class="btn${p.featured ? " primary" : ""} buy" href="${escapeHtml(planBuyUrl(p, lang === "de" ? env.DIGISTORE_BUY_URL_DE : env.DIGISTORE_BUY_URL, lang))}" rel="noopener">${p.kind === "pack" ? T.buyPack : T.buyAbo}</a>
+      <a class="btn${p.featured ? " primary" : ""} buy" href="${escapeHtml(planBuyUrl(p, env.DIGISTORE_BUY_URL, lang))}" rel="noopener">${p.kind === "pack" ? T.buyPack : T.buyAbo}</a>
     </article>`;
   const abos = LICENSE_PLANS.filter((p) => p.kind === "abo" && !p.separate);
   const cards = abos.map(card).join("\n");
@@ -145,7 +146,7 @@ export function pricingValues(env: Env, pipeline: Pipeline, lang: Lang = "de"): 
   return {
     PLAN_CARDS: cards, AGENCY_CARD: agency, PACK_CARDS: packs, PRICE_FROM: eur(from, lang),
     PACK_FROM: eur(Math.min(...LICENSE_PLANS.filter((p) => p.kind === "pack").map((p) => p.firstEur)), lang),
-    REFUND_DAYS: String(LICENSE_REFUND_DAYS), CREDIT_ROWS: rows, FULLCHECK_CREDITS: String(full), AICHECK_CREDITS: String(ai), KW_CREDITS: String(kw), BUY_URL: escapeHtml(lang === "de" ? env.DIGISTORE_BUY_URL_DE : env.DIGISTORE_BUY_URL),
+    REFUND_DAYS: String(LICENSE_REFUND_DAYS), CREDIT_ROWS: rows, FULLCHECK_CREDITS: String(full), AICHECK_CREDITS: String(ai), KW_CREDITS: String(kw), BUY_URL: escapeHtml(env.DIGISTORE_BUY_URL),
   };
 }
 
@@ -167,7 +168,7 @@ export function partnerValues(env: Env, pipeline: Pipeline, lang: Lang = "de"): 
     PARTNER_RATE: lang === "de" ? `${Math.round(rate * 100)} %` : `${Math.round(rate * 100)}%`,
     PARTNER_EXAMPLE: eur(growthYear, lang),
     PARTNER_EXAMPLE_PLAN: escapeHtml(growth.name[lang]),
-    PRODUCT_ID: lang === "de" ? LICENSE_PRODUCT_ID_DE : LICENSE_PRODUCT_ID,
+    PRODUCT_ID: LICENSE_PRODUCT_ID,
     AFFILIATE_URL: escapeHtml(env.DIGISTORE_AFFILIATE_URL),
   };
 }
@@ -276,6 +277,13 @@ export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?:
     }
   }
 
+  // Guide (blog) in English and German: overview and one page per article, built once from src/web/guides/.
+  for (const lang of ["en", "de"] as const) {
+    const base = GUIDE_PATHS[lang];
+    router.get([base, `${base}/`], page(guideIndexTemplate(lang), "html"));
+    for (const article of GUIDES[lang]) router.get(`${base}/${article.slug}`, page(guideArticleTemplate(lang, article), "html"));
+  }
+
   // Agent Commerce page (EN/DE): the finance directory. Gift card pages were removed from the site on 2026-12-01.
   const financeCards = () =>
     `<div class="grid">${FINANCE_DIRECTORY.map((e) => `<article class="card"><h3>${escapeHtml(e.name)}</h3><p>${escapeHtml(e.summary)}</p>${e.products.map((p) => `<p><strong>${escapeHtml(p.name)}</strong> · ${escapeHtml(p.regions.join(", "))}<br><span class="fine">${escapeHtml(p.pricing)}</span></p>`).join("")}<div class="meta"><span>${escapeHtml(e.payment.protocol)} · ${escapeHtml(e.payment.assets.join(", "))} · ${escapeHtml(e.payment.networks.join(", "))}</span><span>${escapeHtml(e.regulatory_note)}</span><span><a href="${escapeHtml(e.website)}" rel="nofollow noopener">${escapeHtml(e.website)}</a> · checked ${escapeHtml(e.last_checked)} · no partnership</span></div></article>`).join("")}</div>`;
@@ -290,7 +298,7 @@ export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?:
   });
 
   router.get("/sitemap.xml", (_req, res) => {
-    const paths = ["/", "/de/", "/ai-check", "/de/ki-check", "/de/preise", "/de/partner", "/pricing", "/partners", "/agencies", "/de/agenturen", "/connect", "/de/einrichten", "/quickstart.html", "/status", "/de/status", "/keyword-research", "/de/keyword-recherche", "/local-visibility", "/de/lokale-sichtbarkeit", "/content-planning", "/de/content-planung", "/content-planning-example", "/de/content-planung-beispiel", "/planner", "/de/planer", "/project-planner", "/de/projekt-planer", "/finance", "/de/finanzen"];
+    const paths = ["/", "/de/", "/ai-check", "/de/ki-check", "/de/preise", "/de/partner", "/pricing", "/partners", "/agencies", "/de/agenturen", "/connect", "/de/einrichten", "/quickstart.html", "/status", "/de/status", "/keyword-research", "/de/keyword-recherche", "/local-visibility", "/de/lokale-sichtbarkeit", "/content-planning", "/de/content-planung", "/content-planning-example", "/de/content-planung-beispiel", "/planner", "/de/planer", "/project-planner", "/de/projekt-planer", "/finance", "/de/finanzen", ...guidePaths()];
     if (!indexable) res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.setHeader("Cache-Control", "public, max-age=300");
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path => `<url><loc>${escapeHtml(env.PUBLIC_BASE_URL + path)}</loc></url>`).join("")}</urlset>`);

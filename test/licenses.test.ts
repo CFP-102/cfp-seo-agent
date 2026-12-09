@@ -415,28 +415,27 @@ describe("pricing page, dashboard and license OpenAPI", () => {
     }
     const pricing = await (await fetch(base + "/de/preise")).text();
     for (const p of LICENSE_PLANS) expect(pricing).toContain(`${p.credits.toLocaleString("de-DE")} Credits`);
-    expect(pricing).toContain("https://www.checkout-ds24.com/product/782570/");
     // Return policy shown on the sales page must match Digistore (60 days).
     expect(pricing).toContain("60 Tage Geld-zurück-Garantie");
     // One software only (Digistore: no bundle of product types); general open-data helpers are not listed on the sales page.
     expect(pricing).toContain("Eine einzige Leistung");
     for (const name of ["Weather Forecast", "ECB Exchange Rates", "EU VAT Number Check", "Public Holidays", "Open Data Catalog"]) expect(pricing).not.toContain(name);
     // Every buy button preselects its own Digistore payment plan.
-    // German pages sell the German product 782570, English pages the English product 781603 (each with its own plan ids).
-    // Subscriptions and one-time packs are separate products: 782570 (DE subscription), 782609 (DE packs).
-    for (const p of LICENSE_PLANS) expect(pricing).toContain(`https://www.checkout-ds24.com/product/${p.kind === "pack" ? "782609" : "782570"}/?plan=${p.idDe}`);
-    expect(pricing).not.toMatch(/product\/(781603|782635)/);
+    // Owner decision 2026-12-09: subscriptions are sold through the English product 781603 on German pages too (the German
+    // duplicate 782570 was never approved); one-time packs keep the German product 782609 there.
+    for (const p of LICENSE_PLANS) expect(pricing).toContain(p.kind === "pack" ? `https://www.checkout-ds24.com/product/782609/?plan=${p.idDe}` : `https://www.checkout-ds24.com/product/781603/?plan=${p.id}`);
+    expect(pricing).not.toMatch(/product\/(782570|782635)/);
     const pricingEn = await (await fetch(base + "/pricing")).text();
     for (const p of LICENSE_PLANS) expect(pricingEn).toContain(`https://www.checkout-ds24.com/product/${p.kind === "pack" ? "782635" : "781603"}/?plan=${p.id}`);
     expect(pricingEn).not.toMatch(/product\/(782570|782609)/);
   });
 
-  it("partner page: commission per plan at the 40 % maximum, partner link per language product", async () => {
+  it("partner page: commission per plan at the 40 % maximum, partner link to the subscription product", async () => {
     const { app } = setup();
     const base = await start(app);
     const html = await (await fetch(base + "/de/partner")).text();
     expect(html).toContain("40 %");
-    expect(html).toContain("https://www.checkout-ds24.com/redir/782570/DEINE-ID/");
+    expect(html).toContain("https://www.checkout-ds24.com/redir/781603/DEINE-ID/");
     expect(await (await fetch(base + "/partners")).text()).toContain("https://www.checkout-ds24.com/redir/781603/YOUR-ID/");
     // Growth 19.99 EUR: (19.99 / 1.19 - (7.9 % + 1 EUR)) * 40 % = 5.68 EUR per payment
     expect(html).toContain("5,68\u00a0€");

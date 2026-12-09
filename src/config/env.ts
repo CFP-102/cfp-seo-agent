@@ -102,8 +102,6 @@ const EnvSchema = z
     DIGISTORE_API_URL: z.string().url().startsWith("https://").default("https://www.digistore24.com/api/call"),
     /** Public order page of the license product (buy buttons). */
     DIGISTORE_BUY_URL: z.string().url().startsWith("https://").default("https://www.checkout-ds24.com/product/781603/"),
-    // German duplicate of the product (DE store); used by the German pages.
-    DIGISTORE_BUY_URL_DE: z.string().url().startsWith("https://").default("https://www.checkout-ds24.com/product/782570/"),
     /** Where partners sign up for the affiliate program (Digistore: product -> affiliate program link). */
     DIGISTORE_AFFILIATE_URL: z.string().url().startsWith("https://").default("https://www.digistore24.com/de/affiliates/"),
     /**
