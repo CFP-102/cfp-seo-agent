@@ -301,7 +301,11 @@ describe("website and discovery files", () => {
       expect(html, s.id).toContain(toolNameOf(s.id));
     }
     expect(html).toMatch(/estimates/); // AI demand badge
-    expect(html).not.toMatch(/<script(?![^>]*src=)/); // no inline scripts
+    // No inline scripts; the only allowed non-src script is the JSON-LD data block (never executed, so the CSP stays strict).
+    expect(html).not.toMatch(/<script(?![^>]*(?:src=|type="application\/ld\+json"))/);
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)];
+    expect(ld).toHaveLength(1);
+    expect(JSON.parse(ld[0]![1]!)["@graph"][0]["@type"]).toBe("WebSite");
   });
 
   it("escapes configured text and shows the test-mode note", async () => {

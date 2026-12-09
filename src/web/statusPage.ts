@@ -90,11 +90,12 @@ export function renderStatusPage(st: Status, lang: "en" | "de", values: { NAME: 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.title)} – ${values.NAME}</title>
+<meta name="description" content="${esc(t.lead)}">
 <link rel="canonical" href="${values.BASE_URL}${lang === "en" ? "/status" : "/de/status"}">
 <link rel="alternate" hreflang="en" href="${values.BASE_URL}/status">
 <link rel="alternate" hreflang="de" href="${values.BASE_URL}/de/status">
 <link rel="alternate" hreflang="x-default" href="${values.BASE_URL}/status">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/icon.png">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/style.css">
 </head>

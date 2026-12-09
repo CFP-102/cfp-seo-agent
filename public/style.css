@@ -1,11 +1,11 @@
-/* Corporate identity CFP, light edition (2026-12, rev. 2): white ground, clear edges (2px radius, 1px rules, no soft shadows), CFP orange as the only accent.
+/* Corporate identity CFP. Current look: "Soft edition" (2026-12-07, block at the end of this file); the edge edition below it is the base it overrides.
    Fonts: Akira Expanded (display) and Helvetica Neue (body). Licensed font files go to /fonts/ (see public/fonts/README.txt);
    until they are there, local installs or the fallbacks below are used. Markup and content are unchanged. */
-@font-face { font-family: "Akira Expanded"; src: local("Akira Expanded"), url(/fonts/AkiraExpanded.otf) format("opentype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "HN"; src: local("Helvetica Neue Light"), local("HelveticaNeue-Light"), url(/fonts/HelveticaNeueLight.otf) format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "HN"; src: local("Helvetica Neue"), local("HelveticaNeue"), url(/fonts/HelveticaNeueRoman.otf) format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "HN"; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"), url(/fonts/HelveticaNeueMedium.otf) format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "HN"; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), url(/fonts/HelveticaNeueBold.otf) format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Akira Expanded"; src: local("Akira Expanded"), url(/fonts/AkiraExpanded.woff2) format("woff2"), url(/fonts/AkiraExpanded.otf) format("opentype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "HN"; src: local("Helvetica Neue Light"), local("HelveticaNeue-Light"), url(/fonts/HelveticaNeueLight.woff2) format("woff2"), url(/fonts/HelveticaNeueLight.otf) format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "HN"; src: local("Helvetica Neue"), local("HelveticaNeue"), url(/fonts/HelveticaNeueRoman.woff2) format("woff2"), url(/fonts/HelveticaNeueRoman.otf) format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "HN"; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"), url(/fonts/HelveticaNeueMedium.woff2) format("woff2"), url(/fonts/HelveticaNeueMedium.otf) format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "HN"; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), url(/fonts/HelveticaNeueBold.woff2) format("woff2"), url(/fonts/HelveticaNeueBold.otf) format("opentype"); font-weight: 700; font-display: swap; }
 
 :root {
   --bg: #ffffff;
@@ -680,3 +680,194 @@ h1, h2 { overflow-wrap: break-word; }
 @media (min-width: 600px) and (max-width: 899px) { .offer-grid.three { grid-template-columns: repeat(2, 1fr); } }
 .offer-grid.pros { margin-bottom: 28px; }
 .offer-grid .card .status { margin: 0 0 10px; font-size: 14px; color: var(--mute); }
+
+/* ===== Soft edition (2026-12-07) ==========================================================
+   Look taken from the "design neu" package: white ground, warm light-grey surfaces instead of
+   rules, soft radii, pill buttons (ink, orange on hover), Helvetica Neue 500 headings instead of
+   Akira caps, dark footer with a rounded top. Markup and content are unchanged; later rules here
+   override the edge edition above. */
+:root {
+  --txt: #121416; --mute: #5f666b; --low: #6a7176;
+  --s2: #f4f3f0; --s3: #ebe9e4; --line: #e6e4df; --line-strong: #cfcdc7;
+  --or: #b04b00; --or-h: #8f3d00; --or-soft: #fdeedf;
+  --ok: #2f9e6c; --err: #d8452f;
+  --code-bg: #121416; --code-txt: #e7eaeb;
+  --radius: 22px; --radius-s: 14px;
+  --shadow-h: 0 12px 30px rgba(18, 20, 22, 0.08);
+}
+body { line-height: 1.6; }
+::selection { background: var(--or-fill); color: #111; }
+:focus-visible { outline-offset: 3px; border-radius: 6px; }
+
+/* Type: Helvetica Neue 500, tight, sentence case. Akira stays for nothing but the 404 number. */
+h1, h2 { font-family: var(--body); font-weight: 500; text-transform: none; color: var(--txt); }
+h1 { font-size: clamp(36px, 5.4vw, 66px); line-height: 1.03; letter-spacing: -0.035em; }
+h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.07; letter-spacing: -0.03em; }
+h3 { letter-spacing: -0.01em; }
+@media (max-width: 420px) { h1 { font-size: 32px; } }
+.lead { color: #41474b; line-height: 1.5; }
+
+/* Links: ink text with an orange underline; navigation-like links stay plain. */
+a { color: var(--txt); text-decoration: underline; text-decoration-color: var(--or-fill); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--or); text-decoration: underline; text-decoration-color: var(--or-fill); }
+.btn, .btn:hover, .mainnav a, .subnav a, .lang, .brand, .footgrid a, .footbase a, a.card, .menubtn, .more, .offer-grid .card h3 a { text-decoration: none; }
+.more { font-weight: 500; }
+.more:hover { color: var(--or); }
+pre a { color: #ffb37a; }
+
+code { background: var(--s2); border: 0; border-radius: 6px; padding: 2px 7px; font-size: 0.86em; }
+pre { border-radius: var(--radius-s); font-size: 13.5px; line-height: 1.65; }
+pre code { font-size: inherit; padding: 0; background: none; }
+
+/* Pills everywhere a control is round in the new design. */
+.btn, .mainnav a, .subnav a, .lang, .badge, .chips li, .progress li, .menubtn { border-radius: 999px; }
+.btn { min-height: 50px; padding: 0 26px; font: 500 16px/1 var(--body); background: transparent; color: var(--txt); border: 1px solid var(--line-strong); transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
+.btn:hover { background: var(--s2); border-color: var(--s2); color: var(--txt); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--txt); border-color: var(--txt); color: #fff; box-shadow: none; }
+.btn.primary:hover { background: var(--or-fill); border-color: var(--or-fill); color: #111; }
+.btn.navcta { min-height: 40px; padding: 0 18px; font-size: 15px; }
+.btn.small { min-height: 34px; padding: 0 14px; font-size: 13px; }
+
+/* Header: white, blurred, no rule; pills for nav and language. */
+.top { background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; }
+.bar { position: relative; }
+.mainnav { gap: 2px; }
+.mainnav a { color: #41474b; padding: 10px 13px; transition: background 0.15s, color 0.15s; }
+.mainnav a:hover { background: var(--s2); color: var(--txt); }
+.mainnav a[aria-current] { background: var(--s2); color: var(--txt); box-shadow: none; }
+.lang { background: var(--s2); border: 0; color: var(--txt); padding: 12px 14px; }
+.lang:hover { background: var(--s3); color: var(--txt); }
+.subnav { background: #fff; border-bottom: 0; }
+.subnav a { background: var(--s2); color: var(--txt); font-weight: 500; padding: 9px 14px; }
+.subnav a:hover { background: var(--s3); color: var(--txt); }
+
+/* Sections: no rules; every second section sits on a full-width warm-grey band. */
+main > section.wrap + section.wrap::before { border-top: 0; }
+main > section.wrap:nth-of-type(even)::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: var(--s2); z-index: -1; }
+main > section.wrap:nth-of-type(even) :is(.card, .steps li, .tablewrap, .way, .checkform, .plan:not(.best), details:not(.script):not(.answer)) { background: #fff; }
+.hero .fine { border-top: 0; padding-top: 0; }
+.eyebrow { display: inline-block; font: 500 14px/1 var(--body); color: var(--or); background: var(--or-soft); padding: 8px 13px; border-radius: 999px; margin: 0 0 20px; }
+.eyebrow::before { display: none; }
+.note { background: var(--or-soft); border: 0; border-radius: var(--radius-s); color: #5a2a00; }
+
+/* Steps: soft tiles with a round counter. */
+.steps { gap: 14px; }
+.steps li { background: var(--s2); border: 0; border-radius: var(--radius-s); padding: 22px; color: #41474b; font-size: 15.5px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; font: 500 15px/1 var(--body); letter-spacing: 0; color: var(--or); margin-bottom: 16px; }
+.steps li strong { font-size: 18px; margin-bottom: 6px; color: var(--txt); }
+:is(details, .fold-body) .steps li { background: #fff; }
+
+/* Cards and grids: separate soft tiles instead of shared borders. */
+.offer-grid, .examples, .plans, .ways, .grid, .audience, .plans-row, .login-grid { gap: 14px; }
+.offer-grid > *, .examples > *, .plans > *, .ways > *, .grid > *, .audience > * { margin: 0; border-radius: var(--radius); }
+.card { background: var(--s2); border: 0; border-radius: var(--radius); transition: background 0.2s, transform 0.2s, box-shadow 0.2s; }
+.card:hover, a.card:hover, .card:has(> a.more):hover { border-color: transparent; }
+.card:has(> a.more):hover, a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-h); }
+.card p { color: #41474b; }
+:is(details, .fold-body) .card { background: #fff; }
+.meta { border-top-color: rgba(18, 20, 22, 0.08); }
+.price { color: var(--or); }
+.badge { border-radius: 999px; }
+.way, .ways .way { background: var(--s2); border: 0; border-radius: var(--radius-s); }
+
+/* Pricing */
+.plans-aside .plan { margin: 0; }
+.plan { border: 0; background: var(--s2); }
+.plan.best { background: var(--txt); border: 0; outline: 0; }
+.plan.best .btn.primary { background: var(--or-fill); border-color: var(--or-fill); color: #111; }
+.plan.best .btn.primary:hover { background: #fff; border-color: #fff; color: var(--txt); }
+.plan.aside { background: var(--s2); }
+.plan-credits { border-bottom-color: rgba(18, 20, 22, 0.08); }
+.plan-credits strong, .sample-score strong { font-family: var(--body); font-weight: 500; letter-spacing: -0.03em; text-transform: none; }
+.plan-badge { border-radius: 999px; color: #111; }
+.plan-badge.soft { background: #fff; border-color: #fff; }
+.plan .tips.plain { border-top-color: rgba(18, 20, 22, 0.08); }
+.plan-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--s2); border: 0; border-radius: 26px; padding: 5px; }
+.plan-switch label, .plan-switch label + input + label, .plan-switch input + label + input + label { border: 0; border-radius: 22px; background: transparent; padding: 10px 20px; }
+.plan-switch input:checked + label { background: #fff; color: var(--txt); box-shadow: 0 2px 8px rgba(18, 20, 22, 0.08); }
+.plan-switch input:checked + label strong { color: var(--txt); }
+.plan-switch input:checked + label span { color: var(--mute); }
+
+/* Start page hero sample: a soft panel with white rows, like the chat window in the design. */
+.sample { background: var(--s2); border: 0; border-radius: 28px; padding: clamp(14px, 2vw, 22px); display: grid; gap: 8px; }
+.sample-head, .sample-score, .sample li, .sample .next { background: #fff; border: 0; border-radius: var(--radius-s); }
+.sample-head { padding: 14px 18px; }
+.sample ul { display: grid; gap: 8px; }
+.sample li { padding: 12px 16px; }
+.sample li b { border-radius: 50%; }
+.sample .next { margin: 0; background: var(--txt); color: #c9cfd2; }
+.sample .next strong { color: #fff; }
+.sample figcaption { border-top: 0; padding: 4px 6px 0; }
+.facts { border-top: 0; padding-top: 0; }
+.facts li::before { border-radius: 50%; }
+
+/* Forms */
+.field > span { color: var(--txt); }
+.field input, .field select, .field textarea { border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; }
+.checkform { background: var(--s2); border: 0; border-radius: var(--radius); }
+.login-grid .checkform, .login-grid .card.deliver { margin: 0; }
+.login-grid .card.deliver { background: var(--s2); }
+.buybox, .toolbtn, .hits, .copyline code, .copytext, .planner-page fieldset.field { border-color: var(--line); border-radius: var(--radius-s); }
+.toolbtn { background: var(--s2); border-color: transparent; }
+.toolbtn:hover { background: var(--s3); border-color: transparent; }
+.verdict, .usage-warn, .guarantee, details.answer { border-radius: var(--radius-s); }
+.score { border-color: var(--s3); }
+.scorebar, .distbar, .scorebar > span, .distbar > span { border-radius: 999px; }
+.calcell { border-radius: 8px; }
+
+/* Account tabs: segmented pill control. */
+.tabs { display: inline-flex; gap: 4px; background: var(--s2); border: 0; border-radius: 999px; padding: 5px; }
+.tab { border: 0; border-radius: 999px; min-height: 40px; padding: 0 18px; color: #41474b; }
+.tab:hover { color: var(--txt); }
+.tab[aria-selected="true"] { background: #fff; color: var(--txt); box-shadow: 0 2px 8px rgba(18, 20, 22, 0.08); }
+
+/* Tables */
+.tablewrap { background: var(--s2); border: 0; border-radius: var(--radius-s); padding: 6px 20px; }
+.tablewrap th:first-child, .tablewrap td:first-child { padding-left: 0; }
+th { border-bottom-color: var(--line); }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: transparent; }
+
+/* FAQ and folds: soft cards, round plus that turns into an orange x. */
+details { background: var(--s2); border: 0; border-radius: var(--radius-s); padding: 0 22px; margin: 0 0 8px; transition: background 0.2s; }
+details:first-of-type { border-top: 0; }
+details[open] { background: var(--s3); }
+summary { padding: 20px 0; align-items: center; font-weight: 500; }
+summary:hover { color: var(--txt); }
+summary::after, details[open] > summary::after, .fold > summary::after, .fold[open] > summary::after { content: "+"; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--txt); font-size: 20px; font-weight: 400; line-height: 1; flex: none; transition: transform 0.25s; }
+details[open] > summary::after, .fold[open] > summary::after, details.answer[open] > summary::after, details.script[open] > summary::after { transform: rotate(45deg); background: var(--or-fill); }
+details > p { margin: -4px 0 22px; color: #41474b; }
+.fold { padding: 0 clamp(18px, 2.4vw, 28px); margin-bottom: 10px; }
+.fold[open] { background: var(--s2); }
+.fold > summary { padding: 22px 0; }
+details.answer, details.script { background: transparent; padding: 0; margin: 0; }
+details.answer { border: 1px solid var(--line); padding: 10px 14px; }
+details.answer > summary, details.script > summary { padding: 0; }
+details.answer > summary::after, details.script > summary::after { width: 24px; height: 24px; font-size: 17px; background: var(--s2); }
+
+/* Legal */
+.legal h2 { border-top: 0; padding-top: 0; margin-top: 44px; font-size: clamp(22px, 2.2vw, 28px); }
+
+/* Footer: dark with a rounded top. */
+footer { background: var(--txt); color: #a4abaf; border-top: 0; border-radius: 32px 32px 0 0; padding: 72px 0 32px; margin-top: clamp(24px, 4vw, 48px); }
+.footgrid .fbrand strong, .footgrid h2 { color: #fff; }
+.footgrid .fbrand p, .footgrid ul a, .footgrid .fbrand a { color: #a4abaf; }
+.footgrid ul a:hover, .footgrid .fbrand a:hover { color: #fff; }
+.footbase { border-top-color: #2a2f32; color: #a4abaf; }
+.footbase span:first-child { color: #fff; }
+footer a { color: #a4abaf; }
+footer a:hover { color: #fff; }
+
+/* Status dots: soft ring when everything is fine. */
+.dot.ok { box-shadow: 0 0 0 4px rgba(47, 158, 108, 0.15); }
+
+@media (max-width: 980px) {
+  .menubtn { border: 0; background: var(--s2); min-height: 44px; padding: 0 16px; border-radius: 999px; }
+  .mainnav { position: absolute; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 10px; gap: 2px; border-top: 0; background: #fff; border-radius: var(--radius); box-shadow: 0 20px 50px rgba(18, 20, 22, 0.14); }
+  .mainnav a { padding: 14px 16px; font-size: 16px; border-bottom: 0; border-radius: 999px; }
+  .mainnav a[aria-current] { box-shadow: none; background: var(--s2); }
+}
+@media (max-width: 640px) { .tablewrap { padding: 4px 14px; } }
+@media print { footer { display: none; } main > section.wrap:nth-of-type(even)::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .card:has(> a.more):hover, a.card:hover { transform: none; } }

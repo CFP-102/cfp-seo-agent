@@ -21,7 +21,10 @@ export interface ChainReader {
   block(number: bigint): Promise<{ timestamp: bigint }>;
   authorizations(from: bigint, to: bigint, payer: Hex, nonce: Hex): Promise<readonly ChainLog[]>;
   receipt(hash: Hex): Promise<{ status: string; blockHash: Hex; logs: readonly ChainLog[] }>;
+  /** USDC authorizationState at a finalized block: true once the EIP-3009 nonce was used. */
+  authorizationUsed(payer: Hex, nonce: Hex, atBlock: bigint): Promise<boolean>;
 }
+const AUTHORIZATION_STATE = parseAbiItem("function authorizationState(address authorizer, bytes32 nonce) view returns (bool)");
 
 /** Fixed public chain endpoints: no wallet, signer, facilitator or DataForSEO client. */
 export function createChainReader(mode: "testnet" | "mainnet"): ChainReader {
@@ -36,6 +39,7 @@ export function createChainReader(mode: "testnet" | "mainnet"): ChainReader {
     block: (number) => client.getBlock({ blockNumber: number }),
     authorizations: (from, to, payer, nonce) => client.getLogs({ address: USDC[mode].asset, event: AUTHORIZATION_USED, args: { authorizer: payer, nonce }, fromBlock: from, toBlock: to, strict: true }),
     receipt: (hash) => client.getTransactionReceipt({ hash }),
+    authorizationUsed: (payer, nonce, atBlock) => client.readContract({ address: USDC[mode].asset as Hex, abi: [AUTHORIZATION_STATE], functionName: "authorizationState", args: [payer, nonce], blockNumber: atBlock }),
   };
 }
 
@@ -84,6 +88,13 @@ export function createReconciler(store: Store, mode: "testnet" | "mainnet", read
           // Five-minute lookback also tolerates small server/chain clock differences.
           const since = BigInt(Math.max(0, Math.floor(Date.parse(row.created_at) / 1000) - 300));
           if (head.timestamp < since) continue;
+          // After expiry an unused authorization can never settle: one contract read settles the case without
+          // scanning thousands of blocks (the public RPC rate-limits eth_getLogs). Used ones still need the log scan for the tx hash.
+          if (row.payment_valid_before && head.timestamp > BigInt(row.payment_valid_before) + 300n && !(await reader.authorizationUsed(row.payer as Hex, row.payment_nonce as Hex, head.number))) {
+            store.fail(row.id, "settlement_not_found");
+            log.info("payment not settled, authorization expired unused", { requestId: row.id });
+            continue;
+          }
           const from = row.reconciliation_cursor ? BigInt(row.reconciliation_cursor) : await firstBlock(reader, head.number, since);
           if (from > head.number) continue;
           const end = from + RECONCILIATION_BLOCK_RANGE - 1n;

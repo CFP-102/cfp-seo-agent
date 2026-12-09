@@ -708,6 +708,7 @@ function mockChain(logs: ChainLog[]): ChainReader {
     block: vi.fn(async (number: bigint) => ({ timestamp: now - 1000n + number })),
     authorizations: vi.fn(async () => logs.slice(0, 1)),
     receipt: vi.fn(async () => ({ status: "success", blockHash: logs[0]!.blockHash!, logs })),
+    authorizationUsed: vi.fn(async () => logs.length > 0),
   };
 }
 
@@ -876,6 +877,40 @@ describe("Payment ledger failure safety", () => {
       expect(store.get(row.id)).toMatchObject({ tx_hash: null, error_code: "settlement_not_found" });
       expect(store.summary("day").totals.paid).toBe(0);
       expect(store.beginRetry(row.id)).toBe(false);
+    } finally { store.close(); }
+  });
+  it("closes an expired, never-used authorization with one contract read even when log scans are rate-limited (2026-12-09)", async () => {
+    const store = new Store(":memory:");
+    try {
+      const row = uncertainPayment(store);
+      const reader = mockChain([]);
+      const now = BigInt(Math.floor(Date.now() / 1000));
+      vi.mocked(reader.head).mockResolvedValue({ number: 1600n, timestamp: now + 600n });
+      vi.mocked(reader.authorizations).mockRejectedValue(new Error("request limit reached"));
+      await createReconciler(store, "testnet", reader)();
+      expect(store.get(row.id)).toMatchObject({ tx_hash: null, status: "failed", error_code: "settlement_not_found" });
+      expect(reader.authorizationUsed).toHaveBeenCalledWith(row.payer, row.payment_nonce, 1600n);
+      expect(reader.authorizations).not.toHaveBeenCalled();
+      expect(store.reconciliationCandidates(NETWORKS.testnet)).toHaveLength(0);
+      expect(store.beginRetry(row.id)).toBe(false);
+    } finally { store.close(); }
+  });
+  it("keeps scanning for the tx when an expired authorization was used, and never reads state before expiry", async () => {
+    const store = new Store(":memory:");
+    try {
+      const row = uncertainPayment(store);
+      const reader = mockChain(paymentLogs(row));
+      await createReconciler(store, "testnet", reader)(); // head is before expiry: log scan only
+      expect(reader.authorizationUsed).not.toHaveBeenCalled();
+      const fresh = new Store(":memory:");
+      try {
+        const late = uncertainPayment(fresh);
+        const usedReader = mockChain(paymentLogs(late));
+        vi.mocked(usedReader.head).mockResolvedValue({ number: 1600n, timestamp: BigInt(Math.floor(Date.now() / 1000)) + 600n });
+        await createReconciler(fresh, "testnet", usedReader)();
+        expect(usedReader.authorizationUsed).toHaveBeenCalledTimes(1);
+        expect(fresh.get(late.id)).toMatchObject({ tx_hash: paymentLogs(late)[0]!.transactionHash, error_code: "settled_after_timeout" });
+      } finally { fresh.close(); }
     } finally { store.close(); }
   });
   it("does not accept a receipt from a different block", async () => {

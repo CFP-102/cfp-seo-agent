@@ -361,6 +361,17 @@ export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?:
     });
   }
 
-  router.use(express.static(fileURLToPath(PUBLIC_DIR), { index: false, dotfiles: "deny", maxAge: "5m", extensions: [] }));
+  router.use(
+    express.static(fileURLToPath(PUBLIC_DIR), {
+      index: false,
+      dotfiles: "deny",
+      maxAge: "5m",
+      extensions: [],
+      // Fonts never change under the same name (see public/fonts/README.txt), so browsers may keep them for a year.
+      setHeaders: (res, filePath) => {
+        if (/\/fonts\/[^/]+\.(woff2|otf)$/.test(filePath.replaceAll("\\", "/"))) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      },
+    }),
+  );
   return router;
 }

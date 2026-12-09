@@ -16,7 +16,7 @@ describe("German homepage, status page and agent cards", () => {
     expect(de).toContain('data-id="google-serp"');
     const en = await (await fetch(base + "/")).text();
     expect(en).toContain('href="/de/" hreflang="de"');
-    expect(en).toContain("Your AI-powered SEO department");
+    expect(en).toContain("SEO and AI visibility check for your business");
   });
 
   it("status page (EN/DE) and status.json show uptime and delivery success without caller data", async () => {
