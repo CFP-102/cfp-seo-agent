@@ -140,7 +140,7 @@ export function buildOpenApi({ env, pipeline, network, freeSample, giftcards }: 
               operationId: "freeSampleService",
               summary: "Free sample of one service (limited)",
               description:
-                "One free call of a single-call service priced up to 0.05 USDC, with the same JSON body as the paid route. One per service per day per client and a shared daily total; returns 429 when used up and 403 for services without a sample (packages, higher prices). See free_sample in GET /api/v1/services.",
+                "One free call of a single-call service priced up to 0.05 USDC, with the same JSON body as the paid route. A few per service per day per client (free_sample.per_client_per_day) and a shared daily total; returns 429 when used up and 403 for services without a sample (packages, higher prices). See free_sample in GET /api/v1/services.",
               tags: ["free"],
               security: [],
               parameters: [{ name: "serviceId", in: "path", required: true, schema: { type: "string" }, example: "google-serp" }],

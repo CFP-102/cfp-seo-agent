@@ -52,6 +52,7 @@ const EnvSchema = z
     WELLKNOWN_402INDEX: z.string().max(4096).default(""),
     WELLKNOWN_MCP_REGISTRY_AUTH: z.string().max(4096).default(""),
     WELLKNOWN_GLAMA: z.string().max(4096).default(""),
+    WELLKNOWN_X402LIST: z.string().max(4096).default(""),
 
     // Optional link to an independent public status page (e.g. UptimeRobot), shown on /status. Link only, nothing is embedded.
     EXTERNAL_STATUS_URL: z.union([z.string().url().startsWith("https://"), z.literal("")]).default(""),
@@ -65,6 +66,9 @@ const EnvSchema = z
     FREE_SAMPLE_DAILY_LIMIT: z.coerce.number().int().min(0).max(1000).default(0),
     // Temporary higher limit (e.g. for a launch), used until FREE_SAMPLE_BOOST_UNTIL (ISO time), then the normal limit applies again.
     FREE_SAMPLE_BOOST_LIMIT: z.coerce.number().int().min(0).max(1000).default(0),
+    // Free samples per client (IP, IPv6 /64) and service per UTC day; the boost value applies until FREE_SAMPLE_BOOST_UNTIL (0 = normal value).
+    FREE_SAMPLE_PER_CLIENT: z.coerce.number().int().min(1).max(50).default(1),
+    FREE_SAMPLE_BOOST_PER_CLIENT: z.coerce.number().int().min(0).max(50).default(0),
     FREE_SAMPLE_BOOST_UNTIL: z.union([z.string().datetime(), z.literal("")]).default(""),
     // Legacy one-keyword sample of keyword-metrics (POST /api/v1/free-sample). Off since 2026-12-01: high upstream cost, no conversions.
     FREE_SAMPLE_KEYWORD_METRICS: bool.default(false),

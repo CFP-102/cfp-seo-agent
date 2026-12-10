@@ -435,7 +435,9 @@ describe("pricing page, dashboard and license OpenAPI", () => {
     const base = await start(app);
     const html = await (await fetch(base + "/de/partner")).text();
     expect(html).toContain("40 %");
-    expect(html).toContain("https://www.checkout-ds24.com/redir/781603/DEINE-ID/");
+    // German partner links land on the German pricing page (via the German pack product 782609).
+    expect(html).toContain("https://www.checkout-ds24.com/redir/782609/DEINE-ID/");
+    expect(html).toContain("Ein Link für alles");
     expect(await (await fetch(base + "/partners")).text()).toContain("https://www.checkout-ds24.com/redir/781603/YOUR-ID/");
     // Growth 19.99 EUR: (19.99 / 1.19 - (7.9 % + 1 EUR)) * 40 % = 5.68 EUR per payment
     expect(html).toContain("5,68\u00a0€");

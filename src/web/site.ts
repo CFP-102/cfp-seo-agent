@@ -12,7 +12,7 @@ import { renderStatusPage } from "./statusPage.js";
 import { toolNameOf } from "../services/common.js";
 import type { Pipeline } from "../services/pipeline.js";
 import type { ServiceDefinition } from "../services/types.js";
-import { afterFeesEur, creditsOf, LICENSE_MARGIN, LICENSE_PLANS, LICENSE_PRODUCT_ID, LICENSE_REFUND_DAYS, planBuyUrl, serviceConfig } from "../config/services.js";
+import { afterFeesEur, creditsOf, LICENSE_MARGIN, LICENSE_PACK_PRODUCT_ID_DE, LICENSE_PLANS, LICENSE_PRODUCT_ID, LICENSE_REFUND_DAYS, planBuyUrl, serviceConfig } from "../config/services.js";
 import type { Commerce } from "../commerce/index.js";
 import { FINANCE_DIRECTORY } from "../commerce/finance.js";
 import { GUIDE_PATHS, GUIDES, guideArticleTemplate, guideIndexTemplate, guidePaths } from "./guides/index.js";
@@ -168,13 +168,14 @@ export function partnerValues(env: Env, pipeline: Pipeline, lang: Lang = "de"): 
     PARTNER_RATE: lang === "de" ? `${Math.round(rate * 100)} %` : `${Math.round(rate * 100)}%`,
     PARTNER_EXAMPLE: eur(growthYear, lang),
     PARTNER_EXAMPLE_PLAN: escapeHtml(growth.name[lang]),
-    PRODUCT_ID: LICENSE_PRODUCT_ID,
+    // German partner links land on the German pricing page (via the German pack product); the commission covers both products.
+    PRODUCT_ID: lang === "de" && LICENSE_PACK_PRODUCT_ID_DE ? LICENSE_PACK_PRODUCT_ID_DE : LICENSE_PRODUCT_ID,
     AFFILIATE_URL: escapeHtml(env.DIGISTORE_AFFILIATE_URL),
   };
 }
 
 /** Website, llms.txt, OpenAPI document and the optional /.well-known/x402 compatibility file. */
-export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?: string; freeSample?: boolean; freeSampleEligible?: string[]; store?: Store; fetchImpl?: typeof fetch; commerce?: Commerce }): Router {
+export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?: string; freeSample?: boolean; freeSampleEligible?: string[]; freeChecksPerDay?: () => number; store?: Store; fetchImpl?: typeof fetch; commerce?: Commerce }): Router {
   const { env, pipeline, network } = deps;
   const router = express.Router();
   const read = (name: string) => readFileSync(new URL(name, PUBLIC_DIR), "utf8");
@@ -212,8 +213,10 @@ export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?:
   router.get("/quickstart.html", page(templates.guide, "html"));
   router.get(["/connect", "/connect-en.html"], page(read("connect-en.html"), "html"));
   // Simple landing page (TikTok/link-in-bio target): AI answer + Google profile via the free samples.
-  router.get(["/ai-check", "/ki-check-en.html"], page(read("ki-check-en.html"), "html"));
-  router.get(["/de/ki-check", "/ki-check", "/ki-check-de.html"], page(read("ki-check-de.html"), "html"));
+  // The free-check count follows the live sample limit (it drops automatically when the boost ends).
+  const freeChecks = () => ({ FREE_CHECKS: String(deps.freeChecksPerDay?.() ?? 1) });
+  router.get(["/ai-check", "/ki-check-en.html"], page(read("ki-check-en.html"), "html", freeChecks));
+  router.get(["/de/ki-check", "/ki-check", "/ki-check-de.html"], page(read("ki-check-de.html"), "html", freeChecks));
   router.get(["/de/einrichten", "/connect-de.html"], page(read("connect-de.html"), "html"));
   // Prepaid licenses (Digistore24): pricing page and the customer dashboard (German first; customers buy in EUR).
   router.get(["/de/preise", "/preise", "/preise-de.html"], page(read("preise-de.html"), "html", () => pricingValues(env, pipeline), "sales"));
@@ -360,6 +363,7 @@ export function createSiteRouter(deps: { env: Env; pipeline: Pipeline; network?:
     ["/.well-known/402index-verify.txt", env.WELLKNOWN_402INDEX, "text/plain; charset=utf-8"],
     ["/.well-known/mcp-registry-auth", env.WELLKNOWN_MCP_REGISTRY_AUTH, "text/plain; charset=utf-8"],
     ["/.well-known/glama.json", env.WELLKNOWN_GLAMA, "application/json; charset=utf-8"],
+    ["/.well-known/x402list.txt", env.WELLKNOWN_X402LIST, "text/plain; charset=utf-8"],
   ];
   for (const [path, value, type] of verification) {
     if (!value) continue;

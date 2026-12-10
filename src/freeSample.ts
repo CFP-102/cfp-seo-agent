@@ -11,7 +11,7 @@ import type { ServiceDefinition } from "./services/types.js";
  *  - POST /api/v1/free-sample: ONE keyword of the keyword-metrics service (legacy route)
  *  - POST /api/v1/free-sample/{service-id}: one call of any single-call service priced up to FREE_SAMPLE_MAX_PRICE_USDC
  * Abuse limits (all in memory, never persisted):
- *  - 1 sample per client and service per UTC day (IPv6 clients are keyed by /64, so rotating addresses inside a prefix does not help)
+ *  - `perClient` samples (default 1) per client and service per UTC day (IPv6 clients are keyed by /64, so rotating addresses inside a prefix does not help)
  *  - one global daily cap on real (non-cached) upstream calls, shared by all samples
  *  - samples only ever use the normal cost guard (daily/monthly DataForSEO budget, upstream rate), and are booked in the ledger
  *  - concurrent requests from one client cannot slip through twice (in-flight marker)
@@ -30,8 +30,10 @@ export interface FreeSampleDeps {
   store: Store;
   /** 0 = feature off. Real upstream calls per UTC day, in total. */
   dailyLimit: number;
-  /** Optional temporary limit that applies while `now < boostUntil`. */
-  boost?: { limit: number; until: Date };
+  /** Samples per client and service per UTC day (default 1). */
+  perClient?: number;
+  /** Optional temporary limits that apply while `now < until`; 0 keeps the normal value. */
+  boost?: { limit: number; perClient?: number; until: Date };
   /** Legacy one-keyword keyword-metrics sample on POST /api/v1/free-sample (off by default). */
   legacyKeyword?: boolean;
   now?: () => Date;
@@ -47,9 +49,11 @@ export const MAX_FAILED_SAMPLES_PER_CLIENT = 3;
 export function createFreeSample(deps: FreeSampleDeps) {
   const { pipeline, store } = deps;
   const clock = deps.now ?? (() => new Date());
-  const limit = () => (deps.boost && deps.boost.limit > 0 && clock() < deps.boost.until ? deps.boost.limit : deps.dailyLimit);
+  const boosted = () => Boolean(deps.boost) && clock() < deps.boost!.until;
+  const limit = () => (boosted() && deps.boost!.limit > 0 ? deps.boost!.limit : deps.dailyLimit);
+  const perClient = () => Math.max(1, boosted() && (deps.boost!.perClient ?? 0) > 0 ? deps.boost!.perClient! : (deps.perClient ?? 1));
   let day = "";
-  let used = new Set<string>();
+  let used = new Map<string, number>();
   let inflight = new Set<string>();
   let failures = new Map<string, number>();
   let upstreamToday = 0;
@@ -58,7 +62,7 @@ export function createFreeSample(deps: FreeSampleDeps) {
     const d = clock().toISOString().slice(0, 10);
     if (d !== day) {
       day = d;
-      used = new Set();
+      used = new Map();
       failures = new Map();
       upstreamToday = 0;
     }
@@ -79,9 +83,9 @@ export function createFreeSample(deps: FreeSampleDeps) {
     if ((failures.get(client) ?? 0) >= MAX_FAILED_SAMPLES_PER_CLIENT) {
       return { status: 429, body: { error: "sample_failures", message: "Too many failed samples today for this client. Try again tomorrow (UTC) or use a paid call." } };
     }
-    if (used.has(key)) {
+    if ((used.get(key) ?? 0) >= perClient()) {
       store.bump(svc.id, "free_sample_refused_client");
-      return { status: 429, body: { error: "sample_used", message: "The free sample for this service is limited to one per day per client. Paid calls are not limited this way." } };
+      return { status: 429, body: { error: "sample_used", message: `Free samples for this service are limited to ${perClient()} per day per client. Paid calls are not limited this way.` } };
     }
     if (inflight.has(key)) return { status: 429, body: { error: "sample_in_progress", message: "A sample for this client is already running." } };
     const cached = prep.prepared.cached;
@@ -103,11 +107,11 @@ export function createFreeSample(deps: FreeSampleDeps) {
       const claim = pipeline.claim(prep.prepared, null)!;
       const out = await pipeline.runClaimed(prep.prepared, claim.requestId, claim.resultToken, { paid: false, via: "rest" });
       if (out.status === 200) {
-        used.add(key);
+        used.set(key, (used.get(key) ?? 0) + 1);
         store.bump(svc.id, "free_sample");
         // No result_token (no redelivery for free calls) and no `cached` flag (it would reveal other callers' queries).
         const { result_token: _t, cached: _c, ...rest } = out.body;
-        return { status: 200, body: { ...rest, sample: true, sample_notice: "Free sample: one per service per day per client. Buy more with a paid call." } };
+        return { status: 200, body: { ...rest, sample: true, sample_notice: `Free sample: ${perClient()} per service per day per client. Buy more with a paid call.` } };
       }
       failures.set(client, (failures.get(client) ?? 0) + 1);
       // Give the cap slot back only if the failed call cost nothing upstream.
@@ -124,12 +128,14 @@ export function createFreeSample(deps: FreeSampleDeps) {
   return {
     enabled: () => on() && (!deps.legacyKeyword || (Boolean(service()) && pipeline.isEnabled(service()!))),
     legacyKeyword: () => Boolean(deps.legacyKeyword),
+    /** Samples per client and service today (shown on the AI check page). */
+    perClient,
     /** For the public catalog. */
     info: () => (
       roll(),
       {
         ...(deps.legacyKeyword ? { path: "/api/v1/free-sample", service: FREE_SAMPLE_SERVICE_ID } : {}),
-        per_client_per_day: 1,
+        per_client_per_day: perClient(),
         per_service_path: "/api/v1/free-sample/{service-id}",
         per_service_max_price_usdc: String(FREE_SAMPLE_MAX_PRICE_USDC),
         per_service_eligible: eligibleIds(),
@@ -155,7 +161,7 @@ export function createFreeSample(deps: FreeSampleDeps) {
       return sample(svc, ip, { keywords: [parsed.data.keyword], location_code: parsed.data.location_code, language_code: parsed.data.language_code }, FREE_SAMPLE_SERVICE_ID);
     },
 
-    /** One free call per service per client per day, with the service's normal input; only cheap single-call services. */
+    /** `perClient` free calls per service per client per day, with the service's normal input; only cheap single-call services. */
     async runService(ip: string | undefined, serviceId: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> {
       const svc = pipeline.services.find((s) => s.id === serviceId);
       if (!svc || !on()) return { status: 404, body: { error: "not_found" } };

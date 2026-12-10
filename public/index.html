@@ -112,7 +112,7 @@
         <li><strong>Pay.</strong> Your <a href="https://github.com/x402-foundation/x402" rel="noopener">x402</a> client signs a USDC authorization. No gas fee, no account.</li>
         <li><strong>Receive.</strong> Payment settles first, then the data is fetched exactly once and delivered with a receipt.</li>
       </ol>
-      <p class="fine">Inputs are validated <em>before</em> a price is quoted. One free sample per service and day. Resending the same payment returns the stored result, never a second charge. Business use only (B2B); a paid call accepts the <a href="/legal.html#terms">terms</a>.</p>
+      <p class="fine">Inputs are validated <em>before</em> a price is quoted. Free samples per service every day. Resending the same payment returns the stored result, never a second charge. Business use only (B2B); a paid call accepts the <a href="/legal.html#terms">terms</a>.</p>
       <p>Machine-readable: <a href="/openapi.json">/openapi.json</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/api/v1/services">/api/v1/services</a> · <a href="/.well-known/agent.json">Agent card</a></p>
 <pre><code>curl -X POST {{BASE_URL}}/api/v1/preflight/keyword-metrics \
   -H 'content-type: application/json' \

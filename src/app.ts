@@ -92,12 +92,13 @@ export function createApp(deps: AppDeps) {
     res.json(buildCatalog({ env, pipeline, network: deps.payments?.network, freeSample: freeSample.enabled() ? freeSample.info() : undefined, wishlist: wishlist.info() }));
   });
 
-  // Free sample: one keyword per client per day, hard daily cap (see src/freeSample.ts). Off unless FREE_SAMPLE_DAILY_LIMIT > 0.
+  // Free samples: FREE_SAMPLE_PER_CLIENT per client and service per day, hard daily cap (see src/freeSample.ts). Off unless FREE_SAMPLE_DAILY_LIMIT > 0.
   const freeSample = createFreeSample({
     pipeline,
     store,
     dailyLimit: env.FREE_SAMPLE_DAILY_LIMIT,
-    boost: env.FREE_SAMPLE_BOOST_UNTIL ? { limit: env.FREE_SAMPLE_BOOST_LIMIT, until: new Date(env.FREE_SAMPLE_BOOST_UNTIL) } : undefined,
+    perClient: env.FREE_SAMPLE_PER_CLIENT,
+    boost: env.FREE_SAMPLE_BOOST_UNTIL ? { limit: env.FREE_SAMPLE_BOOST_LIMIT, perClient: env.FREE_SAMPLE_BOOST_PER_CLIENT, until: new Date(env.FREE_SAMPLE_BOOST_UNTIL) } : undefined,
     legacyKeyword: env.FREE_SAMPLE_KEYWORD_METRICS,
   });
   app.post("/api/v1/free-sample", limiter, async (req, res) => {
@@ -251,7 +252,7 @@ export function createApp(deps: AppDeps) {
 
   app.use(pageViews.middleware);
   // Website, llms.txt, /openapi.json, /.well-known/x402 (compat) and static assets.
-  app.use(createSiteRouter({ env, pipeline, network: deps.payments?.network, freeSample: freeSample.enabled(), freeSampleEligible: freeSample.enabled() ? (freeSample.info().per_service_eligible as string[]) : [], store, commerce }));
+  app.use(createSiteRouter({ env, pipeline, network: deps.payments?.network, freeSample: freeSample.enabled(), freeSampleEligible: freeSample.enabled() ? (freeSample.info().per_service_eligible as string[]) : [], freeChecksPerDay: freeSample.perClient, store, commerce }));
 
   app.use((_req, res) => res.status(404).json({ error: "not_found" }));
   app.use((err: Error & { status?: number; statusCode?: number; type?: string }, _req: Request, res: Response, _next: express.NextFunction) => {

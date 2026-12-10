@@ -365,11 +365,11 @@ describe("website and discovery files", () => {
 
   it("serves directory verification files only when configured", async () => {
     const off = await start(buildTestApp({ fetchImpl: routedUpstream([]).impl }).app);
-    for (const f of ["402index-verify.txt", "mcp-registry-auth", "glama.json"]) expect((await fetch(`${off}/.well-known/${f}`)).status, f).toBe(404);
+    for (const f of ["402index-verify.txt", "mcp-registry-auth", "glama.json", "x402list.txt"]) expect((await fetch(`${off}/.well-known/${f}`)).status, f).toBe(404);
     const on = await start(
       buildTestApp({
         fetchImpl: routedUpstream([]).impl,
-        env: { WELLKNOWN_402INDEX: "abc123hash", WELLKNOWN_MCP_REGISTRY_AUTH: "v=MCPv1; k=ed25519; p=AAAA", WELLKNOWN_GLAMA: '{"claim":"glama_claim_x"}' },
+        env: { WELLKNOWN_402INDEX: "abc123hash", WELLKNOWN_MCP_REGISTRY_AUTH: "v=MCPv1; k=ed25519; p=AAAA", WELLKNOWN_GLAMA: '{"claim":"glama_claim_x"}', WELLKNOWN_X402LIST: "x402list-verify-abc" },
       }).app,
     );
     const a = await fetch(`${on}/.well-known/402index-verify.txt`);
@@ -379,6 +379,9 @@ describe("website and discovery files", () => {
     const g = await fetch(`${on}/.well-known/glama.json`);
     expect(g.headers.get("content-type")).toMatch(/application\/json/);
     expect(await g.json()).toEqual({ claim: "glama_claim_x" });
+    const x = await fetch(`${on}/.well-known/x402list.txt`);
+    expect(x.headers.get("content-type")).toMatch(/text\/plain/);
+    expect(await x.text()).toBe("x402list-verify-abc");
   });
 
   it("serves static assets (also from a project path with spaces) and nothing outside public/", async () => {
