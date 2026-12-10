@@ -231,7 +231,7 @@ describe("all services over x402", () => {
     const { app } = buildTestApp({ fetchImpl: up.impl, facilitator: fakeFacilitator(events) });
     const base = await start(app);
     const localized = SERVICES.filter((s) => "location_code" in (s.example as object));
-    expect(localized.map((s) => s.id).sort()).toEqual(["ai-keyword-demand", "business-profile", "competitors", "domain-overview", "google-ai-mode", "google-serp", "google-trends", "keyword-difficulty", "keyword-gap", "keyword-ideas", "keyword-metrics", "keywords-for-site", "local-business", "local-market-check", "news-search", "ranked-keywords", "traffic-estimate", "youtube-search"]);
+    expect(localized.map((s) => s.id).sort()).toEqual(["ai-keyword-demand", "business-profile", "chatgpt-answer", "competitors", "domain-overview", "google-ai-mode", "google-serp", "google-trends", "keyword-difficulty", "keyword-gap", "keyword-ideas", "keyword-metrics", "keywords-for-site", "local-business", "local-market-check", "news-search", "ranked-keywords", "traffic-estimate", "youtube-search"]);
     for (const s of localized) {
       const res = await fetch(base + s.route, post({ ...(s.example as object), location_code: 99999 }));
       expect(res.status, s.id).toBe(422);

@@ -41,6 +41,7 @@ const TAGS: Record<string, string[]> = {
   lighthouse: ["pagespeed", "lighthouse", "core-web-vitals", "performance", "seo"],
   "youtube-search": ["youtube", "video", "search", "serp", "content"],
   "google-ai-mode": ["ai-search", "google", "geo", "ai-visibility", "serp"],
+  "chatgpt-answer": ["ai-search", "chatgpt", "geo", "ai-visibility", "llm"],
   "public-holidays": ["holidays", "calendar", "germany", "austria", "switzerland"],
   "exchange-rates": ["fx", "exchange-rates", "currency", "ecb", "finance"],
   "vat-check": ["vat", "tax", "eu", "company", "b2b"],

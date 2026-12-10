@@ -11,8 +11,8 @@ import { DFS_BASE_URL, type DfsMode } from "../src/dataforseo/client.js";
 const mode = (process.env.DATAFORSEO_MODE ?? "sandbox") as DfsMode;
 const auth = "Basic " + Buffer.from(`${process.env.DATAFORSEO_LOGIN}:${process.env.DATAFORSEO_PASSWORD}`).toString("base64");
 
-async function list(path: string): Promise<Record<string, any>[]> {
-  const res = await fetch(DFS_BASE_URL[mode] + path, { headers: { Authorization: auth }, signal: AbortSignal.timeout(60_000) });
+async function list(path: string, host: string = DFS_BASE_URL[mode]): Promise<Record<string, any>[]> {
+  const res = await fetch(host + path, { headers: { Authorization: auth }, signal: AbortSignal.timeout(60_000) });
   const json = (await res.json()) as any;
   const task = json?.tasks?.[0];
   if (json?.status_code !== 20000 || task?.status_code !== 20000) throw new Error(`${path}: ${json?.status_message}`);
@@ -27,7 +27,9 @@ const pairs = (rows: Record<string, any>[]) =>
 // NOTE: the SANDBOX returns truncated dummy location lists for Google Ads and SERP (only the UK),
 // so those are not used. Labs/AI lists and all language lists are complete. Country-level
 // location codes are taken from the Labs list (94 countries; all of them exist in Google Ads/SERP).
-const [adsLang, serpLang, labs, ai, bingLang, bingLoc, trendsLang, trendsLoc] = await Promise.all([
+// The ChatGPT LLM Scraper location list is truncated in the sandbox (1 row), so it is read from the live host;
+// DataForSEO does not bill reference lists, and list() aborts if a cost is ever reported.
+const [adsLang, serpLang, labs, ai, bingLang, bingLoc, trendsLang, trendsLoc, chatgptLoc, chatgptLang] = await Promise.all([
   list("/v3/keywords_data/google_ads/languages"),
   list("/v3/serp/google/languages"),
   list("/v3/dataforseo_labs/locations_and_languages"),
@@ -36,6 +38,8 @@ const [adsLang, serpLang, labs, ai, bingLang, bingLoc, trendsLang, trendsLoc] = 
   list("/v3/serp/bing/locations"),
   list("/v3/keywords_data/google_trends/languages"),
   list("/v3/keywords_data/google_trends/locations"),
+  list("/v3/ai_optimization/chat_gpt/llm_scraper/locations", DFS_BASE_URL.live),
+  list("/v3/ai_optimization/chat_gpt/llm_scraper/languages", DFS_BASE_URL.live),
 ]);
 const countryCodes = (rows: Record<string, any>[]) => rows.filter((r) => r.location_type === "Country").map((r) => r.location_code as number).sort((a, b) => a - b);
 
@@ -52,6 +56,8 @@ const out = {
   bing_languages: codes(bingLang, "language_code"),
   trends_countries: countryCodes(trendsLoc),
   trends_languages: codes(trendsLang, "language_code"),
+  chatgpt_countries: countryCodes(chatgptLoc),
+  chatgpt_languages: codes(chatgptLang, "language_code"),
 };
 writeFileSync(new URL("../src/config/locales.json", import.meta.url), JSON.stringify(out) + "\n");
 

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kostenloser KI-Check: Nennt Googles KI deinen Betrieb? – {{NAME}}</title>
-<meta name="description" content="Kostenloser KI-Check in 20 Sekunden: Wird dein Betrieb in Googles KI-Übersicht genannt, und ist dein Google-Unternehmensprofil vollständig?">
+<title>Kostenloser KI-Check: Nennen Googles KI und ChatGPT deinen Betrieb? – {{NAME}}</title>
+<meta name="description" content="Kostenloser KI-Check: Wird dein Betrieb in Googles KI-Antwort und bei ChatGPT genannt, und ist dein Google-Unternehmensprofil vollständig?">
 <link rel="canonical" href="{{BASE_URL}}/de/ki-check"><link rel="alternate" hreflang="en" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/ai-check"><link rel="alternate" hreflang="de" href="{{BASE_URL}}/de/ki-check">
-<meta property="og:title" content="KI-Check: Empfiehlt dich Googles KI?">
-<meta property="og:image" content="{{BASE_URL}}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Kostenloser KI-Check in 20 Sekunden: Wird dein Betrieb in Googles KI-Übersicht genannt, und ist dein Google-Unternehmensprofil vollständig?"><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/de/ki-check">
+<meta property="og:title" content="KI-Check: Empfehlen dich Google und ChatGPT?">
+<meta property="og:image" content="{{BASE_URL}}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Kostenloser KI-Check: Wird dein Betrieb in Googles KI-Antwort und bei ChatGPT genannt, und ist dein Google-Unternehmensprofil vollständig?"><meta property="og:type" content="website"><meta property="og:url" content="{{BASE_URL}}/de/ki-check">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/icon.png"><link rel="stylesheet" href="/style.css"><meta name="color-scheme" content="light"></head>
 <body class="check-page"><header class="top">
   <div class="wrap bar">
@@ -16,9 +16,9 @@
 </header>
 <main>
 <section class="hero wrap check-hero">
-  <p class="eyebrow">Kostenlos · ohne Anmeldung · 20 Sekunden</p>
-  <h1>Empfiehlt dich Googles KI?</h1>
-  <p class="lead">Immer mehr Kunden fragen nicht mehr nur Google, sondern die KI. Wir prüfen für dich: Wirst du in Googles KI-Antwort genannt – und ist dein Google-Profil fit?</p>
+  <p class="eyebrow">Kostenlos · ohne Anmeldung · Google und ChatGPT</p>
+  <h1>Empfehlen dich Google und ChatGPT?</h1>
+  <p class="lead">Immer mehr Kunden fragen nicht mehr nur Google, sondern die KI. Wir prüfen für dich: Wirst du in Googles KI-Antwort und bei ChatGPT genannt – und ist dein Google-Profil fit?</p>
   <form id="check" class="checkform" novalidate>
     <label class="field"><span>Firmenname und Ort</span><input id="business" name="business" required maxlength="80" autocomplete="organization" placeholder="z. B. Bäckerei Huber Rosenheim"><small class="hint">So wie dein Eintrag bei Google Maps heißt – mit Ort.</small></label>
     <label class="field"><span>Deine Website</span><input id="website" name="website" maxlength="120" inputmode="url" autocomplete="url" placeholder="z. B. baeckerei-huber.de"><small class="hint">Optional, aber nur damit sehen wir, ob die KI dich nennt.</small></label>
@@ -31,6 +31,7 @@
   <div id="results" class="results" hidden aria-live="polite">
     <article class="card result summary" id="r-sum"></article>
     <article class="card result" id="r-ai"></article>
+    <article class="card result" id="r-gpt" hidden></article>
     <article class="card result" id="r-gbp"></article>
     <article class="card result next" id="r-next"><h3>Das war ein Schnappschuss – dein Markt bewegt sich jeden Tag</h3><p>Mit einem Paket prüfst du so oft du willst – und bekommst den ausführlichen Website-Komplettcheck mit To-do-Liste, Keywords, Konkurrenz und mehr. Im Browser oder direkt in Claude und ChatGPT.</p><ul class="tips plain"><li>KI-Check ohne Tageslimit, für mehrere Suchbegriffe</li><li>Website-Komplettcheck: Ladezeit, Google-Grundlagen, SSL, E-Mail-Schutz, Backlinks</li><li>Keywords, Konkurrenz und Google-Treffer in deiner Stadt</li></ul><div class="cta"><a class="btn primary" href="/de/preise">Pakete und Preise ansehen</a><a class="btn" href="/de/konto">Ich habe schon ein Paket</a></div></article>
   </div>
@@ -38,7 +39,7 @@
 </section>
 <section class="wrap">
   <h2>So einfach geht's</h2>
-  <ol class="steps"><li><strong>Angaben eintragen</strong>Firmenname mit Ort, deine Website und einen Suchbegriff deiner Kunden.</li><li><strong>Wir fragen Google</strong>Unser SEO-Superagent holt die Antwort von Googles KI und dein Google-Unternehmensprofil.</li><li><strong>Ergebnis lesen</strong>Du siehst sofort, ob die KI dich nennt und was in deinem Profil fehlt.</li></ol>
+  <ol class="steps"><li><strong>Angaben eintragen</strong>Firmenname mit Ort, deine Website und einen Suchbegriff deiner Kunden.</li><li><strong>Wir fragen Google und ChatGPT</strong>Unser SEO-Superagent holt die Antworten von Googles KI und ChatGPT und dein Google-Unternehmensprofil.</li><li><strong>Ergebnis lesen</strong>Du siehst, ob Google und ChatGPT dich nennen und was in deinem Profil fehlt.</li></ol>
 </section>
 <section class="wrap">
   <h2>Mehr als ein Check?</h2>

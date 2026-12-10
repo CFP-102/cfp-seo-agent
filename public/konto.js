@@ -613,6 +613,7 @@
     "lighthouse": [L("Ladezeit (Lighthouse)"), L("Google-Lighthouse-Messung für Handy oder Computer mit Noten und Verbesserungsvorschlägen.")],
     "youtube-search": [L("YouTube-Suche"), L("Top-20-Videos zu einem Begriff mit Kanal und Aufrufen.")],
     "google-ai-mode": [L("Google-KI-Antwort"), L("Was Googles KI auf eine Frage antwortet – und welche Websites sie nennt.")],
+    "chatgpt-answer": [L("ChatGPT-Antwort"), L("Was ChatGPT auf eine Kundenfrage antwortet – welche Betriebe es nennt und welche Websites es verlinkt. Dauert bis zu 2 Minuten.")],
     "domain-profile": [L("Domain-Profil"), L("Registriert seit, läuft ab am, Registrar, seit wann online (Internet-Archiv) und Wikidata-Eintrag.")],
     "us-market-size": [L("US-Marktgröße (Census)"), L("USA: Wie viele Betriebe einer Branche gibt es in einer Postleitzahl, wie viele Einwohner und welches Einkommen?")],
     "public-holidays": [L("Feiertage DE/AT/CH"), L("Gesetzliche Feiertage und Schulferien-Hinweise für die Planung.")],
@@ -623,7 +624,7 @@
     "regional-data": [L("Orte im Chiemgau"), L("Regionale Orte und Betriebe aus OpenStreetMap (Pilot).")]
   };
   var HINT_DE = {
-    keyword: L("Ein Suchbegriff, z. B. „zahnarzt rosenheim“."), keywords: L("Ein Begriff pro Zeile."), domain: L("Nur die Domain, z. B. meine-firma.de."), domains: L("Eine Domain pro Zeile."),
+    keyword: L("Ein Suchbegriff, z. B. „zahnarzt rosenheim“."), prompt: L("Eine Frage wie von Kunden, z. B. „Welchen Zahnarzt in Rosenheim empfiehlst du?“"), keywords: L("Ein Begriff pro Zeile."), domain: L("Nur die Domain, z. B. meine-firma.de."), domains: L("Eine Domain pro Zeile."),
     url: L("Vollständige Adresse mit https://"), location_code: L("Land oder Stadt als Code: 2276 = Deutschland, 2040 = Österreich, 2756 = Schweiz, 2840 = USA."),
     language_code: L("Sprachkürzel, z. B. de oder en."), zip: L("5-stellige US-Postleitzahl, z. B. 10001."), competitor: L("Domain der Konkurrenz, z. B. konkurrent.de."), device: L("Handy (mobile) oder Computer (desktop).")
   };
@@ -636,7 +637,7 @@
   };
   var LABELS = {
     zip: L("US-Postleitzahl (ZIP)"), business_type: L("Branche"),
-    keyword: L("Suchbegriff"), keywords: L("Suchbegriffe (einer pro Zeile)"), domain: L("Domain"), domains: L("Domains (eine pro Zeile)"), url: L("Adresse (URL)"), target: L("Domain"),
+    keyword: L("Suchbegriff"), prompt: L("Frage an ChatGPT"), keywords: L("Suchbegriffe (einer pro Zeile)"), domain: L("Domain"), domains: L("Domains (eine pro Zeile)"), url: L("Adresse (URL)"), target: L("Domain"),
     location_code: L("Ort/Land (Code)"), language_code: L("Sprache"), language: L("Sprache"), device: L("Gerät"), limit: L("Anzahl Ergebnisse"), depth: L("Anzahl Ergebnisse"),
     competitor: L("Konkurrenz-Domain"), competitors: L("Konkurrenz-Domains"), query: L("Suchbegriff"), country: L("Land"), link_urls: L("Zwei Links derselben Website (einer pro Zeile)"),
     time_range: L("Zeitraum"), date_from: L("Von"), date_to: L("Bis")
@@ -739,7 +740,7 @@
     city: L("Ort"), postal_code: L("PLZ"), zip: L("PLZ (ZIP)"), latitude: L("Breitengrad"), longitude: L("Längengrad"), place_id: L("Google-Place-ID"), google_cid: L("Google-CID"), is_claimed: L("Profil bestätigt"),
     total_photos: L("Fotos"), opening_hours: L("Öffnungszeiten"), open_now: L("Jetzt geöffnet"), rating_distribution: L("Bewertungsverteilung"), review_topics: L("Themen in Bewertungen"),
     monday: L("Montag"), tuesday: L("Dienstag"), wednesday: L("Mittwoch"), thursday: L("Donnerstag"), friday: L("Freitag"), saturday: L("Samstag"), sunday: L("Sonntag"), open: L("öffnet"), close: L("schließt"),
-    answer: L("Antwort"), answer_truncated: L("Antwort gekürzt"), cited_domains: L("Zitierte Websites"), mentions: L("Erwähnungen"), found: L("Gefunden"), your_domain: L("Deine Domain"),
+    answer: L("Antwort"), answer_truncated: L("Antwort gekürzt"), cited_domains: L("Zitierte Websites"), prompt: L("Frage"), model: L("Modell"), searched_domains: L("Durchsuchte Websites"), local_businesses: L("Genannte Betriebe"), brand_mentions: L("Genannte Marken"), fan_out_queries: L("Eigene Suchanfragen der KI"), mentions: L("Erwähnungen"), found: L("Gefunden"), your_domain: L("Deine Domain"),
     backlinks: L("Backlinks"), referring_domains: L("Verweisende Domains"), referring_main_domains: L("Verweisende Hauptdomains"), referring_ips: L("Verweisende IPs"), referring_subnets: L("Verweisende Subnetze"),
     referring_domains_nofollow: L("Verweisende Domains (nofollow)"), broken_backlinks: L("Kaputte Backlinks"), broken_pages: L("Kaputte Seiten"), backlinks_spam_score: L("Spam-Wert Backlinks"), target_spam_score: L("Spam-Wert Domain"),
     top_referring_countries: L("Top-Länder der Links"), top_referring_tlds: L("Top-Endungen der Links"), first_seen: L("Zuerst gesehen"), lost: L("Verloren"), new: L("Neu"),
@@ -873,7 +874,7 @@
 
   var GROUPS = [
     [L("Website prüfen"), ["page-audit", "lighthouse", "website-content", "website-check", "dns-check", "domain-profile", "domain-technologies", "backlinks-summary"]],
-    [L("Google & KI-Sichtbarkeit"), ["google-ai-mode", "business-profile", "google-serp", "local-business", "local-market-check", "news-search", "youtube-search"]],
+    [L("Google & KI-Sichtbarkeit"), ["google-ai-mode", "chatgpt-answer", "business-profile", "google-serp", "local-business", "local-market-check", "news-search", "youtube-search"]],
     [L("Keywords & Nachfrage"), ["keyword-metrics", "keyword-ideas", "keyword-difficulty", "search-intent", "ai-keyword-demand", "google-trends", "keywords-for-site"]],
     [L("Konkurrenz"), ["competitors", "domain-overview", "ranked-keywords", "keyword-gap", "traffic-estimate", "us-market-size"]],
     [L("Planung & Nachschlagen"), []]

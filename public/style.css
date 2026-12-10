@@ -316,7 +316,7 @@ details.script ul { margin: 0; padding-left: 18px; }
 .distbar { height: 8px; } .distbar > span { background: #e8a400; }
 details.answer { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 14px; background: var(--s2); }
 details.answer summary { cursor: pointer; font-weight: 600; }
-details.answer p { margin-top: 10px; }
+details.answer p { margin-top: 10px; overflow-wrap: anywhere; white-space: pre-line; }
 .tips.plain { list-style: disc; }
 @media (max-width: 520px) { .scorehead { flex-direction: column; align-items: flex-start; } }
 .result .note { color: var(--mute); font-size: 14px; line-height: 1.5; }

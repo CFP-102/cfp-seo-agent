@@ -84,7 +84,7 @@ export function siteValues(env: Env, pipeline: Pipeline, network?: string): Reco
 
 /** Services bundled by the dashboard's full website check and the KI check (credits shown on the pricing page). */
 export const FULL_CHECK_SERVICES = ["website-content", "website-check", "page-audit", "lighthouse", "lighthouse", "dns-check", "domain-profile", "domain-technologies", "backlinks-summary"];
-export const AI_CHECK_SERVICES = ["google-ai-mode", "business-profile"];
+export const AI_CHECK_SERVICES = ["google-ai-mode", "business-profile", "chatgpt-answer"];
 
 type Lang = "de" | "en";
 const eur = (n: number, lang: Lang = "de") =>

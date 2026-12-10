@@ -167,6 +167,7 @@ describe("OpenAPI 3.1", () => {
       lighthouse: "lighthouse-live.json",
       "youtube-search": "serp-youtube-organic.json",
       "google-ai-mode": "serp-google-ai-mode.json",
+      "chatgpt-answer": "ai-chatgpt-llm-scraper.json",
       "public-holidays": "onpage-content-parsing.json",
       "exchange-rates": "ecb-daily.json",
       "vat-check": "vies-check.json",

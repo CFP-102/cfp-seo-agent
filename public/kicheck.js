@@ -1,10 +1,10 @@
-// KI-Check landing page: two free samples (Google AI Mode + Google Business Profile), shown in plain words.
+// KI-Check landing page: three free samples (Google AI Mode, Google Business Profile, ChatGPT), shown in plain words.
 // No inline code (CSP script-src 'self'); all third-party text is inserted with textContent, never as HTML.
 (function () {
   "use strict";
   var de = document.documentElement.lang === "de";
   var T = de ? {
-    checking: "Wir fragen Google … das dauert etwa 20 Sekunden.",
+    checking: "Wir fragen Google und ChatGPT … das dauert etwa 20 Sekunden, ChatGPT bis zu 2 Minuten.",
     missing: "Bitte Firmenname mit Ort und einen Suchbegriff eintragen.",
     queryIsUrl: "Beim Suchbegriff bitte keine Website eintragen, sondern Wörter wie „friseur rosenheim“. Die Website gehört ins Feld darüber.",
     businessIsUrl: "Beim Firmennamen bitte den Namen mit Ort eintragen (z. B. „Salon Anna Rosenheim“), nicht die Website.",
@@ -28,10 +28,12 @@
     sumGood: "Stark! Du bist für Google und die KI gut aufgestellt.",
     sumMid: "Solide Basis – mit ein paar Schritten holst du deutlich mehr raus.",
     sumLow: "Hier verschenkst du Kunden. Die gute Nachricht: Das meiste lässt sich schnell beheben.",
-    sumNote: "Unser einfacher Richtwert aus KI-Nennung und Vollständigkeit deines Google-Profils.",
+    sumNote: "Unser einfacher Richtwert aus Nennung durch Googles KI und ChatGPT und der Vollständigkeit deines Google-Profils.",
     sumTop: "Deine wichtigsten nächsten Schritte:",
     chkAi: "Googles KI nennt dich",
     chkAiNa: "KI-Nennung (keine Website angegeben oder keine KI-Antwort)",
+    chkGpt: "ChatGPT nennt dich",
+    chkGptNa: "ChatGPT-Nennung (Antwort fehlt noch oder nicht möglich)",
     chkProfile: "Google-Profil gefunden",
     chkComplete: "Profil vollständig",
     aiTitle: "Googles KI-Antwort",
@@ -79,9 +81,24 @@
       few_photos: ["Mindestens 10 Fotos", "Aktuelle Fotos hochladen: Team, Räume, Produkte, Arbeitsbeispiele."]
     },
     lowRating: ["Bewertung ab 4,0 Sternen", "Auf Bewertungen freundlich antworten und Kritik ernst nehmen – das sehen neue Kunden."],
+    gptTitle: "Die Antwort von ChatGPT",
+    gptQuestion: "Frage an ChatGPT: „{q}“",
+    gptWait: "ChatGPT antwortet noch … das kann bis zu 2 Minuten dauern. Die anderen Ergebnisse siehst du schon.",
+    gptYes: "Ja! ChatGPT nennt dich in seiner Antwort.",
+    gptYesSource: "Ja! ChatGPT verlinkt deine Website als Quelle.",
+    gptNo: "ChatGPT nennt dich in dieser Antwort nicht.",
+    gptNone: "ChatGPT hat auf diese Frage keine verwertbare Antwort gegeben.",
+    gptNoCountry: "Für dieses Land bietet unser Datenanbieter keine ChatGPT-Abfrage an.",
+    gptFailed: "ChatGPT hat gerade nicht geantwortet. Bitte später nochmal versuchen.",
+    gptNamed: "Diese Betriebe und Marken nennt ChatGPT:",
+    gptSources: "Diese Seiten verlinkt ChatGPT:",
+    gptSearched: "Diese Seiten hat ChatGPT für die Antwort gelesen:",
+    gptAnswerNote: "KI-Text von ChatGPT, gekürzt. Er kann Fehler enthalten.",
+    gptTip: "ChatGPT sucht im Netz und stützt sich auf die verlinkten Seiten. Wer dort gut dasteht (Website, Verzeichnisse, Bewertungen), wird eher genannt.",
+    gptAsk: function (q) { return "Welche Empfehlung hast du für: " + q + "?"; },
     failed: "Dieser Teil hat gerade nicht geklappt: "
   } : {
-    checking: "Asking Google … this takes about 20 seconds.",
+    checking: "Asking Google and ChatGPT … this takes about 20 seconds, ChatGPT up to 2 minutes.",
     missing: "Please enter your business name with town and a search term.",
     queryIsUrl: "Please don't enter a website as the search term – use words like “hairdresser austin”. The website goes in the field above.",
     businessIsUrl: "Please enter your business name with town (e.g. “Salon Anna Austin”), not the website.",
@@ -105,10 +122,12 @@
     sumGood: "Strong! You are well set up for Google and its AI.",
     sumMid: "A solid base – a few steps will get you a lot more.",
     sumLow: "You are losing customers here. The good news: most of it is quick to fix.",
-    sumNote: "Our simple score from AI mention and completeness of your Google profile.",
+    sumNote: "Our simple score from mentions by Google's AI and ChatGPT and the completeness of your Google profile.",
     sumTop: "Your most important next steps:",
     chkAi: "Google's AI names you",
     chkAiNa: "AI mention (no website given or no AI answer)",
+    chkGpt: "ChatGPT names you",
+    chkGptNa: "ChatGPT mention (answer still missing or not possible)",
     chkProfile: "Google profile found",
     chkComplete: "Profile complete",
     aiTitle: "Google's AI answer",
@@ -156,6 +175,21 @@
       few_photos: ["At least 10 photos", "Upload current photos: team, premises, products, work samples."]
     },
     lowRating: ["Rating of 4.0 stars or more", "Reply kindly to reviews and take criticism seriously – new customers read this."],
+    gptTitle: "ChatGPT's answer",
+    gptQuestion: "Question to ChatGPT: “{q}”",
+    gptWait: "ChatGPT is still answering … this can take up to 2 minutes. The other results are already shown.",
+    gptYes: "Yes! ChatGPT names you in its answer.",
+    gptYesSource: "Yes! ChatGPT links your website as a source.",
+    gptNo: "ChatGPT does not name you in this answer.",
+    gptNone: "ChatGPT gave no usable answer to this question.",
+    gptNoCountry: "Our data provider offers no ChatGPT lookup for this country.",
+    gptFailed: "ChatGPT did not answer right now. Please try again later.",
+    gptNamed: "Businesses and brands ChatGPT names:",
+    gptSources: "Sites ChatGPT links to:",
+    gptSearched: "Sites ChatGPT read for this answer:",
+    gptAnswerNote: "AI text from ChatGPT, shortened. It may contain mistakes.",
+    gptTip: "ChatGPT searches the web and relies on the linked sites. Businesses that look good there (website, directories, reviews) are named more often.",
+    gptAsk: function (q) { return "What do you recommend for: " + q + "?"; },
     failed: "This part did not work right now: "
   };
 
@@ -166,6 +200,8 @@
   // Countries the server accepts for google-ai-mode and business-profile: "location_code:ISO:Google languages".
   // Must match src/config/locales.json (countries + per-country languages, only SERP languages); a test checks this.
   var COUNTRIES = "2008:AL:sq,2012:DZ:ar fr,2024:AO:pt,2031:AZ:az,2032:AR:es,2036:AU:en,2040:AT:de,2048:BH:ar,2050:BD:bn,2051:AM:hy,2056:BE:de fr nl,2068:BO:es,2070:BA:bs,2076:BR:pt,2100:BG:bg,2104:MM:en,2116:KH:en,2120:CM:fr,2124:CA:en fr,2144:LK:en,2152:CL:es,2158:TW:zh-TW,2170:CO:es,2188:CR:es,2191:HR:hr,2196:CY:el en,2203:CZ:cs,2208:DK:da,2218:EC:es,2222:SV:es,2233:EE:et,2246:FI:fi,2250:FR:fr,2276:DE:de,2288:GH:en,2300:GR:el en,2320:GT:es,2344:HK:en zh-TW,2348:HU:hu,2356:IN:en hi,2360:ID:en id,2372:IE:en,2376:IL:ar he,2380:IT:it,2384:CI:fr,2392:JP:ja,2398:KZ:ru,2400:JO:ar,2404:KE:en,2410:KR:ko,2428:LV:lv,2440:LT:lt,2458:MY:en ms,2470:MT:en,2484:MX:es,2492:MC:fr,2498:MD:ro,2504:MA:ar fr,2528:NL:nl,2554:NZ:en,2558:NI:es,2566:NG:en,2578:NO:no,2586:PK:en ur,2591:PA:es,2600:PY:es,2604:PE:es,2608:PH:en tl,2616:PL:pl,2620:PT:pt,2642:RO:ro,2682:SA:ar en,2686:SN:fr,2688:RS:sr,2702:SG:en zh-CN,2703:SK:sk,2704:VN:en vi,2705:SI:sl,2710:ZA:en,2724:ES:es,2752:SE:sv,2756:CH:de fr it,2764:TH:th,2784:AE:ar en,2788:TN:ar,2792:TR:tr,2804:UA:ru uk,2807:MK:mk,2818:EG:ar en,2826:GB:en,2840:US:en es,2854:BF:fr,2858:UY:es,2862:VE:es";
+  // Of these, the ChatGPT lookup does not cover (src/config/locales.json chatgpt_countries; a test checks this):
+  var NO_CHATGPT = ["2158", "2344", "2862"];
   var TOP = de ? ["DE", "AT", "CH"] : ["US", "GB", "CA", "AU", "IN", "IE", "NZ", "ZA"];
   var countries = COUNTRIES.split(",").map(function (row) { var p = row.split(":"); return { code: p[0], iso: p[1], langs: p[2].split(" ") }; });
   function displayName(type, code) {
@@ -281,15 +317,51 @@
     if (typeof p.rating === "number" && (p.reviews_count || 0) >= 5) items.push({ code: "low_rating", ok: p.rating >= 4, label: T.lowRating[0], tip: T.lowRating[1] });
     return { state: "found", profile: p, items: items };
   }
-  // Simple, transparent score: AI mention 40 points, profile 60 (found 15 + checklist). Unknown parts are left out, not counted as zero.
-  function score(ai, gbp) {
+  function fold(v) { return String(v || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  // Named = ChatGPT links the website, lists it as a business/brand, or the answer contains the Google profile name.
+  function words(v) { return fold(v).split(" ").filter(function (w) { return w.length >= 3; }); }
+  // A named business matches the user's business by its Google profile name, or by most of its distinctive words
+  // (words of the search term such as "bäckerei" or the town do not count, so a generic name never matches).
+  function sameBusiness(named, business, profileName, query) {
+    var nw = words(named), pw = words(profileName), qw = words(query);
+    var within = function (a, b) { return a.length > 0 && a.every(function (w) { return b.indexOf(w) >= 0; }); };
+    // Whole words only (a profile "Anna" must not match "Johanna's Café"), and at least one word beyond the search term.
+    if ((within(pw, nw) || within(nw, pw)) && nw.some(function (w) { return qw.indexOf(w) < 0; }) && pw.some(function (w) { return qw.indexOf(w) < 0; })) return true;
+    var generic = words(query), mine = words(business).concat(words(profileName));
+    var distinct = words(named).filter(function (w) { return generic.indexOf(w) < 0; });
+    if (!distinct.length) return false;
+    var hits = distinct.filter(function (w) { return mine.indexOf(w) >= 0; }).length;
+    return hits >= 1 && hits * 2 >= distinct.length;
+  }
+  function evalGpt(out, site, business, profileName, query) {
+    if (out === null) return { state: "nocountry" };
+    if (out === undefined) return { state: "pending" };
+    if (!out.ok) return { state: "error" };
+    var r = out.body.result || {};
+    if (!r.answered) return { state: "none" };
+    var sources = Array.isArray(r.sources) ? r.sources : [];
+    var named = [];
+    (r.local_businesses || []).concat(r.brand_mentions || []).forEach(function (b) { if (b && b.name && named.indexOf(b.name) < 0) named.push(b.name); });
+    var ownDomain = function (d) { return sameSite(String(d || "").replace(/^www\./, ""), site); };
+    var linked = !!site && (sources.some(function (s) { return ownDomain(s.domain); }) ||
+      (r.local_businesses || []).some(function (b) { return ownDomain(b.domain); }) ||
+      (r.brand_mentions || []).some(function (b) { return (b.domains || []).some(ownDomain); }));
+    var prof = fold(profileName), text = " " + fold(r.answer) + " ";
+    var byName = named.some(function (n) { return sameBusiness(n, business, profileName, query); }) ||
+      (prof.length >= 4 && words(prof).some(function (w) { return words(query).indexOf(w) < 0; }) && text.indexOf(" " + prof + " ") >= 0);
+    var searched = Array.isArray(r.searched_domains) ? r.searched_domains : [];
+    return { state: linked || byName ? "yes" : "no", linked: linked, named: named, sources: sources, searched: searched, answer: typeof r.answer === "string" ? r.answer : "" };
+  }
+  // Simple, transparent score: Google AI 30 points, ChatGPT 30, profile 40 (found 10 + checklist). Unknown parts are left out, not counted as zero.
+  function score(ai, gbp, gpt) {
     var got = 0, max = 0;
-    if (ai.state === "yes" || ai.state === "no") { max += 40; if (ai.state === "yes") got += 40; }
+    if (ai.state === "yes" || ai.state === "no") { max += 30; if (ai.state === "yes") got += 30; }
+    if (gpt && (gpt.state === "yes" || gpt.state === "no")) { max += 30; if (gpt.state === "yes") got += 30; }
     if (gbp.state === "found" || gbp.state === "missing") {
-      max += 60;
+      max += 40;
       if (gbp.state === "found") {
-        got += 15;
-        var per = 45 / gbp.items.length;
+        got += 10;
+        var per = 30 / gbp.items.length;
         gbp.items.forEach(function (i) { if (i.ok) got += per; });
       }
     }
@@ -304,9 +376,9 @@
     return li;
   }
 
-  function renderSummary(box, ai, gbp) {
+  function renderSummary(box, ai, gbp, gpt) {
     box.textContent = "";
-    var s = score(ai, gbp);
+    var s = score(ai, gbp, gpt);
     if (s === null) { box.hidden = true; return; }
     box.hidden = false;
     box.appendChild(el("h3", "", T.sumTitle));
@@ -332,6 +404,8 @@
     var checks = el("ul", "checklist");
     var aiKnown = ai.state === "yes" || ai.state === "no";
     checks.appendChild(checkRow(ai.state === "yes", aiKnown ? T.chkAi : T.chkAiNa, !aiKnown));
+    var gptKnown = gpt.state === "yes" || gpt.state === "no";
+    if (gpt.state !== "nocountry") checks.appendChild(checkRow(gpt.state === "yes", gptKnown ? T.chkGpt : T.chkGptNa, !gptKnown));
     if (gbp.state !== "error") {
       checks.appendChild(checkRow(gbp.state === "found", T.chkProfile));
       if (gbp.state === "found") checks.appendChild(checkRow(gbp.items.every(function (i) { return i.ok; }), T.chkComplete));
@@ -342,6 +416,7 @@
     if (gbp.state === "missing") todo.push(T.gbpNotFoundTips[1]);
     if (gbp.state === "found") gbp.items.forEach(function (i) { if (!i.ok) todo.push(i.tip); });
     if (ai.state === "no") todo.splice(Math.min(1, todo.length), 0, T.aiTips[0]);
+    if (gpt.state === "no" && ai.state !== "no") todo.splice(Math.min(1, todo.length), 0, T.gptTip);
     if (todo.length) {
       box.appendChild(el("p", "label", T.sumTop));
       box.appendChild(list(todo.slice(0, 3), "steps-todo", "ol"));
@@ -387,6 +462,61 @@
     } else if (ai.state === "yes") {
       box.appendChild(el("p", "note", T.aiKeep));
     }
+  }
+
+  // ChatGPT answers are Markdown: images, link targets, bare URLs, escapes and table rules are dropped, link texts kept.
+  function mdToText(md) {
+    return String(md)
+      .replace(/!\[[\s\S]*?\]\((?:https?:)?[^)\s]*\)/g, "")
+      .replace(/\[([a-z0-9-]+\.)+[a-z]{2,}\]\((?:https?:)?[^)\s]*\)/gi, " ")
+      .replace(/\[([^\]]*)\]\((?:https?:)?[^)\s]*\)/g, " $1")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\\([!-\/:-@\[-`{-~])/g, "$1")
+      .replace(/^[ \t]*\|?[ \t:|-]{3,}\|?[ \t]*$/gm, "")
+      .replace(/-{3,}/g, " ")
+      .replace(/[*_#>`]+/g, "")
+      .replace(/[ \t]*\|[ \t]*/g, " · ")
+      .replace(/\n{3,}/g, "\n\n");
+  }
+
+  function renderGpt(box, out, gpt, question) {
+    box.textContent = "";
+    box.hidden = false;
+    box.appendChild(el("h3", "", T.gptTitle));
+    if (gpt.state === "nocountry") { box.appendChild(el("p", "verdict warn", T.gptNoCountry)); return; }
+    box.appendChild(el("p", "query", fill(T.gptQuestion, { q: question })));
+    if (gpt.state === "pending") { box.appendChild(el("p", "verdict", T.gptWait)); return; }
+    if (gpt.state === "error") {
+      var code = out && out.body && out.body.error;
+      box.appendChild(el("p", "verdict warn", T.failed + (code && code !== "upstream_timeout" && code !== "upstream_error" && out.status ? errorText(out) : T.gptFailed)));
+      return;
+    }
+    if (gpt.state === "none") { box.appendChild(el("p", "verdict warn", T.gptNone)); return; }
+    box.appendChild(el("p", "verdict " + (gpt.state === "yes" ? "ok" : "bad"), gpt.state === "yes" ? (gpt.linked ? T.gptYesSource : T.gptYes) : T.gptNo));
+    if (gpt.answer) {
+      var d = el("details", "answer");
+      d.appendChild(el("summary", "", T.aiAnswer));
+      // Markdown from ChatGPT shown as plain text: strip link targets, images and emphasis marks (textContent only, never HTML).
+      var plain = mdToText(gpt.answer);
+      var text = plain.length > 900 ? plain.slice(0, 900).replace(/\s+\S*$/, "") + " …" : plain;
+      text.split(/\n{2,}/).slice(0, 6).forEach(function (para) { if (para.trim()) d.appendChild(el("p", "", para.trim())); });
+      d.appendChild(el("p", "note", T.gptAnswerNote));
+      box.appendChild(d);
+    }
+    if (gpt.named.length) {
+      box.appendChild(el("p", "label", T.gptNamed));
+      var chips = el("ul", "chips");
+      gpt.named.slice(0, 8).forEach(function (n) { chips.appendChild(el("li", "", n)); });
+      box.appendChild(chips);
+    }
+    var doms = [];
+    var from = gpt.sources.length ? gpt.sources.map(function (s) { return s.domain; }) : gpt.searched;
+    from.forEach(function (d) { var x = String(d || "").replace(/^www\./, ""); if (x && doms.indexOf(x) < 0) doms.push(x); });
+    if (doms.length) {
+      box.appendChild(el("p", "label", gpt.sources.length ? T.gptSources : T.gptSearched));
+      box.appendChild(list(doms.slice(0, 8), "sources", "ol"));
+    }
+    if (gpt.state === "no") box.appendChild(el("p", "note", T.gptTip));
   }
 
   function renderGbp(box, out, gbp, searched) {
@@ -478,22 +608,39 @@
     go.disabled = true;
     say(T.checking);
     var lang = ($("lang") && $("lang").value) || (de ? "de" : "en");
+    var question = T.gptAsk(query), gptBox = $("r-gpt");
+    // ChatGPT takes much longer than Google: start it at the same time, show the Google parts as soon as they are there.
+    var gptRun = !gptBox ? Promise.resolve(undefined) : NO_CHATGPT.indexOf(String(loc)) >= 0 ? Promise.resolve(null)
+      : sample("chatgpt-answer", { prompt: question, location_code: loc, language_code: lang });
     try {
       var both = await Promise.all([
         sample("google-ai-mode", { keyword: query, location_code: loc, language_code: lang }),
         sample("business-profile", { keyword: business, location_code: loc, language_code: lang })
       ]);
-      if (!both[0].ok && !both[1].ok) { say(errorText(both[0]), true); return; }
+      if (!both[0].ok && !both[1].ok) {
+        // Google failed: still show ChatGPT if it answered (its sample or credits are used either way).
+        var early = await gptRun;
+        if (!early || !early.ok) { say(errorText(both[0]), true); return; }
+      }
       var ai = evalAi(both[0], site), gbp = evalGbp(both[1]);
+      var profileName = gbp.state === "found" ? gbp.profile.name : "";
       $("results").hidden = false;
-      renderSummary($("r-sum"), ai, gbp);
+      renderSummary($("r-sum"), ai, gbp, gptBox ? { state: "pending" } : { state: "nocountry" });
       renderAi($("r-ai"), both[0], ai, query);
       renderGbp($("r-gbp"), both[1], gbp, business);
+      if (gptBox) renderGpt(gptBox, undefined, { state: "pending" }, question);
       var changed = query.toLowerCase() !== rawQuery.trim().toLowerCase().replace(/\s+/g, " ");
       var lic = (both[1].body && both[1].body.license) || (both[0].body && both[0].body.license);
       var left = lic && typeof lic.credits_left === "number" ? " " + fill(T.licLeft, { n: lic.credits_left }) : "";
       say((changed ? T.done + " " + fill(T.cleaned, { q: query }) : T.done) + left);
       $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (gptBox) {
+        // The button stays disabled until ChatGPT is done, so a second check cannot overwrite or orphan this one.
+        var out = await gptRun;
+        var gpt = evalGpt(out, site, business, profileName, query);
+        renderGpt(gptBox, out, gpt, question);
+        renderSummary($("r-sum"), ai, gbp, gpt);
+      }
     } catch (e) {
       say(T.conn, true);
     } finally {

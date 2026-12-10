@@ -36,6 +36,8 @@ export interface ServiceConfig {
   cacheTtlSeconds: number;
   /** Upstream calls per minute we allow ourselves for this endpoint (DataForSEO account-wide limits apply). */
   upstreamPerMinute: number;
+  /** Per-service upstream timeout, overriding DATAFORSEO_TIMEOUT_MS (slow endpoints). Must stay below Caddy's response_header_timeout. */
+  upstreamTimeoutMs?: number;
   /** Website grouping: "data" (default, SEO and open data) or "content" (content planning for agencies and video teams). */
   category?: ServiceCategory;
 }
@@ -156,6 +158,8 @@ export const DFS_PRICES = {
   youtubeLivePer20: 0.002,
   /** Google AI Mode SERP Live: per SERP. */
   aiModeLive: 0.004,
+  /** AI Optimization ChatGPT LLM Scraper Live (advanced): per result, same price with or without web search (checked 2026-12-09). */
+  chatgptScraperLive: 0.004,
 } as const;
 
 const labs = (items: number) => DFS_PRICES.labsPerTask + items * DFS_PRICES.labsPerItem;
@@ -252,6 +256,14 @@ export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
     enabled: true, maxInputs: 1, maxResults: 20,
     dataforseoEndpoint: "/v3/serp/google/ai_mode/live/advanced", maxUpstreamCostUsd: 0.01,
     cacheTtlSeconds: 6 * 3600, upstreamPerMinute: 30,
+  },
+  "chatgpt-answer": {
+    id: "chatgpt-answer", name: "ChatGPT Answer", route: "/api/v1/chatgpt-answer",
+    worstCaseUsd: DFS_PRICES.chatgptScraperLive, priceUsdc: "0.02", referencePriceUsdc: null,
+    enabled: true, maxInputs: 1, maxResults: 20,
+    dataforseoEndpoint: "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced", maxUpstreamCostUsd: 0.01,
+    // Answers take up to ~2 minutes upstream (live test: 14 s); allow 3 minutes so a paid call is not cut off.
+    cacheTtlSeconds: 6 * 3600, upstreamPerMinute: 20, upstreamTimeoutMs: 180_000,
   },
   "public-holidays": {
     id: "public-holidays", name: "Public Holidays DE/AT/CH", route: "/api/v1/public-holidays",

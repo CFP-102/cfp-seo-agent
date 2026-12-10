@@ -274,7 +274,8 @@ export class Pipeline {
   private async fetchSingle(service: ServiceDefinition, input: unknown) {
     if (service.executeRemote) return { costUsd: 0, result: await service.executeRemote(input, this.dataSource) };
     if (service.executeLocal) return { costUsd: 0, result: service.executeLocal(input) };
-    const { task, costUsd } = await this.deps.dfs.post(service.upstream.endpoint, service.buildRequest(input));
+    const timeoutMs = serviceConfig(service.id).upstreamTimeoutMs;
+    const { task, costUsd } = await this.deps.dfs.post(service.upstream.endpoint, service.buildRequest(input), timeoutMs ? { timeoutMs } : undefined);
     try {
       return { task, costUsd, result: service.mapResult(task, input) };
     } catch (error) {

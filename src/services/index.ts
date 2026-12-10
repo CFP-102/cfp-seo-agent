@@ -15,6 +15,7 @@ import { backlinksSummary } from "./backlinksSummary.js";
 import { lighthouse } from "./lighthouse.js";
 import { youtubeSearch } from "./youtubeSearch.js";
 import { googleAiMode } from "./googleAiMode.js";
+import { chatgptAnswer } from "./chatgptAnswer.js";
 import { publicHolidays } from "./publicHolidays.js";
 import { exchangeRates } from "./exchangeRates.js";
 import { vatCheck } from "./vatCheck.js";
@@ -43,7 +44,7 @@ import { searchIntent } from "./searchIntent.js";
 import type { ServiceDefinition } from "./types.js";
 
 /** All implemented adapters, including switched-off ones. Add a new adapter here and in src/config/services.ts. */
-export const ALL_SERVICES: ServiceDefinition[] = [keywordMetrics, keywordIdeas, googleSerp, competitors, searchIntent, aiKeywordDemand, rankedKeywords, keywordDifficulty, domainOverview, keywordGap, googleTrends, localBusiness, bingSerp, pageAudit, domainTechnologies, keywordsForSite, trafficEstimate, newsSearch, imageSearch, localMarketCheck, websiteContent, websiteChanges, regionalData, websiteCheck, dnsCheck, weatherForecast, businessProfile, backlinksSummary, lighthouse, youtubeSearch, googleAiMode, publicHolidays, exchangeRates, vatCheck, domainProfile, usMarketSize, openDataSearch, contentMonthPlan, contentPlanShift, shootDayPlan, videoProjectPlan, videoRecipes, shootLocationCheck];
+export const ALL_SERVICES: ServiceDefinition[] = [keywordMetrics, keywordIdeas, googleSerp, competitors, searchIntent, aiKeywordDemand, rankedKeywords, keywordDifficulty, domainOverview, keywordGap, googleTrends, localBusiness, bingSerp, pageAudit, domainTechnologies, keywordsForSite, trafficEstimate, newsSearch, imageSearch, localMarketCheck, websiteContent, websiteChanges, regionalData, websiteCheck, dnsCheck, weatherForecast, businessProfile, backlinksSummary, lighthouse, youtubeSearch, googleAiMode, chatgptAnswer, publicHolidays, exchangeRates, vatCheck, domainProfile, usMarketSize, openDataSearch, contentMonthPlan, contentPlanShift, shootDayPlan, videoProjectPlan, videoRecipes, shootLocationCheck];
 
 /** Services that are offered: switched-off ones (enabled: false in src/config/services.ts) get no route, MCP tool, 402 or catalog entry. */
 export const SERVICES: ServiceDefinition[] = ALL_SERVICES.filter((s) => s.enabled);

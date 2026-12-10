@@ -65,8 +65,8 @@
 		health_interval 30s
 		transport http {
 			dial_timeout 5s
-			# Allow the 120-second upstream limit plus payment/processing overhead.
-			response_header_timeout 150s
+			# Allow the slowest upstream limit (chatgpt-answer: 180 s, see services.ts) plus payment/processing overhead.
+			response_header_timeout 210s
 		}
 	}
 }

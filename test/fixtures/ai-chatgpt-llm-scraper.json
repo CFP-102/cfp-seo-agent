@@ -1,0 +1,345 @@
+{
+ "_fixture_note": "DataForSEO SANDBOX response (cost 0, dummy content) for /v3/ai_optimization/chat_gpt/llm_scraper/live/advanced, fetched 2026-12-09; search_results and images shortened. The sandbox returns no local-business or brand items; one chat_gpt_local_businesses item and one brand entity were added by hand using the field names from the DataForSEO docs.",
+ "status_code": 20000,
+ "cost": 0,
+ "tasks": [
+  {
+   "id": "12092201-2869-0629-2000-cb272f506a60",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "ai_optimization",
+    "chat_gpt",
+    "llm_scraper",
+    "live",
+    "advanced"
+   ],
+   "data": {
+    "api": "ai_optimization",
+    "function": "llm_scraper",
+    "se": "chat_gpt",
+    "keyword": "best bakery in rosenheim",
+    "location_code": 2276,
+    "language_code": "de",
+    "force_web_search": true
+   },
+   "result": [
+    {
+     "keyword": "albert einstein",
+     "location_code": 2840,
+     "language_code": "en",
+     "model": "gpt-6",
+     "check_url": "https://chatgpt.com/?prompt=albert%20einstein&hints=search",
+     "datetime": "2026-12-06 11:09:49 +00:00",
+     "markdown": "# Albert Einstein (1879–1955)\n![Philippe Halsman - Le professeur Albert Einstein:: photographie de portrait emblématique en gélatine argentique des années 1940 sur 1stDibs France](https://images.openai.com/static-rsc-4/DMks_NMy-YTD8d2C7ZP7QYdAZoNhHJHnXF1zfZMBa-CUKXLNLx6ttBZ1kvG2c5YZvZSKDrUchN1oz0ai0WU3QlPn5zqXL457qsEn8b5AyYOOKTieDC98EAw5qFCKdw4gqeTmYVVXuQaY1G9mVl3rnBmo1b2cNvb1N34kCf-tfq42lA8S28w5bfDMIwwTHMrD?purpose=fullsize)![Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET](https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize)![15 Funny Jokes About Einstein and Relativity - LetterPile](https://images.openai.com/static-rsc-4/J3L-GU5xCNGV6qyEyFLgtwRSTXbCKXLBoMJWIf5UWbj65l6AezaitQ_o3ULC2X3o7Rj2TgUNCLsqyUxsJuvW5g7It4IpTIoVyJbACNXcjCG2mXAuM2Z2By1I_pRWzWi0Ma5jtsFVuPOs-5MvHi7mLSgNONrIv4WZHjj6BFbE8QBGAwmrm-sY1McttEia58RO?purpose=fullsize)![These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos](https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize)![Roman Vishniac - Einstein at Work, 1942 at 1stDibs | einstein 1942, 1942 einstein](https://images.openai.com/static-rsc-4/iqPhgwgp7OEYG6bpFBl1SaNTJzXIO9WEh1_A3WFgaFoHaA0GFgg5A0ejYSm9RXvjhJmtVx1njyoDzyCQu_b4YPPxAW6YuvFIVWp0IszX0O7umXEoH_7JflxcsCV9qt3qokbEg4Jv_-Ev_p8sOHxSYm0tWPC2pEiTDIDcKmZLbPPIaVTYP5hdpbn96yIQHrIs?purpose=fullsize)![Albert Einstein’s House: 112 Mercer Street, Princeton | Institute for Advanced Study](https://images.openai.com/static-rsc-4/a90G9lFIFF4NFqEMW7JWRQmxsgWKs0NUwRVywzD5JotoT42CHeVO-UYBGeAWMh4mTOvO3BH4zv7K7cSolcpoStm0QiAUS7-HlJJcIfvYogUoAbifEik6mSHMI0VHuVo9TCPrXuxSFk89HgADglCtVqWTMVQSjNsgSo3hG4v4qHumDmhnrA_kpyhm_Qxy6nNw?purpose=fullsize)![File:Albert Einstein 1947.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/Zi5yxVznWjaLYuTB-89um_kRAxxUXLO8ooyRYDtubYpqjWzMiwCsajgUjO9TIpxOW351_YStiEd42BvSHJakX7L7y604lTwLw75wteMvL2EUGi7XJ-kJ0Cl8lm_miwBsdTZrwK6y66zcf4eGm3VA-HMBFSfwcvIVV-Jd3afJpc_oqQlHXa5OfmEEQgWAb77C?purpose=fullsize)![What Could Be Lost as Einstein’s Papers Go Online - WSJ](https://images.openai.com/static-rsc-4/dWpv3BKAhYhLcNbM6rk_i0gXDnVjFlmwAcxEf6_Jwc3RzJjgwVrI2xQPUsvC3PXl5MYfHx_OSdblUk-dPiYuus1q5lwioqpbOY6qx4j8zbn0hkFM2Ih5_euvAWaeW4_iibDLJCxeD3GAs8v1Po7w0V_c5ynAlp5XMIwtCLdQfYoKWuWByXz_Fw8sMXBgPkgS?purpose=fullsize)\n\n**Albert Einstein** was a German-born theoretical physicist widely regarded as one of the most influential scientists in history. He is best known for developing the theories of special and general relativity.\n\n## Quick facts\n\n| Detail | Information |\n|--------|--------|\n| Born | March 14, 1879 |\n| Birthplace | Ulm, Germany |\n| Died | April 18, 1955 |\n| Age | 76 |\n| Profession | Theoretical physicist |\n| Nobel Prize | Physics, 1921 |\n| Famous equation | E = mc² |\n\n\n## His greatest discoveries\n\n1. **Special relativity (1905)\\:** Changed our understanding of space and time.\n2. **General relativity (1915)\\:** Explained gravity as the curvature of spacetime.\n3. **E = mc²\\:** Established the equivalence of mass and energy.\n4. **Photoelectric effect\\:** Explained how light can release electrons from materials.\n5. **Brownian motion\\:** Helped establish evidence for the existence of atoms. [www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n\n## The famous equation\n\n# E = mc²\n\nEnergy equals mass multiplied by the speed of light squared.\n\n## Nobel Prize\n\nEinstein received the 1921 Nobel Prize in Physics, primarily for his explanation of the photoelectric effect, rather than relativity. [www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n\n## Learn more\n\n- [Einstein's biography – HISTORY](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)\n- [University of Zurich – Einstein's scientific work](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n- [Institute for Advanced Study – Albert Einstein](https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19)\n- [Detailed mathematical biography](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)\n\n**What would you like to explore next?**\n\n- Einstein's complete life story\n- His theory of relativity explained simply\n- His intelligence and IQ\n- His inventions and discoveries\n- His famous quotes\n- Interesting facts about Einstein",
+     "search_results": [
+      {
+       "type": "chatgpt_search_result",
+       "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+       "domain": "www.nobel.mpg.de",
+       "title": "Digital Story – Albert Einstein | MAX PLANCK GESELLSCHAFT",
+       "description": "PIONEERS OF SCIENCE  ALBERT Einstein  1879 Ulm – 1955 Princeton (USA)  1921 Nobel Prize in Physics  FOR HIS CONTRIBUTIONS TO THEORETICAL PHYSICS, IN PARTICULAR FOR HIS DISCOVERY OF THE LAW OF THE PHO...",
+       "breadcrumb": "mpg.de"
+      },
+      {
+       "type": "chatgpt_search_result",
+       "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+       "domain": "www.history.com",
+       "title": "Albert Einstein | HISTORY",
+       "description": "By: HISTORY.com Editors  Inventions & Science  ALBERT EINSTEIN  HISTORY.com Editors  Image  Lambert/Keystone/Getty Images  Published: October 27, 2009 Last Updated: May 28, 2025  The German-born phys...",
+       "breadcrumb": "history.com"
+      },
+      {
+       "type": "chatgpt_search_result",
+       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com",
+       "domain": "mathshistory.st-andrews.ac.uk",
+       "title": "Albert Einstein (1879 - 1955) - Biography - MacTutor History of Mathematics",
+       "description": "ALBERT EINSTEIN  QUICK INFO  Born 14 March 1879 Ulm, Württemberg, Germany Died 18 April 1955 Princeton, New Jersey, USA  * * *  Summary Einstein contributed more than any other scientist to the moder...",
+       "breadcrumb": "st-andrews.ac.uk"
+      },
+      {
+       "type": "chatgpt_search_result",
+       "url": "https://mathshistory.st-andrews.ac.uk/Biographies//Einstein/?utm_source=chatgpt.com",
+       "domain": "mathshistory.st-andrews.ac.uk",
+       "title": "Albert Einstein (1879 - 1955) - Biography - MacTutor History of Mathematics",
+       "description": "ALBERT EINSTEIN  QUICK INFO  Born 14 March 1879 Ulm, Württemberg, Germany Died 18 April 1955 Princeton, New Jersey, USA  * * *  Summary Einstein contributed more than any other scientist to the moder...",
+       "breadcrumb": "st-andrews.ac.uk"
+      }
+     ],
+     "sources": [
+      {
+       "type": "chat_gpt_source",
+       "title": "Digital Story – Albert Einstein",
+       "snippet": null,
+       "domain": "www.nobel.mpg.de",
+       "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+       "thumbnail": null,
+       "source_name": "MAX PLANCK GESELLSCHAFT",
+       "publication_date": null,
+       "markdown": null
+      },
+      {
+       "type": "chat_gpt_source",
+       "title": "Albert Einstein (1879 - 1955) - Biography",
+       "snippet": null,
+       "domain": "mathshistory.st-andrews.ac.uk",
+       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com",
+       "thumbnail": null,
+       "source_name": "MacTutor History of Mathematics",
+       "publication_date": null,
+       "markdown": null
+      },
+      {
+       "type": "chat_gpt_source",
+       "title": "Albert Einstein – Nobel Prize in Physics 1921 | University of Zurich",
+       "snippet": null,
+       "domain": "www.uzh.ch",
+       "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+       "thumbnail": null,
+       "source_name": "UZH",
+       "publication_date": null,
+       "markdown": null
+      },
+      {
+       "type": "chat_gpt_source",
+       "title": "Einstein's biography – HISTORY",
+       "snippet": null,
+       "domain": "www.history.com",
+       "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+       "thumbnail": null,
+       "source_name": null,
+       "publication_date": null,
+       "markdown": "[Einstein's biography – HISTORY](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)"
+      },
+      {
+       "type": "chat_gpt_source",
+       "title": "Institute for Advanced Study – Albert Einstein",
+       "snippet": null,
+       "domain": "www.ias.edu",
+       "url": "https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19",
+       "thumbnail": null,
+       "source_name": null,
+       "publication_date": null,
+       "markdown": "[Institute for Advanced Study – Albert Einstein](https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19)"
+      }
+     ],
+     "fan_out_queries": [
+      "Albert Einstein biography life scientific contributions Nobel Prize reliable sources"
+     ],
+     "brand_entities": [
+      {
+       "type": "chat_gpt_brand_entity",
+       "title": "Example Bakery",
+       "category": "Bakery",
+       "markdown": null,
+       "urls": [
+        {
+         "url": "https://example.com/",
+         "domain": "example.com"
+        }
+       ]
+      }
+     ],
+     "se_results_count": 0,
+     "item_types": [
+      "chat_gpt_text",
+      "chat_gpt_images",
+      "chat_gpt_table",
+      "chat_gpt_local_businesses"
+     ],
+     "items_count": 6,
+     "items": [
+      {
+       "type": "chat_gpt_text",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "markdown": "# Albert Einstein (1879–1955)\n",
+       "sources": null,
+       "brand_entities": null
+      },
+      {
+       "type": "chat_gpt_images",
+       "rank_group": 1,
+       "rank_absolute": 2,
+       "markdown": "![Philippe Halsman - Le professeur Albert Einstein:: photographie de portrait emblématique en gélatine argentique des années 1940 sur 1stDibs France](https://images.openai.com/static-rsc-4/DMks_NMy-YTD8d2C7ZP7QYdAZoNhHJHnXF1zfZMBa-CUKXLNLx6ttBZ1kvG2c5YZvZSKDrUchN1oz0ai0WU3QlPn5zqXL457qsEn8b5AyYOOKTieDC98EAw5qFCKdw4gqeTmYVVXuQaY1G9mVl3rnBmo1b2cNvb1N34kCf-tfq42lA8S28w5bfDMIwwTHMrD?purpose=fullsize)![Inteligentni częściej mają bałagan na biurku, zarywają noce i przeklinają? - Zdrowie Radio ZET](https://images.openai.com/static-rsc-4/kCJDVJGqFgHvtOTg4UE9cKxbBkP-kfkyGp5ouCBMUrUg4UgZsT9wRmuK1Wl0d-9kLsZd0ba-E9qNprQjpRt27zo5tk7OWCmSfXe41m1hXcTnCoTvmflqaoswUw22UPv8P1G9UUEEP4WkSi0czxqIv-WfI_9nu_mrg5Dfe15aXjnxVlMNNlCUvxtZnU01a1BY?purpose=fullsize)![15 Funny Jokes About Einstein and Relativity - LetterPile](https://images.openai.com/static-rsc-4/J3L-GU5xCNGV6qyEyFLgtwRSTXbCKXLBoMJWIf5UWbj65l6AezaitQ_o3ULC2X3o7Rj2TgUNCLsqyUxsJuvW5g7It4IpTIoVyJbACNXcjCG2mXAuM2Z2By1I_pRWzWi0Ma5jtsFVuPOs-5MvHi7mLSgNONrIv4WZHjj6BFbE8QBGAwmrm-sY1McttEia58RO?purpose=fullsize)![These Candid Photographs Capture the Daily Life of Albert Einstein, 1930s-1950s - Rare Historical Photos](https://images.openai.com/static-rsc-4/X0vL2dwxC3vcQ0E_3xSlWA48unMrN0vZ49xZgtLda1pCMCKQklxFVZhwW4EbSqK-t2osSY9V-Ts0JRnT6bgrbzCqlepj2ibgtbsDfSzaY5vjWWhWkECX0lBBKlqsnEnFcmujzOflkdBEd_Pxpf6-CgJ_VR43wuSKDc5Jj0WT8z92fTcOtX0CCWJpq_CkDcKC?purpose=fullsize)![Roman Vishniac - Einstein at Work, 1942 at 1stDibs | einstein 1942, 1942 einstein](https://images.openai.com/static-rsc-4/iqPhgwgp7OEYG6bpFBl1SaNTJzXIO9WEh1_A3WFgaFoHaA0GFgg5A0ejYSm9RXvjhJmtVx1njyoDzyCQu_b4YPPxAW6YuvFIVWp0IszX0O7umXEoH_7JflxcsCV9qt3qokbEg4Jv_-Ev_p8sOHxSYm0tWPC2pEiTDIDcKmZLbPPIaVTYP5hdpbn96yIQHrIs?purpose=fullsize)![Albert Einstein’s House: 112 Mercer Street, Princeton | Institute for Advanced Study](https://images.openai.com/static-rsc-4/a90G9lFIFF4NFqEMW7JWRQmxsgWKs0NUwRVywzD5JotoT42CHeVO-UYBGeAWMh4mTOvO3BH4zv7K7cSolcpoStm0QiAUS7-HlJJcIfvYogUoAbifEik6mSHMI0VHuVo9TCPrXuxSFk89HgADglCtVqWTMVQSjNsgSo3hG4v4qHumDmhnrA_kpyhm_Qxy6nNw?purpose=fullsize)![File:Albert Einstein 1947.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/Zi5yxVznWjaLYuTB-89um_kRAxxUXLO8ooyRYDtubYpqjWzMiwCsajgUjO9TIpxOW351_YStiEd42BvSHJakX7L7y604lTwLw75wteMvL2EUGi7XJ-kJ0Cl8lm_miwBsdTZrwK6y66zcf4eGm3VA-HMBFSfwcvIVV-Jd3afJpc_oqQlHXa5OfmEEQgWAb77C?purpose=fullsize)![What Could Be Lost as Einstein’s Papers Go Online - WSJ](https://images.openai.com/static-rsc-4/dWpv3BKAhYhLcNbM6rk_i0gXDnVjFlmwAcxEf6_Jwc3RzJjgwVrI2xQPUsvC3PXl5MYfHx_OSdblUk-dPiYuus1q5lwioqpbOY6qx4j8zbn0hkFM2Ih5_euvAWaeW4_iibDLJCxeD3GAs8v1Po7w0V_c5ynAlp5XMIwtCLdQfYoKWuWByXz_Fw8sMXBgPkgS?purpose=fullsize)",
+       "items": [
+        {
+         "type": "chat_gpt_images_element",
+         "url": "https://www.1stdibs.com/fr/art/photographies/photographie-noir-et-blanc/philippe-halsman-le-professeur-albert-einstein-photographie-de-portrait-embl%C3%A9matique-en-g%C3%A9latine-argentique-des-ann%C3%A9es-1940/id-a_4125812/",
+         "alt": "Philippe Halsman - Le professeur Albert Einstein:: photographie de portrait emblématique en gélatine argentique des années 1940 sur 1stDibs France",
+         "image_url": "https://images.openai.com/static-rsc-4/DMks_NMy-YTD8d2C7ZP7QYdAZoNhHJHnXF1zfZMBa-CUKXLNLx6ttBZ1kvG2c5YZvZSKDrUchN1oz0ai0WU3QlPn5zqXL457qsEn8b5AyYOOKTieDC98EAw5qFCKdw4gqeTmYVVXuQaY1G9mVl3rnBmo1b2cNvb1N34kCf-tfq42lA8S28w5bfDMIwwTHMrD?purpose=fullsize",
+         "markdown": "![Philippe Halsman - Le professeur Albert Einstein:: photographie de portrait emblématique en gélatine argentique des années 1940 sur 1stDibs France](https://images.openai.com/static-rsc-4/DMks_NMy-YTD8d2C7ZP7QYdAZoNhHJHnXF1zfZMBa-CUKXLNLx6ttBZ1kvG2c5YZvZSKDrUchN1oz0ai0WU3QlPn5zqXL457qsEn8b5AyYOOKTieDC98EAw5qFCKdw4gqeTmYVVXuQaY1G9mVl3rnBmo1b2cNvb1N34kCf-tfq42lA8S28w5bfDMIwwTHMrD?purpose=fullsize)"
+        }
+       ]
+      },
+      {
+       "type": "chat_gpt_text",
+       "rank_group": 2,
+       "rank_absolute": 3,
+       "markdown": "\n\n**Albert Einstein** was a German-born theoretical physicist widely regarded as one of the most influential scientists in history. He is best known for developing the theories of special and general relativity.\n\n## Quick facts\n\n",
+       "sources": null,
+       "brand_entities": null
+      },
+      {
+       "type": "chat_gpt_table",
+       "rank_group": 1,
+       "rank_absolute": 4,
+       "text": null,
+       "markdown": "| Detail | Information |\n|--------|--------|\n| Born | March 14, 1879 |\n| Birthplace | Ulm, Germany |\n| Died | April 18, 1955 |\n| Age | 76 |\n| Profession | Theoretical physicist |\n| Nobel Prize | Physics, 1921 |\n| Famous equation | E = mc² |\n\n",
+       "table": {
+        "table_header": [
+         "Detail",
+         "Information"
+        ],
+        "table_content": [
+         [
+          "Born",
+          "March 14, 1879"
+         ],
+         [
+          "Birthplace",
+          "Ulm, Germany"
+         ],
+         [
+          "Died",
+          "April 18, 1955"
+         ],
+         [
+          "Age",
+          "76"
+         ],
+         [
+          "Profession",
+          "Theoretical physicist"
+         ],
+         [
+          "Nobel Prize",
+          "Physics, 1921"
+         ],
+         [
+          "Famous equation",
+          "E = mc²"
+         ]
+        ]
+       },
+       "brand_entities": null
+      },
+      {
+       "type": "chat_gpt_text",
+       "rank_group": 3,
+       "rank_absolute": 5,
+       "markdown": "\n## His greatest discoveries\n\n1. **Special relativity (1905)\\:** Changed our understanding of space and time.\n2. **General relativity (1915)\\:** Explained gravity as the curvature of spacetime.\n3. **E = mc²\\:** Established the equivalence of mass and energy.\n4. **Photoelectric effect\\:** Explained how light can release electrons from materials.\n5. **Brownian motion\\:** Helped establish evidence for the existence of atoms. [www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n\n## The famous equation\n\n# E = mc²\n\nEnergy equals mass multiplied by the speed of light squared.\n\n## Nobel Prize\n\nEinstein received the 1921 Nobel Prize in Physics, primarily for his explanation of the photoelectric effect, rather than relativity. [www.nobel.mpg.de](https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com)[mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)[www.uzh.ch](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n\n## Learn more\n\n- [Einstein's biography – HISTORY](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)\n- [University of Zurich – Einstein's scientific work](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)\n- [Institute for Advanced Study – Albert Einstein](https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19)\n- [Detailed mathematical biography](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)\n\n**What would you like to explore next?**\n\n- Einstein's complete life story\n- His theory of relativity explained simply\n- His intelligence and IQ\n- His inventions and discoveries\n- His famous quotes\n- Interesting facts about Einstein",
+       "sources": [
+        {
+         "type": "chat_gpt_source",
+         "title": "Digital Story – Albert Einstein",
+         "snippet": null,
+         "domain": "www.nobel.mpg.de",
+         "url": "https://www.nobel.mpg.de/en/albert-einstein?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": "MAX PLANCK GESELLSCHAFT",
+         "publication_date": null,
+         "markdown": null
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "Albert Einstein (1879 - 1955) - Biography",
+         "snippet": null,
+         "domain": "mathshistory.st-andrews.ac.uk",
+         "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": "MacTutor History of Mathematics",
+         "publication_date": null,
+         "markdown": null
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "Albert Einstein – Nobel Prize in Physics 1921 | University of Zurich",
+         "snippet": null,
+         "domain": "www.uzh.ch",
+         "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": "UZH",
+         "publication_date": null,
+         "markdown": null
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "Einstein's biography – HISTORY",
+         "snippet": null,
+         "domain": "www.history.com",
+         "url": "https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": null,
+         "publication_date": null,
+         "markdown": "[Einstein's biography – HISTORY](https://www.history.com/articles/albert-einstein?utm_source=chatgpt.com)"
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "University of Zurich – Einstein's scientific work",
+         "snippet": null,
+         "domain": "www.uzh.ch",
+         "url": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": null,
+         "publication_date": null,
+         "markdown": "[University of Zurich – Einstein's scientific work](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html?utm_source=chatgpt.com)"
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "Institute for Advanced Study – Albert Einstein",
+         "snippet": null,
+         "domain": "www.ias.edu",
+         "url": "https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19",
+         "thumbnail": null,
+         "source_name": null,
+         "publication_date": null,
+         "markdown": "[Institute for Advanced Study – Albert Einstein](https://www.ias.edu/sites/default/files/pdfs/publications/IASBlueBook_2013.pdf?utm_source=chatgpt.com#page=19)"
+        },
+        {
+         "type": "chat_gpt_source",
+         "title": "Detailed mathematical biography",
+         "snippet": null,
+         "domain": "mathshistory.st-andrews.ac.uk",
+         "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com",
+         "thumbnail": null,
+         "source_name": null,
+         "publication_date": null,
+         "markdown": "[Detailed mathematical biography](https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/?utm_source=chatgpt.com)"
+        }
+       ],
+       "brand_entities": null
+      },
+      {
+       "type": "chat_gpt_local_businesses",
+       "rank_group": 1,
+       "rank_absolute": 6,
+       "items": [
+        {
+         "type": "chat_gpt_local_businesses_element",
+         "title": "Example Bakery",
+         "description": "Bakery",
+         "address": "Example Street 1",
+         "phone": "+49 000 000",
+         "reviews_count": 120,
+         "url": "https://example.com/?utm_source=chatgpt.com",
+         "domain": "example.com",
+         "rating": {
+          "rating_type": "Max5",
+          "value": 4.6,
+          "votes_count": 120,
+          "rating_max": 5
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

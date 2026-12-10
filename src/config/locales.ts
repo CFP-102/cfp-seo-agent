@@ -8,7 +8,7 @@ import dach from "./locations-dach.json" with { type: "json" };
  *
  * Locations are country-level DataForSEO codes (e.g. 2840 United States, 2276 Germany, 2826 United Kingdom).
  */
-export type LocaleFamily = "google_ads" | "serp" | "labs" | "ai" | "bing" | "trends";
+export type LocaleFamily = "google_ads" | "serp" | "labs" | "ai" | "bing" | "trends" | "chatgpt";
 
 const countries = new Set<number>(data.countries);
 const adsLanguages = new Set<string>(data.google_ads_languages);
@@ -17,6 +17,8 @@ const bingCountries = new Set<number>(data.bing_countries);
 const bingLanguages = new Set<string>(data.bing_languages);
 const trendsCountries = new Set<number>(data.trends_countries);
 const trendsLanguages = new Set<string>(data.trends_languages);
+const chatgptCountries = new Set<number>(data.chatgpt_countries);
+const chatgptLanguages = new Set<string>(data.chatgpt_languages);
 const labsPairs = data.labs as Record<string, string[]>;
 const aiPairs = data.ai as Record<string, string[]>;
 
@@ -83,8 +85,8 @@ export function checkLocale(family: LocaleFamily, location: number, language: st
     if (!langs.includes(language)) return `language_code "${language}" is not available for location_code ${location} on this service. Available: ${langs.join(", ")}.`;
     return null;
   }
-  if (family === "bing" || family === "trends") {
-    const [cs, ls] = family === "bing" ? [bingCountries, bingLanguages] : [trendsCountries, trendsLanguages];
+  if (family === "bing" || family === "trends" || family === "chatgpt") {
+    const [cs, ls] = family === "bing" ? [bingCountries, bingLanguages] : family === "trends" ? [trendsCountries, trendsLanguages] : [chatgptCountries, chatgptLanguages];
     if (!cs.has(location)) return unknownLocation;
     return ls.has(language) ? null : `language_code "${language}" is not supported by this service.`;
   }

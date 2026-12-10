@@ -71,6 +71,7 @@ describe("registry", () => {
       lighthouse: { url: "https://example.com/" },
       "youtube-search": { keyword: "imagefilm", location_code: 2276, language_code: "de" },
       "google-ai-mode": { keyword: "video production", location_code: 2276, language_code: "de" },
+      "chatgpt-answer": { prompt: "Welche Bäckerei in Rosenheim empfiehlst du?", location_code: 2276, language_code: "de" },
       "public-holidays": { region: "DE-BY" },
       "exchange-rates": { base: "USD", symbols: ["EUR"] },
       "vat-check": { vat_number: "DE314196886" },
@@ -270,6 +271,7 @@ describe("price list sanity", () => {
       lighthouseLive: 0.005,
       youtubeLivePer20: 0.002,
       aiModeLive: 0.004,
+      chatgptScraperLive: 0.004,
     });
   });
 });

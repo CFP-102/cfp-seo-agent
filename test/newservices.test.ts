@@ -281,13 +281,13 @@ describe("KI-Check landing page", async () => {
     expect(sitemap).toContain("/de/ki-check");
     expect(sitemap).toContain("/ai-check");
     const catalog = await (await fetch(base + "/api/v1/services")).json();
-    expect(catalog.free_sample.per_service_eligible).toEqual(expect.arrayContaining(["google-ai-mode", "business-profile"]));
+    expect(catalog.free_sample.per_service_eligible).toEqual(expect.arrayContaining(["google-ai-mode", "business-profile", "chatgpt-answer"]));
   });
 
   it("the page script only calls the two services (free sample, or the service route with a license key) and never inserts HTML", () => {
     const js = readFileSync(new URL("../public/kicheck.js", import.meta.url), "utf8");
     expect(js).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/);
-    expect([...js.matchAll(/sample\("([a-z-]+)"/g)].map((m) => m[1]).sort()).toEqual(["business-profile", "google-ai-mode"]);
+    expect([...js.matchAll(/sample\("([a-z-]+)"/g)].map((m) => m[1]).sort()).toEqual(["business-profile", "chatgpt-answer", "google-ai-mode"]);
     expect(js.match(/fetch\(/g)).toHaveLength(1);
     expect(js).toContain('key ? "/api/v1/" + id : "/api/v1/free-sample/" + id');
   });
@@ -303,5 +303,96 @@ describe("KI-Check landing page", async () => {
       // Every offered language, plus the fallbacks the page adds (en, de), passes the server's SERP locale check.
       for (const lang of [...langs!.split(" "), "en", "de"]) expect(checkLocale("serp", Number(code), lang)).toBeNull();
     }
+  });
+});
+
+describe("chatgpt-answer", async () => {
+  const { chatgptAnswer, mapChatgpt } = await import("../src/services/chatgptAnswer.js");
+  const { readFileSync: read } = await import("node:fs");
+  const load = (n: string) => JSON.parse(read(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
+  const parse = (v: unknown) => chatgptAnswer.inputSchema.safeParse(v);
+
+  it("maps the answer, cited sources without ChatGPT's tracking parameter, named businesses and brands", () => {
+    const out = chatgptAnswer.mapResult(load("ai-chatgpt-llm-scraper.json").tasks[0], chatgptAnswer.inputSchema.parse(chatgptAnswer.example));
+    expect(out.answered).toBe(true);
+    expect(out.answer!.length).toBeLessThanOrEqual(4000);
+    expect(out.sources.length).toBeGreaterThan(0);
+    expect(out.sources.every((s) => !s.url!.includes("utm_source=chatgpt.com"))).toBe(true);
+    expect(new Set(out.sources.map((s) => s.url)).size).toBe(out.sources.length);
+    expect(out.cited_domains).toContain("www.nobel.mpg.de");
+    expect(out.searched_domains.length).toBeGreaterThan(0);
+    expect(out.local_businesses[0]).toMatchObject({ position: 1, name: "Example Bakery", domain: "example.com", url: "https://example.com/", rating: 4.6, reviews: 120 });
+    expect(out.brand_mentions[0]).toMatchObject({ name: "Example Bakery", domains: ["example.com"] });
+  });
+
+  it("handles an empty answer and truncates long ones", () => {
+    const i = chatgptAnswer.inputSchema.parse(chatgptAnswer.example);
+    const empty = mapChatgpt({}, i);
+    expect(empty).toMatchObject({ answered: false, answer: null, sources: [], local_businesses: [], brand_mentions: [] });
+    const long = mapChatgpt({ markdown: "x".repeat(5000) }, i);
+    expect(long.answer!.length).toBe(4000);
+    expect(long.answer_truncated).toBe(true);
+  });
+
+  it("always asks with web search and encodes '+' (DataForSEO URL-decodes the prompt)", () => {
+    const [task] = chatgptAnswer.buildRequest(chatgptAnswer.inputSchema.parse({ prompt: "C++ courses in Berlin?", location_code: 2276, language_code: "de" })) as Record<string, unknown>[];
+    expect(task).toEqual({ keyword: "C%2B%2B courses in Berlin?", location_code: 2276, language_code: "de", force_web_search: true });
+  });
+
+  it("refuses unsafe or oversized prompts and unsupported countries before payment", () => {
+    expect(parse({ prompt: "Welche Bäckerei in Rosenheim empfiehlst du?" }).success).toBe(true);
+    for (const prompt of ["", "ab", "x".repeat(201), "100% best <script>", "a\u0000b", "{{x}}"]) expect(parse({ prompt }).success, prompt).toBe(false);
+    expect(parse({ prompt: "ok prompt", extra: 1 }).success).toBe(false);
+    expect(chatgptAnswer.validateInput!(chatgptAnswer.inputSchema.parse({ prompt: "test prompt", location_code: 2276, language_code: "de" }))).toBeNull();
+    // Taiwan: a Google SERP country that the ChatGPT scraper does not cover.
+    expect(checkLocale("chatgpt", 2158, "en")).toMatch(/not supported/);
+    expect(checkLocale("chatgpt", 2276, "xx")).toMatch(/not supported/);
+    expect(locales.chatgpt_countries.length).toBeGreaterThan(150);
+  });
+
+  it("the AI check counts a business as named by ChatGPT only on a real match, never on a generic name", () => {
+    const js = read(new URL("../public/kicheck.js", import.meta.url), "utf8");
+    const grab = (n: string) => new RegExp(`function ${n}\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}`).exec(js)![0];
+    const sameBusiness = new Function(`${grab("fold")}${grab("words")}${grab("sameBusiness")}; return sameBusiness;`)() as (n: string, b: string, p: string, q: string) => boolean;
+    const q = "bäckerei rosenheim";
+    expect(sameBusiness("Bäckerei Bauer", "Bäckerei Bauer Rosenheim", "", q)).toBe(true);
+    expect(sameBusiness("Wolter Brot- & Feinbäckerei", "Wolter Rosenheim", "Wolter Brot- & Feinbäckerei", q)).toBe(true);
+    expect(sameBusiness("Bäckerei", "Bäckerei Huber Rosenheim", "", q)).toBe(false);
+    expect(sameBusiness("Bäckerei - Konditorei", "Bäckerei Huber Rosenheim", "", q)).toBe(false);
+    expect(sameBusiness("Bäckerei Rosenheim", "Bäckerei Huber Rosenheim", "Bäckerei Rosenheim", q)).toBe(false);
+    expect(sameBusiness("Café Huber", "Bäckerei Bauer Rosenheim", "Bäckerei Bauer", q)).toBe(false);
+    expect(sameBusiness("Johanna's Café", "Anna Rosenheim", "Anna", "cafe rosenheim")).toBe(false);
+  });
+
+  it("shows ChatGPT's Markdown as clean text: no images, URLs, escapes or run-together citation links", () => {
+    const js = read(new URL("../public/kicheck.js", import.meta.url), "utf8");
+    const md = new RegExp("function mdToText\\(md\\) \\{[\\s\\S]*?\\n  \\}").exec(js)![0];
+    const mdToText = new Function(`${md}; return mdToText;`)() as (s: string) => string;
+    const out = mdToText("**1\\. Bauer** \\(seit 1900)\\: gut ![img [x]](https://i.example/a.png) [Website](https://bauer.example/?utm_source=chatgpt.com)[www.nobel.mpg.de](https://www.nobel.mpg.de/x)[uzh.ch](https://uzh.ch/y) https://raw.example/z\n|a|b|\n|---|---|");
+    expect(out).toContain("1. Bauer (seit 1900): gut");
+    expect(out).toContain("Website");
+    expect(out).not.toMatch(/https?:|\\|nobel|uzh|img|---/);
+  });
+
+  it("slow upstream timeouts stay below the proxy limit, so a paid call is never cut off by Caddy first", async () => {
+    const { SERVICE_CONFIG } = await import("../src/config/services.js");
+    const caddy = read(new URL("../Caddyfile", import.meta.url), "utf8");
+    const proxy = Number(/response_header_timeout (\d+)s/.exec(caddy)![1]) * 1000;
+    expect(SERVICE_CONFIG["chatgpt-answer"]!.upstreamTimeoutMs).toBe(180_000);
+    for (const c of Object.values(SERVICE_CONFIG)) expect((c.upstreamTimeoutMs ?? 120_000) + 20_000, c.id).toBeLessThanOrEqual(proxy);
+  });
+
+  it("the AI check skips ChatGPT exactly for its countries the ChatGPT lookup does not cover", () => {
+    const js = read(new URL("../public/kicheck.js", import.meta.url), "utf8");
+    const page = (/var COUNTRIES = "([^"]+)"/.exec(js)?.[1] ?? "").split(",").map((r) => r.split(":"));
+    const skipped = JSON.parse(/var NO_CHATGPT = (\[[^\]]*\])/.exec(js)?.[1] ?? "null") as string[];
+    expect(skipped.sort()).toEqual(page.map((r) => r[0]!).filter((c) => !locales.chatgpt_countries.includes(Number(c))).sort());
+    for (const [code, , langs] of page) {
+      if (skipped.includes(code!)) continue;
+      for (const lang of [...langs!.split(" "), "en", "de"]) expect(checkLocale("chatgpt", Number(code), lang), `${code} ${lang}`).toBeNull();
+    }
+    // ChatGPT is asked with sample("chatgpt-answer", { prompt: ... }) and its text is only ever set with textContent.
+    expect(js).toContain('sample("chatgpt-answer", { prompt: question');
+    expect(js).not.toMatch(/innerHTML|insertAdjacentHTML|outerHTML/);
   });
 });

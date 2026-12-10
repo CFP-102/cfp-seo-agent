@@ -2,7 +2,7 @@
 
 [![TDQS](https://tdqs.dev/reports/akhiqdtjjd/badge.svg)](https://tdqs.dev/reports/akhiqdtjjd) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Pay-per-call data and planning APIs for AI agents.** No account, no API key: an agent pays per call in USDC on Base using the [x402](https://www.x402.org) protocol (v2). 38 services as REST, MCP and OpenAPI: SEO and web data (DataForSEO), open data, and content planning for agencies and video teams.
+**Pay-per-call data and planning APIs for AI agents.** No account, no API key: an agent pays per call in USDC on Base using the [x402](https://www.x402.org) protocol (v2). 39 services as REST, MCP and OpenAPI: SEO and web data (DataForSEO), open data, and content planning for agencies and video teams.
 
 - Live: https://agent.chiemgaufilms.com (catalog: `/api/v1/services`, OpenAPI: `/openapi.json`, MCP: `/mcp`, agent hints: `/llms.txt`)
 - Built with Node.js, TypeScript, Express, SQLite, Docker and Caddy. No LLM, no GPU. B2B only.
@@ -61,13 +61,12 @@ Example job: *"Recruiting reels for a metal workshop in Chieming, shoot on 20 No
 | `lighthouse` | 0.015 | Lighthouse scores and Core Web Vitals lab metrics of one page (mobile/desktop) |
 | `youtube-search` | 0.015 | Top 20 YouTube videos for a keyword |
 | `google-ai-mode` | 0.02 | Google AI Mode answer and the sites it cites |
+| `chatgpt-answer` | 0.02 | ChatGPT's answer (web search on): cited sites, named businesses and brands |
 | `dns-check` | 0.005 | DNS and email check: MX, SPF, DMARC, CAA, IPv6 with findings |
 | `weather-forecast` | 0.003 | Official DWD forecast for about 5,600 places worldwide: now + up to 10 days, by city name or coordinates |
 | `public-holidays` | 0.002 | Public holidays of a German state, Austria or Switzerland |
 | `exchange-rates` | 0.002 | ECB euro reference rates with any base and conversion |
 | `vat-check` | 0.005 | EU VAT number check (VIES) |
-| `domain-profile` | 0.01 | Domain age, registrar, expiry (RDAP), first archive snapshot (Wayback) and Wikidata entry |
-| `us-market-size` | 0.02 | US local market size by ZIP code: business counts (Census CBP) and population/income (ACS) |
 
 Prices are set in `src/config/services.ts` only. Location codes: country level for most services, city/region codes in Germany, Austria and Switzerland for the Google SERP family (`GET /api/v1/locations?q=`).
 
@@ -101,7 +100,7 @@ MIT, see [LICENSE](LICENSE). Data licenses of DataForSEO and the open data sourc
 
 # Deutsch
 
-**Pay-per-call-Daten- und Planungs-APIs für KI-Agenten.** Kein Konto, kein API-Schlüssel: Ein Agent bezahlt jeden Aufruf in USDC auf Base per [x402](https://www.x402.org) (v2). 38 Dienste als REST, MCP und OpenAPI: SEO- und Webdaten (DataForSEO), offene Daten und Content-Planung für Agenturen und Videoteams. Die Content-Dienste antworten auf Deutsch (Standard) oder Englisch (`"language": "en"`).
+**Pay-per-call-Daten- und Planungs-APIs für KI-Agenten.** Kein Konto, kein API-Schlüssel: Ein Agent bezahlt jeden Aufruf in USDC auf Base per [x402](https://www.x402.org) (v2). 36 Dienste als REST, MCP und OpenAPI: SEO- und Webdaten (DataForSEO), offene Daten und Content-Planung für Agenturen und Videoteams. Die Content-Dienste antworten auf Deutsch (Standard) oder Englisch (`"language": "en"`).
 
 **Ablauf:** Aufruf ohne Zahlung liefert HTTP 402 mit dem Preis. Ein x402-Client zahlt und wiederholt den Aufruf. Eingaben werden vor jeder Preisanfrage geprüft, bezahlt wird vor dem Datenabruf, ein bezahlter Aufruf löst höchstens einen Abruf aus (feste Pakete sind gekennzeichnet). Ergebnisse bleiben 30 Tage abrufbar.
 

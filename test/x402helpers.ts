@@ -108,6 +108,7 @@ export const FIXTURE_BY_ENDPOINT: Record<string, string> = {
   "/v3/on_page/lighthouse/live/json": "lighthouse-live.json",
   "/v3/serp/youtube/organic/live/advanced": "serp-youtube-organic.json",
   "/v3/serp/google/ai_mode/live/advanced": "serp-google-ai-mode.json",
+  "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced": "ai-chatgpt-llm-scraper.json",
 };
 
 export function routedUpstream(events: Event[]) {

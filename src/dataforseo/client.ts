@@ -52,7 +52,8 @@ export interface DfsCallResult {
 
 export interface DataForSeoClient {
   readonly mode: DfsMode;
-  post(endpoint: string, body: unknown[]): Promise<DfsCallResult>;
+  /** timeoutMs: per-call override of the client default (slow endpoints such as the ChatGPT scraper). */
+  post(endpoint: string, body: unknown[], opts?: { timeoutMs?: number }): Promise<DfsCallResult>;
 }
 
 export function createDataForSeoClient(opts: {
@@ -68,7 +69,7 @@ export function createDataForSeoClient(opts: {
 
   return {
     mode: opts.mode,
-    async post(endpoint, body) {
+    async post(endpoint, body, callOpts) {
       // Endpoints come from our own static config, never from user input (no SSRF surface),
       // but assert the shape anyway so a config typo cannot turn into an arbitrary URL.
       if (!/^\/v3\/[a-z0-9_/]+$/.test(endpoint)) throw new DataForSeoError("invalid endpoint", "bad_endpoint");
@@ -80,7 +81,7 @@ export function createDataForSeoClient(opts: {
           method: "POST",
           headers: { Authorization: auth, "Content-Type": "application/json" },
           body: JSON.stringify(body),
-          signal: AbortSignal.timeout(opts.timeoutMs),
+          signal: AbortSignal.timeout(callOpts?.timeoutMs ?? opts.timeoutMs),
           redirect: "error",
         });
       } catch (err) {

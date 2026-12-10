@@ -994,6 +994,25 @@ describe("2026-10-23 cost protection regressions", () => {
     return { store, pipeline: new Pipeline({ store, guard, dfs, services: SERVICES }) };
   }
 
+  it("slow services get their own upstream timeout (chatgpt-answer 180 s), others keep the client default", async () => {
+    const store = new Store(":memory:");
+    try {
+      const guard = new CostGuard(store, { dailyUsd: 5, monthlyUsd: 100, countSpend: true });
+      const seen: Record<string, number | undefined> = {};
+      const dfs = { mode: "live" as const, post: async (endpoint: string, _body: unknown[], opts?: { timeoutMs?: number }) => {
+        seen[endpoint] = opts?.timeoutMs;
+        const name = endpoint.includes("chat_gpt") ? "ai-chatgpt-llm-scraper.json" : "serp-google-ai-mode.json";
+        return { task: fixture(name).tasks[0], costUsd: 0.004 };
+      } };
+      const pipeline = new Pipeline({ store, guard, dfs, services: SERVICES });
+      const sample = createFreeSample({ store, pipeline, dailyLimit: 5 });
+      expect((await sample.runService("192.0.2.7", "chatgpt-answer", { prompt: "Welche Bäckerei in Rosenheim?", location_code: 2276, language_code: "de" })).status).toBe(200);
+      expect((await sample.runService("192.0.2.7", "google-ai-mode", { keyword: "bakery rosenheim", location_code: 2276, language_code: "de" })).status).toBe(200);
+      expect(seen["/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced"]).toBe(180_000);
+      expect(seen["/v3/serp/google/ai_mode/live/advanced"]).toBeUndefined();
+    } finally { store.close(); }
+  });
+
   it.each(["network", "invalid-json"])("keeps the sample slot and reserves worst-case cost after ambiguous %s failure", async (kind) => {
     const fetchImpl = (async () => {
       if (kind === "network") throw new TypeError("connection lost after submission");
